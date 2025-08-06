@@ -1,0 +1,17 @@
+[1.393s] Invoking command in '/home/booster/Work/robocuppublic/build/sound_play': PYTHONPATH=/home/booster/Work/robocuppublic/build/sound_play/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/booster/Work/robocuppublic/install/sound_play/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/booster/Work/robocuppublic/build/sound_play/build --no-deps symlink_data
+[1.853s] running develop
+[2.095s] running egg_info
+[2.095s] writing sound_play.egg-info/PKG-INFO
+[2.096s] writing dependency_links to sound_play.egg-info/dependency_links.txt
+[2.096s] writing entry points to sound_play.egg-info/entry_points.txt
+[2.097s] writing requirements to sound_play.egg-info/requires.txt
+[2.097s] writing top-level names to sound_play.egg-info/top_level.txt
+[2.102s] reading manifest file 'sound_play.egg-info/SOURCES.txt'
+[2.105s] writing manifest file 'sound_play.egg-info/SOURCES.txt'
+[2.108s] running build_ext
+[2.108s] Creating /home/booster/Work/robocuppublic/install/sound_play/lib/python3.10/site-packages/sound-play.egg-link (link to .)
+[2.110s] Installing sound_play_node script to /home/booster/Work/robocuppublic/install/sound_play/lib/sound_play
+[2.111s] 
+[2.111s] Installed /home/booster/Work/robocuppublic/build/sound_play
+[2.111s] running symlink_data
+[2.216s] Invoked command in '/home/booster/Work/robocuppublic/build/sound_play' returned '0': PYTHONPATH=/home/booster/Work/robocuppublic/build/sound_play/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/booster/Work/robocuppublic/install/sound_play/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/booster/Work/robocuppublic/build/sound_play/build --no-deps symlink_data

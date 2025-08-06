@@ -1,0 +1,266 @@
+[0.039s] Invoking command in '/home/booster/Work/robocuppublic/build/game_controller_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/game_controller_interface
+[0.541s] -- The C compiler identification is GNU 11.4.0
+[0.542s] -- The CXX compiler identification is GNU 11.4.0
+[0.543s] -- Detecting C compiler ABI info
+[0.599s] -- Detecting C compiler ABI info - done
+[0.611s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.611s] -- Detecting C compile features
+[0.612s] -- Detecting C compile features - done
+[0.619s] -- Detecting CXX compiler ABI info
+[0.766s] -- Detecting CXX compiler ABI info - done
+[0.778s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.778s] -- Detecting CXX compile features
+[0.779s] -- Detecting CXX compile features - done
+[0.788s] -- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.080s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.269s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.336s] -- Found rclcpp: 16.0.14 (/opt/ros/humble/share/rclcpp/cmake)
+[1.417s] -- Found rosidl_generator_c: 3.1.6 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.423s] -- Found rosidl_adapter: 3.1.6 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.436s] -- Found rosidl_generator_cpp: 3.1.6 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.461s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.484s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.575s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.581s] -- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.767s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.825s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.899s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.912s] -- Looking for pthread.h
+[2.062s] -- Looking for pthread.h - found
+[2.064s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[2.202s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[2.204s] -- Found Threads: TRUE  
+[2.302s] -- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[2.806s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[3.427s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[3.658s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.703s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[3.703s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[3.761s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[3.762s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[3.763s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[3.763s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[3.809s] -- Found PythonExtra: .so  
+[3.905s] -- Found ament_lint_auto: 0.12.12 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[3.966s] -- Added test 'lint_cmake' to check CMake code style
+[3.969s] -- Added test 'xmllint' to check XML markup files
+[3.980s] -- Configuring done
+[4.099s] -- Generating done
+[4.119s] -- Build files have been written to: /home/booster/Work/robocuppublic/build/game_controller_interface
+[4.157s] Invoked command in '/home/booster/Work/robocuppublic/build/game_controller_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/game_controller_interface
+[4.158s] Invoking command in '/home/booster/Work/robocuppublic/build/game_controller_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/game_controller_interface -- -j8 -l8
+[4.235s] [  2%] [34m[1mGenerating C code for ROS interfaces[0m
+[4.254s] [  4%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[4.326s] [  4%] Built target ament_cmake_python_symlink_game_controller_interface
+[5.411s] running egg_info
+[5.415s] creating game_controller_interface.egg-info
+[5.416s] writing game_controller_interface.egg-info/PKG-INFO
+[5.416s] writing dependency_links to game_controller_interface.egg-info/dependency_links.txt
+[5.416s] writing top-level names to game_controller_interface.egg-info/top_level.txt
+[5.416s] writing manifest file 'game_controller_interface.egg-info/SOURCES.txt'
+[5.419s] reading manifest file 'game_controller_interface.egg-info/SOURCES.txt'
+[5.420s] writing manifest file 'game_controller_interface.egg-info/SOURCES.txt'
+[5.643s] [  4%] Built target ament_cmake_python_build_game_controller_interface_egg
+[6.453s] [  4%] Built target game_controller_interface__cpp
+[6.575s] [  6%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_generator_c.dir/rosidl_generator_c/game_controller_interface/msg/detail/game_control_data__functions.c.o[0m
+[6.698s] [  8%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_generator_c.dir/rosidl_generator_c/game_controller_interface/msg/detail/team_info__functions.c.o[0m
+[6.854s] [ 10%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_generator_c.dir/rosidl_generator_c/game_controller_interface/msg/detail/robot_info__functions.c.o[0m
+[6.980s] [ 12%] [32m[1mLinking C shared library libgame_controller_interface__rosidl_generator_c.so[0m
+[7.068s] [ 12%] Built target game_controller_interface__rosidl_generator_c
+[7.086s] [ 14%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[8.139s] [ 17%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/game_controller_interface/msg/detail/game_control_data__type_support.cpp.o[0m
+[9.095s] [ 19%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/game_controller_interface/msg/detail/team_info__type_support.cpp.o[0m
+[9.905s] [ 21%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/game_controller_interface/msg/detail/robot_info__type_support.cpp.o[0m
+[10.561s] [ 23%] [32m[1mLinking CXX shared library libgame_controller_interface__rosidl_typesupport_introspection_cpp.so[0m
+[10.719s] [ 23%] Built target game_controller_interface__rosidl_typesupport_introspection_cpp
+[10.738s] [ 25%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[11.708s] [ 27%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_c.dir/rosidl_typesupport_c/game_controller_interface/msg/game_control_data__type_support.cpp.o[0m
+[11.766s] [ 29%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_c.dir/rosidl_typesupport_c/game_controller_interface/msg/team_info__type_support.cpp.o[0m
+[11.833s] [ 31%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_c.dir/rosidl_typesupport_c/game_controller_interface/msg/robot_info__type_support.cpp.o[0m
+[11.885s] [ 34%] [32m[1mLinking CXX shared library libgame_controller_interface__rosidl_typesupport_c.so[0m
+[11.955s] [ 34%] Built target game_controller_interface__rosidl_typesupport_c
+[11.973s] [ 36%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[13.005s] [ 38%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/game_controller_interface/msg/detail/game_control_data__type_support.c.o[0m
+[13.080s] [ 40%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/game_controller_interface/msg/detail/team_info__type_support.c.o[0m
+[13.154s] [ 42%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/game_controller_interface/msg/detail/robot_info__type_support.c.o[0m
+[13.212s] [ 44%] [32m[1mLinking C shared library libgame_controller_interface__rosidl_typesupport_introspection_c.so[0m
+[13.269s] [ 44%] Built target game_controller_interface__rosidl_typesupport_introspection_c
+[13.290s] [ 46%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[14.381s] [ 48%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/game_controller_interface/msg/detail/game_control_data__type_support_c.cpp.o[0m
+[15.000s] [ 51%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/game_controller_interface/msg/detail/team_info__type_support_c.cpp.o[0m
+[15.597s] [ 53%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/game_controller_interface/msg/detail/robot_info__type_support_c.cpp.o[0m
+[16.176s] [ 55%] [32m[1mLinking CXX shared library libgame_controller_interface__rosidl_typesupport_fastrtps_c.so[0m
+[16.331s] [ 55%] Built target game_controller_interface__rosidl_typesupport_fastrtps_c
+[16.352s] [ 57%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[17.437s] [ 59%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/game_controller_interface/msg/detail/dds_fastrtps/game_control_data__type_support.cpp.o[0m
+[18.134s] [ 61%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/game_controller_interface/msg/detail/dds_fastrtps/team_info__type_support.cpp.o[0m
+[18.987s] [ 63%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/game_controller_interface/msg/detail/dds_fastrtps/robot_info__type_support.cpp.o[0m
+[19.667s] [ 65%] [32m[1mLinking CXX shared library libgame_controller_interface__rosidl_typesupport_fastrtps_cpp.so[0m
+[19.820s] [ 65%] Built target game_controller_interface__rosidl_typesupport_fastrtps_cpp
+[19.839s] [ 68%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[20.750s] [ 70%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/game_controller_interface/msg/game_control_data__type_support.cpp.o[0m
+[21.203s] [ 72%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/game_controller_interface/msg/team_info__type_support.cpp.o[0m
+[21.660s] [ 74%] [32mBuilding CXX object CMakeFiles/game_controller_interface__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/game_controller_interface/msg/robot_info__type_support.cpp.o[0m
+[22.120s] [ 76%] [32m[1mLinking CXX shared library libgame_controller_interface__rosidl_typesupport_cpp.so[0m
+[22.189s] [ 76%] Built target game_controller_interface__rosidl_typesupport_cpp
+[22.229s] [ 76%] Built target game_controller_interface
+[22.272s] [ 78%] [34m[1mGenerating Python code for ROS interfaces[0m
+[24.126s] [ 78%] Built target game_controller_interface__py
+[24.170s] [ 80%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_generator_py.dir/rosidl_generator_py/game_controller_interface/msg/_game_control_data_s.c.o[0m
+[24.374s] [ 82%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_generator_py.dir/rosidl_generator_py/game_controller_interface/msg/_team_info_s.c.o[0m
+[24.597s] [ 85%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_generator_py.dir/rosidl_generator_py/game_controller_interface/msg/_robot_info_s.c.o[0m
+[24.775s] [ 87%] [32m[1mLinking C shared library rosidl_generator_py/game_controller_interface/libgame_controller_interface__rosidl_generator_py.so[0m
+[24.844s] [ 87%] Built target game_controller_interface__rosidl_generator_py
+[24.882s] [ 89%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[25.052s] [ 91%] [32m[1mLinking C shared library rosidl_generator_py/game_controller_interface/game_controller_interface_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so[0m
+[25.113s] [ 91%] Built target game_controller_interface__rosidl_typesupport_fastrtps_c__pyext
+[25.151s] [ 93%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_c.c.o[0m
+[25.309s] [ 95%] [32m[1mLinking C shared library rosidl_generator_py/game_controller_interface/game_controller_interface_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so[0m
+[25.371s] [ 95%] Built target game_controller_interface__rosidl_typesupport_c__pyext
+[25.410s] [ 97%] [32mBuilding C object CMakeFiles/game_controller_interface__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[25.573s] [100%] [32m[1mLinking C shared library rosidl_generator_py/game_controller_interface/game_controller_interface_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so[0m
+[25.631s] [100%] Built target game_controller_interface__rosidl_typesupport_introspection_c__pyext
+[25.655s] Invoked command in '/home/booster/Work/robocuppublic/build/game_controller_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/game_controller_interface -- -j8 -l8
+[25.658s] Invoking command in '/home/booster/Work/robocuppublic/build/game_controller_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/game_controller_interface
+[25.672s] -- Install configuration: ""
+[25.673s] -- Execute custom install script
+[25.674s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/ament_index/resource_index/rosidl_interfaces/game_controller_interface
+[25.693s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__functions.h
+[25.709s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__struct.h
+[25.728s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__type_support.h
+[25.744s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__functions.h
+[25.762s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__struct.h
+[25.777s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__type_support.h
+[25.797s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__functions.h
+[25.812s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__struct.h
+[25.831s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__type_support.h
+[25.847s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/game_control_data.h
+[25.864s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/robot_info.h
+[25.884s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/rosidl_generator_c__visibility_control.h
+[25.906s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/team_info.h
+[25.926s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/library_path.sh
+[25.943s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/library_path.dsv
+[25.968s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__rosidl_typesupport_fastrtps_c.h
+[25.984s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__rosidl_typesupport_fastrtps_c.h
+[26.007s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__rosidl_typesupport_fastrtps_c.h
+[26.032s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[26.055s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__builder.hpp
+[26.075s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__struct.hpp
+[26.099s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__traits.hpp
+[26.118s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__type_support.hpp
+[26.138s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__builder.hpp
+[26.158s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__struct.hpp
+[26.178s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__traits.hpp
+[26.198s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__type_support.hpp
+[26.222s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__builder.hpp
+[26.242s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__struct.hpp
+[26.263s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__traits.hpp
+[26.280s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__type_support.hpp
+[26.300s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/game_control_data.hpp
+[26.319s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/robot_info.hpp
+[26.339s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/rosidl_generator_cpp__visibility_control.hpp
+[26.358s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/team_info.hpp
+[26.375s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__rosidl_typesupport_fastrtps_cpp.hpp
+[26.396s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__rosidl_typesupport_fastrtps_cpp.hpp
+[26.412s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__rosidl_typesupport_fastrtps_cpp.hpp
+[26.433s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[26.450s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__rosidl_typesupport_introspection_c.h
+[26.468s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__rosidl_typesupport_introspection_c.h
+[26.484s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__rosidl_typesupport_introspection_c.h
+[26.501s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[26.518s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/game_control_data__rosidl_typesupport_introspection_cpp.hpp
+[26.534s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/robot_info__rosidl_typesupport_introspection_cpp.hpp
+[26.551s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/include/game_controller_interface/game_controller_interface/msg/detail/team_info__rosidl_typesupport_introspection_cpp.hpp
+[26.569s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/pythonpath.sh
+[26.585s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/pythonpath.dsv
+[26.603s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface-1.0.0-py3.10.egg-info/PKG-INFO
+[26.619s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface-1.0.0-py3.10.egg-info/SOURCES.txt
+[26.635s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface-1.0.0-py3.10.egg-info/dependency_links.txt
+[26.651s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface-1.0.0-py3.10.egg-info/top_level.txt
+[26.669s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/__init__.py
+[26.686s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_c.c
+[26.703s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_fastrtps_c.c
+[26.719s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_introspection_c.c
+[26.736s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/game_controller_interface_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[26.753s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/game_controller_interface_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[26.769s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/game_controller_interface_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[26.785s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/libgame_controller_interface__rosidl_generator_py.so
+[26.802s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/__init__.py
+[26.819s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_game_control_data.py
+[26.837s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_game_control_data_s.c
+[26.854s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_robot_info.py
+[26.872s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_robot_info_s.c
+[26.891s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_team_info.py
+[26.906s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_team_info_s.c
+[26.925s] -- Up-to-date symlink: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/game_controller_interface_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[26.925s] -- Up-to-date symlink: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/game_controller_interface_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[26.925s] -- Up-to-date symlink: /home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/game_controller_interface_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[26.926s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/msg/GameControlData.idl
+[26.943s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/msg/RobotInfo.idl
+[26.961s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/msg/TeamInfo.idl
+[26.977s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/msg/GameControlData.msg
+[26.995s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/msg/RobotInfo.msg
+[27.012s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/msg/TeamInfo.msg
+[27.031s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/ament_index/resource_index/package_run_dependencies/game_controller_interface
+[27.052s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/ament_index/resource_index/parent_prefix_path/game_controller_interface
+[27.068s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/ament_prefix_path.sh
+[27.083s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/ament_prefix_path.dsv
+[27.105s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/path.sh
+[27.121s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/environment/path.dsv
+[27.138s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/local_setup.bash
+[27.154s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/local_setup.sh
+[27.171s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/local_setup.zsh
+[27.188s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/local_setup.dsv
+[27.206s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.dsv
+[27.225s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/ament_index/resource_index/packages/game_controller_interface
+[27.241s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/rosidl_cmake-extras.cmake
+[27.259s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/ament_cmake_export_include_directories-extras.cmake
+[27.275s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/ament_cmake_export_libraries-extras.cmake
+[27.293s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/ament_cmake_export_targets-extras.cmake
+[27.310s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[27.326s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/ament_cmake_export_dependencies-extras.cmake
+[27.343s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[27.361s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interfaceConfig.cmake
+[27.377s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interfaceConfig-version.cmake
+[27.393s] -- Symlinking: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.xml
+[27.410s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_generator_c.so
+[27.411s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_generator_c.so" to ""
+[27.411s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_fastrtps_c.so
+[27.412s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_fastrtps_c.so" to ""
+[27.412s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_fastrtps_cpp.so
+[27.413s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_fastrtps_cpp.so" to ""
+[27.413s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_introspection_c.so
+[27.413s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_introspection_c.so" to ""
+[27.414s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_c.so
+[27.414s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_c.so" to ""
+[27.414s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_introspection_cpp.so
+[27.416s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_introspection_cpp.so" to ""
+[27.416s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_cpp.so
+[27.416s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_typesupport_cpp.so" to ""
+[27.480s] Listing '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface'...
+[27.480s] Compiling '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/__init__.py'...
+[27.480s] Listing '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg'...
+[27.480s] Compiling '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/__init__.py'...
+[27.480s] Compiling '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_game_control_data.py'...
+[27.480s] Compiling '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_robot_info.py'...
+[27.480s] Compiling '/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages/game_controller_interface/msg/_team_info.py'...
+[27.492s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_generator_py.so
+[27.492s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/game_controller_interface/lib/libgame_controller_interface__rosidl_generator_py.so" to ""
+[27.492s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_generator_cExport.cmake
+[27.492s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_generator_cExport-noconfig.cmake
+[27.493s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_typesupport_fastrtps_cExport.cmake
+[27.494s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[27.495s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_generator_cppExport.cmake
+[27.495s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_typesupport_fastrtps_cppExport.cmake
+[27.495s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[27.495s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_introspection_cExport.cmake
+[27.495s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[27.496s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_cExport.cmake
+[27.496s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_cExport-noconfig.cmake
+[27.496s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_introspection_cppExport.cmake
+[27.496s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[27.496s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_cppExport.cmake
+[27.496s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/game_controller_interface__rosidl_typesupport_cppExport-noconfig.cmake
+[27.497s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_generator_pyExport.cmake
+[27.497s] -- Installing: /home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/cmake/export_game_controller_interface__rosidl_generator_pyExport-noconfig.cmake
+[27.502s] Invoked command in '/home/booster/Work/robocuppublic/build/game_controller_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/game_controller_interface

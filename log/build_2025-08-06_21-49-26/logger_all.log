@@ -1,0 +1,738 @@
+[0.191s] [34mcolcon[0m [1;30mDEBUG[0m [32mCommand line arguments: ['/usr/bin/colcon', 'build', '--symlink-install', '--parallel-workers', '8'][0m
+[0.192s] [34mcolcon[0m [1;30mDEBUG[0m [32mParsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0xffffbb0957b0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffffbb46eb90>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffffbb46eb90>>)[0m
+[0.451s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(colcon_meta) check parameters
+[0.452s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) check parameters
+[0.452s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) check parameters
+[0.452s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) check parameters
+[0.452s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(colcon_meta) discover
+[0.452s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) discover
+[0.452s] [34mcolcon.colcon_core.package_discovery[0m [1;30mINFO[0m Crawling recursively for packages in '/home/booster/Work/robocuppublic'
+[0.452s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ignore'
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ignore_ament_install'
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['colcon_pkg']
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'colcon_pkg'
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['colcon_meta']
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'colcon_meta'
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['ros']
+[0.453s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'ros'
+[0.473s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['cmake', 'python']
+[0.473s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'cmake'
+[0.473s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'python'
+[0.473s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extensions ['python_setup_py']
+[0.473s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(.) by extension 'python_setup_py'
+[0.473s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) by extension 'ignore'
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(build) ignored
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extensions ['ignore', 'ignore_ament_install']
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'ignore'
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'ignore_ament_install'
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extensions ['colcon_pkg']
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'colcon_pkg'
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extensions ['colcon_meta']
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'colcon_meta'
+[0.474s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extensions ['ros']
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'ros'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extensions ['cmake', 'python']
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'cmake'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'python'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extensions ['python_setup_py']
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(configs) by extension 'python_setup_py'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extensions ['ignore', 'ignore_ament_install']
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'ignore'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'ignore_ament_install'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extensions ['colcon_pkg']
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'colcon_pkg'
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extensions ['colcon_meta']
+[0.475s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'colcon_meta'
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extensions ['ros']
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'ros'
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extensions ['cmake', 'python']
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'cmake'
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'python'
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extensions ['python_setup_py']
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(distribution) by extension 'python_setup_py'
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) by extension 'ignore'
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(install) ignored
+[0.476s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) by extension 'ignore'
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(log) ignored
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'ignore'
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'ignore_ament_install'
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extensions ['colcon_pkg']
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'colcon_pkg'
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extensions ['colcon_meta']
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'colcon_meta'
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extensions ['ros']
+[0.477s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'ros'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extensions ['cmake', 'python']
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'cmake'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'python'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extensions ['python_setup_py']
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(scripts) by extension 'python_setup_py'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ignore'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ignore_ament_install'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['colcon_pkg']
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'colcon_pkg'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['colcon_meta']
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'colcon_meta'
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['ros']
+[0.478s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'ros'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['cmake', 'python']
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'cmake'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'python'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extensions ['python_setup_py']
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src) by extension 'python_setup_py'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extensions ['ignore', 'ignore_ament_install']
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extension 'ignore'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extension 'ignore_ament_install'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extensions ['colcon_pkg']
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extension 'colcon_pkg'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extensions ['colcon_meta']
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extension 'colcon_meta'
+[0.479s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extensions ['ros']
+[0.480s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_msgs) by extension 'ros'
+[0.485s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/booster_msgs' with type 'ros.ament_cmake' and name 'booster_msgs'[0m
+[0.485s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.485s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extension 'ignore'
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extension 'ignore_ament_install'
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extensions ['colcon_pkg']
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extension 'colcon_pkg'
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extensions ['colcon_meta']
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extension 'colcon_meta'
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extensions ['ros']
+[0.486s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/booster_ros2_interface) by extension 'ros'
+[0.488s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/booster_ros2_interface' with type 'ros.ament_cmake' and name 'booster_interface'[0m
+[0.488s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extensions ['ignore', 'ignore_ament_install']
+[0.488s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extension 'ignore'
+[0.488s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extension 'ignore_ament_install'
+[0.489s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extensions ['colcon_pkg']
+[0.489s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extension 'colcon_pkg'
+[0.489s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extensions ['colcon_meta']
+[0.489s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extension 'colcon_meta'
+[0.489s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extensions ['ros']
+[0.489s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/brain) by extension 'ros'
+[0.492s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/brain' with type 'ros.ament_cmake' and name 'brain'[0m
+[0.492s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.492s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extension 'ignore'
+[0.492s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extension 'ignore_ament_install'
+[0.492s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extensions ['colcon_pkg']
+[0.492s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extension 'colcon_pkg'
+[0.493s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extensions ['colcon_meta']
+[0.493s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extension 'colcon_meta'
+[0.493s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extensions ['ros']
+[0.493s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/game_controller) by extension 'ros'
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/game_controller' with type 'ros.ament_cmake' and name 'game_controller'[0m
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'ignore'
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'ignore_ament_install'
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extensions ['colcon_pkg']
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'colcon_pkg'
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extensions ['colcon_meta']
+[0.494s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'colcon_meta'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extensions ['ros']
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'ros'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extensions ['cmake', 'python']
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'cmake'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'python'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extensions ['python_setup_py']
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface) by extension 'python_setup_py'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extensions ['ignore', 'ignore_ament_install']
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'ignore'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'ignore_ament_install'
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extensions ['colcon_pkg']
+[0.495s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'colcon_pkg'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extensions ['colcon_meta']
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'colcon_meta'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extensions ['ros']
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'ros'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extensions ['cmake', 'python']
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'cmake'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'python'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extensions ['python_setup_py']
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src) by extension 'python_setup_py'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extension 'ignore'
+[0.496s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extension 'ignore_ament_install'
+[0.497s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extensions ['colcon_pkg']
+[0.497s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extension 'colcon_pkg'
+[0.497s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extensions ['colcon_meta']
+[0.497s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extension 'colcon_meta'
+[0.497s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extensions ['ros']
+[0.497s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/game_controller_interface) by extension 'ros'
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/robocup_ros2_interface/src/game_controller_interface' with type 'ros.ament_cmake' and name 'game_controller_interface'[0m
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extension 'ignore'
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extension 'ignore_ament_install'
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extensions ['colcon_pkg']
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extension 'colcon_pkg'
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extensions ['colcon_meta']
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extension 'colcon_meta'
+[0.498s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extensions ['ros']
+[0.499s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/robocup_ros2_interface/src/vision_interface) by extension 'ros'
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/robocup_ros2_interface/src/vision_interface' with type 'ros.ament_cmake' and name 'vision_interface'[0m
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extensions ['ignore', 'ignore_ament_install']
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extension 'ignore'
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extension 'ignore_ament_install'
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extensions ['colcon_pkg']
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extension 'colcon_pkg'
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extensions ['colcon_meta']
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extension 'colcon_meta'
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extensions ['ros']
+[0.500s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/sound_play) by extension 'ros'
+[0.501s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/sound_play' with type 'ros.ament_python' and name 'sound_play'[0m
+[0.501s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extensions ['ignore', 'ignore_ament_install']
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extension 'ignore'
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extension 'ignore_ament_install'
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extensions ['colcon_pkg']
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extension 'colcon_pkg'
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extensions ['colcon_meta']
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extension 'colcon_meta'
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extensions ['ros']
+[0.502s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(src/vision) by extension 'ros'
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mDEBUG[0m [32mPackage 'src/vision' with type 'ros.ament_cmake' and name 'vision'[0m
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extensions ['ignore', 'ignore_ament_install']
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'ignore'
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'ignore_ament_install'
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extensions ['colcon_pkg']
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'colcon_pkg'
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extensions ['colcon_meta']
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'colcon_meta'
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extensions ['ros']
+[0.504s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'ros'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extensions ['cmake', 'python']
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'cmake'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'python'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extensions ['python_setup_py']
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils) by extension 'python_setup_py'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extensions ['ignore', 'ignore_ament_install']
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'ignore'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'ignore_ament_install'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extensions ['colcon_pkg']
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'colcon_pkg'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extensions ['colcon_meta']
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'colcon_meta'
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extensions ['ros']
+[0.505s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'ros'
+[0.506s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extensions ['cmake', 'python']
+[0.506s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'cmake'
+[0.506s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'python'
+[0.506s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extensions ['python_setup_py']
+[0.506s] [34mcolcon.colcon_core.package_identification[0m [1;30mLevel 1[0m _identify(utils/service) by extension 'python_setup_py'
+[0.506s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(recursive) using defaults
+[0.506s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) discover
+[0.506s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(ignore) using defaults
+[0.506s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) discover
+[0.506s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(path) using defaults
+[0.569s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(prefix_path) check parameters
+[0.569s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(prefix_path) discover
+[0.573s] [34mcolcon.colcon_installed_package_information.package_discovery[0m [1;30mDEBUG[0m [32mFound 272 installed packages in /opt/ros/humble[0m
+[0.575s] [34mcolcon.colcon_core.package_discovery[0m [1;30mLevel 1[0m discover_packages(prefix_path) using defaults
+[0.630s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'cmake_args' from command line to 'None'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'cmake_target' from command line to 'None'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'cmake_clean_cache' from command line to 'False'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'cmake_clean_first' from command line to 'False'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'cmake_force_configure' from command line to 'False'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'ament_cmake_args' from command line to 'None'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'catkin_cmake_args' from command line to 'None'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_interface' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'booster_interface' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/booster_interface', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/booster_interface', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/booster_ros2_interface', 'symlink_install': True, 'test_result_base': None}[0m
+[0.631s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'cmake_args' from command line to 'None'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'cmake_target' from command line to 'None'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'cmake_clean_cache' from command line to 'False'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'cmake_clean_first' from command line to 'False'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'cmake_force_configure' from command line to 'False'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'ament_cmake_args' from command line to 'None'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'catkin_cmake_args' from command line to 'None'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'booster_msgs' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'booster_msgs' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/booster_msgs', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/booster_msgs', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/booster_msgs', 'symlink_install': True, 'test_result_base': None}[0m
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'cmake_args' from command line to 'None'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'cmake_target' from command line to 'None'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.632s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'cmake_clean_cache' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'cmake_clean_first' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'cmake_force_configure' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'ament_cmake_args' from command line to 'None'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'catkin_cmake_args' from command line to 'None'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller_interface' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'game_controller_interface' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/game_controller_interface', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/game_controller_interface', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface', 'symlink_install': True, 'test_result_base': None}[0m
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'cmake_args' from command line to 'None'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'cmake_target' from command line to 'None'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'cmake_clean_cache' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'cmake_clean_first' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'cmake_force_configure' from command line to 'False'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'ament_cmake_args' from command line to 'None'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'catkin_cmake_args' from command line to 'None'
+[0.633s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'sound_play' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'sound_play' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/sound_play', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/sound_play', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/sound_play', 'symlink_install': True, 'test_result_base': None}[0m
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'cmake_args' from command line to 'None'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'cmake_target' from command line to 'None'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'cmake_clean_cache' from command line to 'False'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'cmake_clean_first' from command line to 'False'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'cmake_force_configure' from command line to 'False'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'ament_cmake_args' from command line to 'None'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'catkin_cmake_args' from command line to 'None'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision_interface' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.634s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'vision_interface' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/vision_interface', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/vision_interface', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/vision_interface', 'symlink_install': True, 'test_result_base': None}[0m
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'cmake_args' from command line to 'None'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'cmake_target' from command line to 'None'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'cmake_clean_cache' from command line to 'False'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'cmake_clean_first' from command line to 'False'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'cmake_force_configure' from command line to 'False'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'ament_cmake_args' from command line to 'None'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'catkin_cmake_args' from command line to 'None'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'brain' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.635s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'brain' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/brain', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/brain', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/brain', 'symlink_install': True, 'test_result_base': None}[0m
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'cmake_args' from command line to 'None'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'cmake_target' from command line to 'None'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'cmake_clean_cache' from command line to 'False'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'cmake_clean_first' from command line to 'False'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'cmake_force_configure' from command line to 'False'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'ament_cmake_args' from command line to 'None'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'catkin_cmake_args' from command line to 'None'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'game_controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'game_controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/game_controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/game_controller', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/game_controller', 'symlink_install': True, 'test_result_base': None}[0m
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'cmake_args' from command line to 'None'
+[0.636s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'cmake_target' from command line to 'None'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'cmake_clean_cache' from command line to 'False'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'cmake_clean_first' from command line to 'False'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'cmake_force_configure' from command line to 'False'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'ament_cmake_args' from command line to 'None'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'catkin_cmake_args' from command line to 'None'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mLevel 5[0m set package 'vision' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.637s] [34mcolcon.colcon_core.verb[0m [1;30mDEBUG[0m [32mBuilding package 'vision' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/booster/Work/robocuppublic/build/vision', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/booster/Work/robocuppublic/install/vision', 'merge_install': False, 'path': '/home/booster/Work/robocuppublic/src/vision', 'symlink_install': True, 'test_result_base': None}[0m
+[0.637s] [34mcolcon.colcon_core.executor[0m [1;30mINFO[0m Executing jobs using 'parallel' executor
+[0.639s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mrun_until_complete[0m
+[0.640s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface' with build type 'ament_cmake'
+[0.640s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface'
+[0.644s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.644s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.645s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[0.649s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/vision_interface' with build type 'ament_cmake'
+[0.649s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/vision_interface'
+[0.650s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.650s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[0.654s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/booster_ros2_interface' with build type 'ament_cmake'
+[0.655s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/booster_ros2_interface'
+[0.655s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.655s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[0.661s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/booster_msgs' with build type 'ament_cmake'
+[0.661s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/booster_msgs'
+[0.662s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.662s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[0.666s] [34mcolcon.colcon_ros.task.ament_python.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/sound_play' with build type 'ament_python'
+[0.666s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('sound_play', 'ament_prefix_path')
+[0.666s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/hook/ament_prefix_path.ps1'
+[0.668s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/hook/ament_prefix_path.dsv'
+[0.668s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/hook/ament_prefix_path.sh'
+[0.670s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.670s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[0.681s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/game_controller_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/game_controller_interface[0m
+[0.686s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/vision_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/vision_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/vision_interface[0m
+[0.692s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/booster_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/booster_ros2_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/booster_interface[0m
+[0.698s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/booster_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/booster_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/booster_msgs[0m
+[1.174s] [34mcolcon.colcon_core.task.python.build[0m [1;30mINFO[0m Building Python package in '/home/booster/Work/robocuppublic/src/sound_play'
+[1.175s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.175s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[1.863s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/sound_play': PYTHONPATH=/home/booster/Work/robocuppublic/build/sound_play/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/booster/Work/robocuppublic/install/sound_play/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/booster/Work/robocuppublic/build/sound_play/build --no-deps symlink_data[0m
+[2.676s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('sound_play', 'pythonpath_develop')
+[2.676s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/build/sound_play/share/sound_play/hook/pythonpath_develop.ps1'
+[2.679s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/sound_play' returned '0': PYTHONPATH=/home/booster/Work/robocuppublic/build/sound_play/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/booster/Work/robocuppublic/install/sound_play/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/booster/Work/robocuppublic/build/sound_play/build --no-deps symlink_data[0m
+[2.679s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/build/sound_play/share/sound_play/hook/pythonpath_develop.dsv'
+[2.680s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/build/sound_play/share/sound_play/hook/pythonpath_develop.sh'
+[2.686s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play' for CMake module files
+[2.687s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play' for CMake config files
+[2.690s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play/lib'
+[2.691s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play/bin'
+[2.691s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play/lib/pkgconfig/sound_play.pc'
+[2.692s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play/lib/python3.10/site-packages'
+[2.693s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('sound_play', 'pythonpath')
+[2.693s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/hook/pythonpath.ps1'
+[2.697s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/hook/pythonpath.dsv'
+[2.698s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/hook/pythonpath.sh'
+[2.699s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/sound_play/bin'
+[2.700s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(sound_play)
+[2.700s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/package.ps1'
+[2.702s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/package.dsv'
+[2.703s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/package.sh'
+[2.706s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/package.bash'
+[2.707s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/sound_play/share/sound_play/package.zsh'
+[2.708s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/sound_play/share/colcon-core/packages/sound_play)
+[3.766s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/booster_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/booster_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/booster_msgs[0m
+[3.770s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/booster_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/booster_msgs -- -j8 -l8[0m
+[4.798s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/game_controller_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/game_controller_interface[0m
+[4.799s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/game_controller_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/game_controller_interface -- -j8 -l8[0m
+[5.346s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/booster_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/booster_ros2_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/booster_interface[0m
+[5.347s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/booster_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/booster_interface -- -j8 -l8[0m
+[6.229s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/vision_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/vision_interface -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/vision_interface[0m
+[6.230s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/vision_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/vision_interface -- -j8 -l8[0m
+[14.002s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/booster_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/booster_msgs -- -j8 -l8[0m
+[14.023s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/booster_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/booster_msgs[0m
+[15.820s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(booster_msgs)
+[15.821s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs' for CMake module files
+[15.822s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/booster_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/booster_msgs[0m
+[15.823s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs' for CMake config files
+[15.825s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_msgs', 'cmake_prefix_path')
+[15.826s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/cmake_prefix_path.ps1'
+[15.827s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/cmake_prefix_path.dsv'
+[15.827s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/cmake_prefix_path.sh'
+[15.828s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/lib'
+[15.829s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_msgs', 'ld_library_path_lib')
+[15.829s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/ld_library_path_lib.ps1'
+[15.830s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/ld_library_path_lib.dsv'
+[15.831s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/ld_library_path_lib.sh'
+[15.832s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/bin'
+[15.832s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/lib/pkgconfig/booster_msgs.pc'
+[15.832s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/lib/python3.10/site-packages'
+[15.833s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/bin'
+[15.833s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.ps1'
+[15.834s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.dsv'
+[15.835s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.sh'
+[15.836s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.bash'
+[15.836s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.zsh'
+[15.837s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/booster_msgs/share/colcon-core/packages/booster_msgs)
+[15.838s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(booster_msgs)
+[15.838s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs' for CMake module files
+[15.839s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs' for CMake config files
+[15.841s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_msgs', 'cmake_prefix_path')
+[15.841s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/cmake_prefix_path.ps1'
+[15.842s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/cmake_prefix_path.dsv'
+[15.843s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/cmake_prefix_path.sh'
+[15.843s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/lib'
+[15.844s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_msgs', 'ld_library_path_lib')
+[15.844s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/ld_library_path_lib.ps1'
+[15.845s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/ld_library_path_lib.dsv'
+[15.845s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/hook/ld_library_path_lib.sh'
+[15.846s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/bin'
+[15.846s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/lib/pkgconfig/booster_msgs.pc'
+[15.846s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/lib/python3.10/site-packages'
+[15.846s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_msgs/bin'
+[15.847s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.ps1'
+[15.848s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.dsv'
+[15.848s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.sh'
+[15.849s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.bash'
+[15.850s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.zsh'
+[15.850s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/booster_msgs/share/colcon-core/packages/booster_msgs)
+[26.296s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/game_controller_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/game_controller_interface -- -j8 -l8[0m
+[26.300s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/game_controller_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/game_controller_interface[0m
+[28.142s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(game_controller_interface)
+[28.143s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface' for CMake module files
+[28.143s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/game_controller_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/game_controller_interface[0m
+[28.144s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface' for CMake config files
+[28.147s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('game_controller_interface', 'cmake_prefix_path')
+[28.147s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/cmake_prefix_path.ps1'
+[28.148s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/cmake_prefix_path.dsv'
+[28.149s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/cmake_prefix_path.sh'
+[28.150s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/lib'
+[28.150s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('game_controller_interface', 'ld_library_path_lib')
+[28.151s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/ld_library_path_lib.ps1'
+[28.151s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/ld_library_path_lib.dsv'
+[28.152s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/ld_library_path_lib.sh'
+[28.152s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/bin'
+[28.153s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/lib/pkgconfig/game_controller_interface.pc'
+[28.153s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/lib/python3.10/site-packages'
+[28.153s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/bin'
+[28.154s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.ps1'
+[28.155s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.dsv'
+[28.156s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.sh'
+[28.157s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.bash'
+[28.157s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.zsh'
+[28.158s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/game_controller_interface/share/colcon-core/packages/game_controller_interface)
+[28.160s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(game_controller_interface)
+[28.160s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface' for CMake module files
+[28.161s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface' for CMake config files
+[28.164s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('game_controller_interface', 'cmake_prefix_path')
+[28.165s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/cmake_prefix_path.ps1'
+[28.166s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/cmake_prefix_path.dsv'
+[28.167s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/cmake_prefix_path.sh'
+[28.170s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/lib'
+[28.170s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('game_controller_interface', 'ld_library_path_lib')
+[28.171s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/ld_library_path_lib.ps1'
+[28.172s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/ld_library_path_lib.dsv'
+[28.173s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/hook/ld_library_path_lib.sh'
+[28.173s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/bin'
+[28.174s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/lib/pkgconfig/game_controller_interface.pc'
+[28.174s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/lib/python3.10/site-packages'
+[28.174s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller_interface/bin'
+[28.175s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.ps1'
+[28.176s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.dsv'
+[28.177s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.sh'
+[28.178s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.bash'
+[28.179s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller_interface/share/game_controller_interface/package.zsh'
+[28.179s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/game_controller_interface/share/colcon-core/packages/game_controller_interface)
+[28.181s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/game_controller' with build type 'ament_cmake'
+[28.181s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/game_controller'
+[28.181s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[28.181s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[28.199s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/game_controller': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/booster/Work/robocuppublic/src/game_controller -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/game_controller[0m
+[30.221s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/game_controller' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/booster/Work/robocuppublic/src/game_controller -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/game_controller[0m
+[30.224s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/game_controller': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/game_controller -- -j8 -l8[0m
+[45.343s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/game_controller' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/game_controller -- -j8 -l8[0m
+[45.346s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/game_controller': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/game_controller[0m
+[45.645s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(game_controller)
+[45.646s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller' for CMake module files
+[45.647s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/game_controller' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/game_controller[0m
+[45.648s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller' for CMake config files
+[45.648s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('game_controller', 'cmake_prefix_path')
+[45.649s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/hook/cmake_prefix_path.ps1'
+[45.650s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/hook/cmake_prefix_path.dsv'
+[45.651s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/hook/cmake_prefix_path.sh'
+[45.653s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/lib'
+[45.653s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/bin'
+[45.653s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/lib/pkgconfig/game_controller.pc'
+[45.653s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/lib/python3.10/site-packages'
+[45.654s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/bin'
+[45.654s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.ps1'
+[45.655s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.dsv'
+[45.656s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.sh'
+[45.657s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.bash'
+[45.657s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.zsh'
+[45.658s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/game_controller/share/colcon-core/packages/game_controller)
+[45.660s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(game_controller)
+[45.660s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller' for CMake module files
+[45.662s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller' for CMake config files
+[45.663s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('game_controller', 'cmake_prefix_path')
+[45.664s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/hook/cmake_prefix_path.ps1'
+[45.665s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/hook/cmake_prefix_path.dsv'
+[45.665s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/hook/cmake_prefix_path.sh'
+[45.667s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/lib'
+[45.667s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/bin'
+[45.667s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/lib/pkgconfig/game_controller.pc'
+[45.668s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/lib/python3.10/site-packages'
+[45.669s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/game_controller/bin'
+[45.669s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.ps1'
+[45.670s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.dsv'
+[45.672s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.sh'
+[45.673s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.bash'
+[45.673s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/game_controller/share/game_controller/package.zsh'
+[45.674s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/game_controller/share/colcon-core/packages/game_controller)
+[50.653s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/vision_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/vision_interface -- -j8 -l8[0m
+[50.658s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/vision_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/vision_interface[0m
+[54.883s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(vision_interface)
+[54.884s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface' for CMake module files
+[54.885s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/vision_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/vision_interface[0m
+[54.886s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface' for CMake config files
+[54.889s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision_interface', 'cmake_prefix_path')
+[54.890s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/cmake_prefix_path.ps1'
+[54.891s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/cmake_prefix_path.dsv'
+[54.892s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/cmake_prefix_path.sh'
+[54.893s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/lib'
+[54.893s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision_interface', 'ld_library_path_lib')
+[54.893s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/ld_library_path_lib.ps1'
+[54.894s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/ld_library_path_lib.dsv'
+[54.894s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/ld_library_path_lib.sh'
+[54.895s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/bin'
+[54.895s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/lib/pkgconfig/vision_interface.pc'
+[54.895s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/lib/python3.10/site-packages'
+[54.896s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/bin'
+[54.896s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.ps1'
+[54.897s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.dsv'
+[54.898s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.sh'
+[54.899s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.bash'
+[54.899s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.zsh'
+[54.900s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/vision_interface/share/colcon-core/packages/vision_interface)
+[54.901s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(vision_interface)
+[54.901s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface' for CMake module files
+[54.902s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface' for CMake config files
+[54.905s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision_interface', 'cmake_prefix_path')
+[54.906s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/cmake_prefix_path.ps1'
+[54.907s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/cmake_prefix_path.dsv'
+[54.908s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/cmake_prefix_path.sh'
+[54.909s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/lib'
+[54.909s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision_interface', 'ld_library_path_lib')
+[54.909s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/ld_library_path_lib.ps1'
+[54.910s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/ld_library_path_lib.dsv'
+[54.911s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/hook/ld_library_path_lib.sh'
+[54.911s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/bin'
+[54.911s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/lib/pkgconfig/vision_interface.pc'
+[54.912s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/lib/python3.10/site-packages'
+[54.912s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision_interface/bin'
+[54.913s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.ps1'
+[54.915s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.dsv'
+[54.916s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.sh'
+[54.917s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.bash'
+[54.918s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision_interface/share/vision_interface/package.zsh'
+[54.919s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/vision_interface/share/colcon-core/packages/vision_interface)
+[54.919s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/vision' with build type 'ament_cmake'
+[54.920s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/vision'
+[54.920s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[54.921s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[54.936s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/vision': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/booster/Work/robocuppublic/src/vision -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/vision[0m
+[64.619s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/vision' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/booster/Work/robocuppublic/src/vision -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/vision[0m
+[64.623s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/vision': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/vision -- -j8 -l8[0m
+[80.878s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/booster_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/booster_interface -- -j8 -l8[0m
+[80.883s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/booster_interface': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/booster_interface[0m
+[87.781s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(booster_interface)
+[87.782s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface' for CMake module files
+[87.783s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/booster_interface' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/booster_interface[0m
+[87.784s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface' for CMake config files
+[87.789s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_interface', 'cmake_prefix_path')
+[87.790s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/cmake_prefix_path.ps1'
+[87.792s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/cmake_prefix_path.dsv'
+[87.793s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/cmake_prefix_path.sh'
+[87.794s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/lib'
+[87.795s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_interface', 'ld_library_path_lib')
+[87.795s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/ld_library_path_lib.ps1'
+[87.796s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/ld_library_path_lib.dsv'
+[87.796s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/ld_library_path_lib.sh'
+[87.797s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/bin'
+[87.797s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/lib/pkgconfig/booster_interface.pc'
+[87.798s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/lib/python3.10/site-packages'
+[87.798s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/bin'
+[87.798s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.ps1'
+[87.799s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.dsv'
+[87.800s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.sh'
+[87.801s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.bash'
+[87.801s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.zsh'
+[87.802s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/booster_interface/share/colcon-core/packages/booster_interface)
+[87.803s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(booster_interface)
+[87.803s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface' for CMake module files
+[87.805s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface' for CMake config files
+[87.810s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_interface', 'cmake_prefix_path')
+[87.810s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/cmake_prefix_path.ps1'
+[87.811s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/cmake_prefix_path.dsv'
+[87.812s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/cmake_prefix_path.sh'
+[87.813s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/lib'
+[87.813s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('booster_interface', 'ld_library_path_lib')
+[87.814s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/ld_library_path_lib.ps1'
+[87.814s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/ld_library_path_lib.dsv'
+[87.815s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/hook/ld_library_path_lib.sh'
+[87.816s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/bin'
+[87.816s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/lib/pkgconfig/booster_interface.pc'
+[87.817s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/lib/python3.10/site-packages'
+[87.817s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/booster_interface/bin'
+[87.817s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.ps1'
+[87.819s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.dsv'
+[87.820s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.sh'
+[87.821s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.bash'
+[87.821s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/booster_interface/share/booster_interface/package.zsh'
+[87.822s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/booster_interface/share/colcon-core/packages/booster_interface)
+[87.823s] [34mcolcon.colcon_ros.task.ament_cmake.build[0m [1;30mINFO[0m Building ROS package in '/home/booster/Work/robocuppublic/src/brain' with build type 'ament_cmake'
+[87.824s] [34mcolcon.colcon_cmake.task.cmake.build[0m [1;30mINFO[0m Building CMake package in '/home/booster/Work/robocuppublic/src/brain'
+[87.824s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[87.824s] [34mcolcon.colcon_core.shell[0m [1;30mDEBUG[0m [32mSkip shell extension 'dsv' for command environment[0m
+[87.854s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/brain': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/home/booster/Work/robocuppublic/install/booster_msgs/lib:/home/booster/Work/robocuppublic/install/booster_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/booster/Work/robocuppublic/src/brain -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/brain[0m
+[92.271s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/brain' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/home/booster/Work/robocuppublic/install/booster_msgs/lib:/home/booster/Work/robocuppublic/install/booster_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/booster/Work/robocuppublic/src/brain -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/brain[0m
+[92.273s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/brain': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/home/booster/Work/robocuppublic/install/booster_msgs/lib:/home/booster/Work/robocuppublic/install/booster_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/brain -- -j8 -l8[0m
+[282.337s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/vision' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/vision -- -j8 -l8[0m
+[282.342s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/vision': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/vision[0m
+[282.920s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(vision)
+[282.921s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision' for CMake module files
+[282.921s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/vision' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/vision[0m
+[282.922s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision' for CMake config files
+[282.922s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision', 'cmake_prefix_path')
+[282.923s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/cmake_prefix_path.ps1'
+[282.924s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/cmake_prefix_path.dsv'
+[282.924s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/cmake_prefix_path.sh'
+[282.925s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/lib'
+[282.926s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision', 'ld_library_path_lib')
+[282.926s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/ld_library_path_lib.ps1'
+[282.927s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/ld_library_path_lib.dsv'
+[282.927s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/ld_library_path_lib.sh'
+[282.928s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/bin'
+[282.928s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/lib/pkgconfig/vision.pc'
+[282.928s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/lib/python3.10/site-packages'
+[282.928s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/bin'
+[282.929s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.ps1'
+[282.930s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/vision/share/vision/package.dsv'
+[282.930s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.sh'
+[282.931s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.bash'
+[282.932s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.zsh'
+[282.933s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/vision/share/colcon-core/packages/vision)
+[282.934s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(vision)
+[282.934s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision' for CMake module files
+[282.935s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision' for CMake config files
+[282.936s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision', 'cmake_prefix_path')
+[282.936s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/cmake_prefix_path.ps1'
+[282.937s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/cmake_prefix_path.dsv'
+[282.938s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/cmake_prefix_path.sh'
+[282.939s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/lib'
+[282.939s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('vision', 'ld_library_path_lib')
+[282.940s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/ld_library_path_lib.ps1'
+[282.941s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/ld_library_path_lib.dsv'
+[282.942s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/vision/share/vision/hook/ld_library_path_lib.sh'
+[282.943s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/bin'
+[282.943s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/lib/pkgconfig/vision.pc'
+[282.944s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/lib/python3.10/site-packages'
+[282.944s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/vision/bin'
+[282.945s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.ps1'
+[282.946s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/vision/share/vision/package.dsv'
+[282.947s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.sh'
+[282.948s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.bash'
+[282.949s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/vision/share/vision/package.zsh'
+[282.950s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/vision/share/colcon-core/packages/vision)
+[311.311s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/brain' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/home/booster/Work/robocuppublic/install/booster_msgs/lib:/home/booster/Work/robocuppublic/install/booster_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/brain -- -j8 -l8[0m
+[311.314s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoking command in '/home/booster/Work/robocuppublic/build/brain': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/home/booster/Work/robocuppublic/install/booster_msgs/lib:/home/booster/Work/robocuppublic/install/booster_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/brain[0m
+[313.013s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(brain)
+[313.013s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain' for CMake module files
+[313.015s] [34mcolcon.colcon_core.event_handler.log_command[0m [1;30mDEBUG[0m [32mInvoked command in '/home/booster/Work/robocuppublic/build/brain' returned '0': AMENT_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/booster/Work/robocuppublic/install/vision_interface:/home/booster/Work/robocuppublic/install/game_controller_interface:/home/booster/Work/robocuppublic/install/booster_msgs:/home/booster/Work/robocuppublic/install/booster_interface:/opt/ros/humble LD_LIBRARY_PATH=/home/booster/Work/robocuppublic/install/vision_interface/lib:/home/booster/Work/robocuppublic/install/game_controller_interface/lib:/home/booster/Work/robocuppublic/install/booster_msgs/lib:/home/booster/Work/robocuppublic/install/booster_interface/lib:/usr/local/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda/lib64 PYTHONPATH=/home/booster/Work/robocuppublic/install/vision_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/game_controller_interface/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages:/home/booster/Work/robocuppublic/install/booster_interface/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/brain[0m
+[313.016s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain' for CMake config files
+[313.018s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('brain', 'cmake_prefix_path')
+[313.018s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/cmake_prefix_path.ps1'
+[313.019s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/cmake_prefix_path.dsv'
+[313.020s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/cmake_prefix_path.sh'
+[313.022s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/lib'
+[313.023s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('brain', 'ld_library_path_lib')
+[313.023s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/ld_library_path_lib.ps1'
+[313.025s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/ld_library_path_lib.dsv'
+[313.026s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/ld_library_path_lib.sh'
+[313.027s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/bin'
+[313.027s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/lib/pkgconfig/brain.pc'
+[313.028s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/lib/python3.10/site-packages'
+[313.029s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/bin'
+[313.030s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.ps1'
+[313.032s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/brain/share/brain/package.dsv'
+[313.033s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.sh'
+[313.033s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.bash'
+[313.034s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.zsh'
+[313.034s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/brain/share/colcon-core/packages/brain)
+[313.037s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_environment_scripts_only(brain)
+[313.037s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain' for CMake module files
+[313.040s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain' for CMake config files
+[313.041s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('brain', 'cmake_prefix_path')
+[313.042s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/cmake_prefix_path.ps1'
+[313.042s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/cmake_prefix_path.dsv'
+[313.043s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/cmake_prefix_path.sh'
+[313.046s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/lib'
+[313.046s] [34mcolcon.colcon_core.shell[0m [1;30mLevel 1[0m create_environment_hook('brain', 'ld_library_path_lib')
+[313.047s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/ld_library_path_lib.ps1'
+[313.048s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment descriptor '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/ld_library_path_lib.dsv'
+[313.048s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating environment hook '/home/booster/Work/robocuppublic/install/brain/share/brain/hook/ld_library_path_lib.sh'
+[313.049s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/bin'
+[313.049s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/lib/pkgconfig/brain.pc'
+[313.049s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/lib/python3.10/site-packages'
+[313.050s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m checking '/home/booster/Work/robocuppublic/install/brain/bin'
+[313.050s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.ps1'
+[313.052s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package descriptor '/home/booster/Work/robocuppublic/install/brain/share/brain/package.dsv'
+[313.055s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.sh'
+[313.056s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.bash'
+[313.057s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating package script '/home/booster/Work/robocuppublic/install/brain/share/brain/package.zsh'
+[313.057s] [34mcolcon.colcon_core.environment[0m [1;30mLevel 1[0m create_file_with_runtime_dependencies(/home/booster/Work/robocuppublic/install/brain/share/colcon-core/packages/brain)
+[313.058s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mclosing loop[0m
+[313.059s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mloop closed[0m
+[313.059s] [34mcolcon.colcon_parallel_executor.executor.parallel[0m [1;30mDEBUG[0m [32mrun_until_complete finished with '0'[0m
+[313.060s] [34mcolcon.colcon_core.event_reactor[0m [1;30mDEBUG[0m [32mjoining thread[0m
+[313.076s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[313.076s] [34mcolcon.colcon_core.plugin_system[0m [1;30mINFO[0m Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[313.076s] [34mcolcon.colcon_notification.desktop_notification[0m [1;30mINFO[0m Sending desktop notification using 'notify2'
+[313.104s] [34mcolcon.colcon_core.event_reactor[0m [1;30mDEBUG[0m [32mjoined thread[0m
+[313.105s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/booster/Work/robocuppublic/install/local_setup.ps1'
+[313.108s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix util module '/home/booster/Work/robocuppublic/install/_local_setup_util_ps1.py'
+[313.110s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/booster/Work/robocuppublic/install/setup.ps1'
+[313.111s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/booster/Work/robocuppublic/install/local_setup.sh'
+[313.113s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix util module '/home/booster/Work/robocuppublic/install/_local_setup_util_sh.py'
+[313.114s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/booster/Work/robocuppublic/install/setup.sh'
+[313.116s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/booster/Work/robocuppublic/install/local_setup.bash'
+[313.117s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/booster/Work/robocuppublic/install/setup.bash'
+[313.118s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix script '/home/booster/Work/robocuppublic/install/local_setup.zsh'
+[313.119s] [34mcolcon.colcon_core.shell[0m [1;30mINFO[0m Creating prefix chain script '/home/booster/Work/robocuppublic/install/setup.zsh'

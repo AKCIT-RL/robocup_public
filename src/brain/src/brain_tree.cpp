@@ -61,6 +61,7 @@ void BrainTree::init()
     REGISTER_BUILDER(MoveHead)
     REGISTER_BUILDER(CheckAndStandUp)
     REGISTER_BUILDER(Assist)
+    REGISTER_BUILDER(Positioning)
 
     // 注册 Locator 相关的节点
     brain->registerLocatorNodes(factory);
@@ -703,6 +704,117 @@ NodeStatus Assist::tick() {
     return NodeStatus::SUCCESS;
 }
 
+NodeStatus Positioning::tick()
+{
+    Pose2D start_pos = {}, ending_pos = {};
+    
+    double ttheta = 0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+
+    double tx = -11, ty = 0;
+
+    float offsetGoalie = 0.3;
+
+    float deltaPosThreshold = 0.5;
+
+    auto color = 0xFFFFFFFF;
+
+    // Calculate the average position of the ball from the buffer
+    Pose2D avgBallPos = {};
+    for (const auto &ball : brain->data->ballBuffer) {
+        avgBallPos.x += ball.posToField.x;
+        avgBallPos.y += ball.posToField.y;
+    }
+
+    avgBallPos.x /= brain->data->ballBuffer.size();
+    avgBallPos.y /= brain->data->ballBuffer.size();
+
+    start_pos.x = brain->data->ballBuffer[0].posToField.x;
+    start_pos.y = brain->data->ballBuffer[0].posToField.y;
+    ending_pos.x = brain->data->ballBuffer[2].posToField.x;
+    ending_pos.y = brain->data->ballBuffer[2].posToField.y;
+
+    double goal_x = -(brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.penaltyAreaLength);
+    double goal_y = 0;
+    if (abs(start_pos.x - ending_pos.x) > deltaPosThreshold || abs(start_pos.y - ending_pos.y) > deltaPosThreshold) {
+        // If the ball has moved, create a line from the start to the end position
+        double a = (ending_pos.y - start_pos.y) / (ending_pos.x - start_pos.x);
+        double b = start_pos.y - a * start_pos.x;
+
+        // Check intersection with the goal line
+        double expected_goal_y = a * goal_x + b;
+        
+        if (expected_goal_y > -brain->config->fieldDimensions.goalWidth / 2 && expected_goal_y < brain->config->fieldDimensions.goalWidth / 2) {
+            tx = goal_x;
+            ty = expected_goal_y;
+        }
+        else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2){
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+        }
+        else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2){
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+        }
+
+        color = 0xFF00FFFF;      
+    } else {
+        // Bola parada
+        double a = (goal_y - start_pos.y) / (goal_x - start_pos.x);
+        double b = start_pos.y - a * start_pos.x;
+    
+        double expected_goal_y = a * goal_x + b;
+
+        if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+            brain->data->ball.posToField.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+        }
+        else if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    brain->data->ball.posToField.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior direito
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+        }
+        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    brain->data->ball.posToField.y < -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior esquerdo
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 4;
+        }
+        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    brain->data->ball.posToField.y > (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior direito
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 4;
+        }
+        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    brain->data->ball.posToField.y < (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4) && 
+                    brain->data->ball.posToField.y > -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante central
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = 0.0;
+        }
+        else // Qualquer outra posição
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            ty = 0.0;
+        }
+
+        color = 0x00FFFFFF;
+    }
+
+    brain->client->moveToPoseOnField2(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance);
+
+    brain->log->log("field/expected_position",
+    rerun::Points2D({ {tx,
+                -ty} })
+    .with_radii({0.1})
+    .with_colors({color}));
+    
+    return NodeStatus::SUCCESS;
+}
+
 NodeStatus Adjust::tick()
 {
     auto log = [=](string msg) { 
@@ -945,6 +1057,10 @@ NodeStatus GoalieDecide::tick()
     double ballRange = brain->data->ball.range;
     double ballYaw = brain->data->ball.yawToRobot;
 
+    double field_position = -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength);
+
+    bool insidePenaltyArea = (brain->data->ball.posToField.x < field_position && brain->data->ball.posToField.x > -brain->config->fieldDimensions.length / 2 && brain->data->ball.posToField.y > -brain->config->fieldDimensions.penaltyAreaWidth / 2 && brain->data->ball.posToField.y < brain->config->fieldDimensions.penaltyAreaWidth / 2);
+
     string newDecision;
     auto color = 0xFFFFFFFF; 
     bool iKnowBallPos = brain->tree->getEntry<bool>("ball_location_known");
@@ -954,24 +1070,20 @@ NodeStatus GoalieDecide::tick()
         newDecision = "find";
         color = 0x0000FFFF;
     }
-    else if (brain->data->ball.posToField.x > 0 - static_cast<double>(lastDecision == "retreat"))
+    else if (!insidePenaltyArea)
     {
-        newDecision = "retreat";
-        color = 0xFF00FFFF;
-    } else if (ballRange > chaseRangeThreshold * (lastDecision == "chase" ? 0.9 : 1.0))
+        newDecision = "positioning";
+        color = 0xFFFF00FF;
+    }
+    else if (insidePenaltyArea && ballRange > 1.2)
     {
         newDecision = "chase";
         color = 0x00FF00FF;
     }
-    else if (angleIsGood)
+    else if (ballRange < 1.2) 
     {
         newDecision = "kick";
         color = 0xFF0000FF;
-    }
-    else
-    {
-        newDecision = "adjust";
-        color = 0x00FFFFFF;
     }
 
     setOutput("decision_out", newDecision);
@@ -983,7 +1095,6 @@ NodeStatus GoalieDecide::tick()
 
 tuple<double, double, double> Kick::_calcSpeed() {
     double vx, vy, msecKick;
-
 
     double vxLimit, vyLimit;
     getInput("vx_limit", vxLimit);
@@ -1090,7 +1201,6 @@ NodeStatus Kick::onRunning()
         return NodeStatus::SUCCESS;
     }
 
-
     double msecs = getInput<double>("min_msec_kick").value();
     double speed = getInput<double>("speed_limit").value();
     msecs = msecs + brain->data->ball.range / speed * 1000;
@@ -1105,8 +1215,7 @@ NodeStatus Kick::onRunning()
         double speed = getInput<double>("speed_limit").value();
         _speed += 0.1; 
         speed = min(speed, _speed);
-        // brain->client->crabWalk(angle, speed);
-        brain->client->highKick();
+        brain->client->crabWalk(angle, speed);
     }
 
     return NodeStatus::RUNNING;

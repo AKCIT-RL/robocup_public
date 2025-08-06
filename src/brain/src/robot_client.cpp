@@ -52,7 +52,13 @@ int RobotClient::standUp()
 int RobotClient::highKick()
 {
     booster_interface::msg::BoosterApiReqMsg msg;
-    msg.api_id = static_cast<int64_t>(booster_internal::robot::b1::LocoInternalApiId::kRLKickBall);
+
+    //kRLKickBall = 100011,
+    //KHighKick = 100001,
+    //kRLFancyKickBall = 100012,
+    //kEnableVisualKickMode = 100010,
+
+    msg.api_id = static_cast<int64_t>(booster_internal::robot::b1::LocoInternalApiId::KHighKick);
     nlohmann::json body;
     msg.body = body.dump();
 

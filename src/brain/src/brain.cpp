@@ -630,7 +630,10 @@ void Brain::updateBallMemory()
     updateRelativePos(data->tmBall);
     tree->setEntry<double>("ball_range", data->ball.range);
 
-
+    data->ballBuffer.insert(data->ballBuffer.begin(), data->ball);
+    if (data->ballBuffer.size() > 10) {
+        data->ballBuffer.pop_back(); 
+    }
 
     log->setTimeNow();
     log->logBall(

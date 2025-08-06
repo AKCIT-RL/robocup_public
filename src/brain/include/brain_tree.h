@@ -263,6 +263,22 @@ private:
     double _dir = 1.0; 
 };
 
+// Chasing the ball: If the ball is behind the robot, it will move around to the back of the ball.
+class Positioning : public SyncActionNode
+{
+public:
+    Positioning(const string &name, const NodeConfig &config, Brain *_brain) : SyncActionNode(name, config), brain(_brain) {}
+
+    static PortsList providedPorts()
+    {
+        return {};
+    }
+
+    NodeStatus tick() override;
+
+private:
+    Brain *brain;
+};
 
 class Adjust : public SyncActionNode
 {
