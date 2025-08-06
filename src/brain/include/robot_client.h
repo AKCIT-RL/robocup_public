@@ -121,6 +121,8 @@ public:
 
     bool isStandingStill(double timeBuffer = 1000);
 
+    int highKick();
+
 private:
     int call(booster_interface::msg::BoosterApiReqMsg msg);
     rclcpp::Publisher<booster_msgs::msg::RpcReqMsg>::SharedPtr publisher;

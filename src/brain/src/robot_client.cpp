@@ -49,6 +49,16 @@ int RobotClient::standUp()
     return call(msg);
 }
 
+int RobotClient::highKick()
+{
+    booster_interface::msg::BoosterApiReqMsg msg;
+    msg.api_id = static_cast<int64_t>(booster_internal::robot::b1::LocoInternalApiId::kRLKickBall);
+    nlohmann::json body;
+    msg.body = body.dump();
+
+    return call(msg);
+}
+
 int RobotClient::walkMode()
 {
     booster_interface::msg::BoosterApiReqMsg msg;
