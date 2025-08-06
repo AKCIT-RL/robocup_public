@@ -1,0 +1,250 @@
+[0.031s] Invoking command in '/home/booster/Work/robocuppublic/build/booster_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/booster_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/booster_msgs
+[0.119s] -- The C compiler identification is GNU 11.4.0
+[0.210s] -- The CXX compiler identification is GNU 11.4.0
+[0.220s] -- Detecting C compiler ABI info
+[0.331s] -- Detecting C compiler ABI info - done
+[0.340s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.340s] -- Detecting C compile features
+[0.340s] -- Detecting C compile features - done
+[0.345s] -- Detecting CXX compiler ABI info
+[0.479s] -- Detecting CXX compiler ABI info - done
+[0.489s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.490s] -- Detecting CXX compile features
+[0.490s] -- Detecting CXX compile features - done
+[0.495s] -- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.776s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.907s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.945s] -- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[0.951s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.961s] -- Found rosidl_adapter: 3.1.6 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.018s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.477s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[1.812s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.229s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[2.268s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[2.270s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[2.319s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[2.319s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[2.319s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[2.319s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[2.357s] -- Found PythonExtra: .so  
+[2.428s] -- Configuring done
+[2.484s] -- Generating done
+[2.499s] -- Build files have been written to: /home/booster/Work/robocuppublic/build/booster_msgs
+[2.515s] Invoked command in '/home/booster/Work/robocuppublic/build/booster_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/booster/Work/robocuppublic/src/booster_msgs -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/booster/Work/robocuppublic/install/booster_msgs
+[2.519s] Invoking command in '/home/booster/Work/robocuppublic/build/booster_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/booster_msgs -- -j8 -l8
+[2.592s] [  2%] [34m[1mGenerating C code for ROS interfaces[0m
+[2.611s] [  4%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[2.634s] [  4%] Built target ament_cmake_python_symlink_booster_msgs
+[3.026s] running egg_info
+[3.028s] creating booster_msgs.egg-info
+[3.029s] writing booster_msgs.egg-info/PKG-INFO
+[3.029s] writing dependency_links to booster_msgs.egg-info/dependency_links.txt
+[3.030s] writing top-level names to booster_msgs.egg-info/top_level.txt
+[3.030s] writing manifest file 'booster_msgs.egg-info/SOURCES.txt'
+[3.034s] reading manifest file 'booster_msgs.egg-info/SOURCES.txt'
+[3.035s] writing manifest file 'booster_msgs.egg-info/SOURCES.txt'
+[3.119s] [  4%] Built target ament_cmake_python_build_booster_msgs_egg
+[3.215s] [  4%] Built target booster_msgs__cpp
+[3.234s] [ 10%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[3.235s] [ 10%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[3.235s] [ 10%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_generator_c.dir/rosidl_generator_c/booster_msgs/msg/detail/rpc_req_msg__functions.c.o[0m
+[3.236s] [ 12%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_generator_c.dir/rosidl_generator_c/booster_msgs/msg/detail/rpc_resp_msg__functions.c.o[0m
+[3.239s] [ 14%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[3.250s] [ 17%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_generator_c.dir/rosidl_generator_c/booster_msgs/msg/detail/binary_data__functions.c.o[0m
+[3.346s] [ 19%] [32m[1mLinking C shared library libbooster_msgs__rosidl_generator_c.so[0m
+[3.407s] [ 19%] Built target booster_msgs__rosidl_generator_c
+[3.438s] [ 21%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[3.438s] [ 23%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[3.455s] [ 25%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[3.832s] [ 27%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/booster_msgs/msg/binary_data__type_support.cpp.o[0m
+[3.878s] [ 29%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/booster_msgs/msg/rpc_req_msg__type_support.cpp.o[0m
+[3.922s] [ 31%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/booster_msgs/msg/rpc_resp_msg__type_support.cpp.o[0m
+[3.926s] [ 34%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/booster_msgs/msg/detail/binary_data__type_support.cpp.o[0m
+[4.024s] [ 36%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/booster_msgs/msg/detail/dds_fastrtps/binary_data__type_support.cpp.o[0m
+[4.205s] [ 38%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/booster_msgs/msg/binary_data__type_support.cpp.o[0m
+[4.354s] [ 40%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/booster_msgs/msg/detail/binary_data__type_support_c.cpp.o[0m
+[4.382s] [ 42%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/booster_msgs/msg/rpc_req_msg__type_support.cpp.o[0m
+[4.427s] [ 44%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/booster_msgs/msg/detail/binary_data__type_support.c.o[0m
+[4.578s] [ 46%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_c.dir/rosidl_typesupport_c/booster_msgs/msg/rpc_resp_msg__type_support.cpp.o[0m
+[4.617s] [ 48%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/booster_msgs/msg/detail/rpc_req_msg__type_support.c.o[0m
+[4.737s] [ 51%] [32m[1mLinking CXX shared library libbooster_msgs__rosidl_typesupport_c.so[0m
+[4.807s] [ 53%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/booster_msgs/msg/detail/rpc_resp_msg__type_support.c.o[0m
+[4.934s] [ 53%] Built target booster_msgs__rosidl_typesupport_c
+[4.951s] [ 55%] [32m[1mLinking C shared library libbooster_msgs__rosidl_typesupport_introspection_c.so[0m
+[4.974s] [ 57%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/booster_msgs/msg/detail/rpc_req_msg__type_support.cpp.o[0m
+[5.058s] [ 59%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/booster_msgs/msg/detail/rpc_resp_msg__type_support.cpp.o[0m
+[5.069s] [ 61%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/booster_msgs/msg/detail/dds_fastrtps/rpc_req_msg__type_support.cpp.o[0m
+[5.122s] [ 63%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/booster_msgs/msg/detail/dds_fastrtps/rpc_resp_msg__type_support.cpp.o[0m
+[5.129s] [ 63%] Built target booster_msgs__rosidl_typesupport_introspection_c
+[5.166s] [ 65%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/booster_msgs/msg/detail/rpc_req_msg__type_support_c.cpp.o[0m
+[5.187s] [ 68%] [32m[1mLinking CXX shared library libbooster_msgs__rosidl_typesupport_cpp.so[0m
+[5.202s] [ 70%] [32mBuilding CXX object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/booster_msgs/msg/detail/rpc_resp_msg__type_support_c.cpp.o[0m
+[5.418s] [ 70%] Built target booster_msgs__rosidl_typesupport_cpp
+[6.354s] [ 72%] [32m[1mLinking CXX shared library libbooster_msgs__rosidl_typesupport_fastrtps_c.so[0m
+[6.554s] [ 74%] [32m[1mLinking CXX shared library libbooster_msgs__rosidl_typesupport_introspection_cpp.so[0m
+[6.713s] [ 76%] [32m[1mLinking CXX shared library libbooster_msgs__rosidl_typesupport_fastrtps_cpp.so[0m
+[6.723s] [ 76%] Built target booster_msgs__rosidl_typesupport_fastrtps_c
+[6.851s] [ 76%] Built target booster_msgs__rosidl_typesupport_introspection_cpp
+[6.924s] [ 76%] Built target booster_msgs__rosidl_typesupport_fastrtps_cpp
+[7.073s] [ 76%] Built target booster_msgs
+[7.156s] [ 78%] [34m[1mGenerating Python code for ROS interfaces[0m
+[8.746s] [ 78%] Built target booster_msgs__py
+[9.028s] [ 80%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_generator_py.dir/rosidl_generator_py/booster_msgs/msg/_binary_data_s.c.o[0m
+[9.043s] [ 82%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_generator_py.dir/rosidl_generator_py/booster_msgs/msg/_rpc_resp_msg_s.c.o[0m
+[9.065s] [ 85%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_generator_py.dir/rosidl_generator_py/booster_msgs/msg/_rpc_req_msg_s.c.o[0m
+[9.699s] [ 87%] [32m[1mLinking C shared library rosidl_generator_py/booster_msgs/libbooster_msgs__rosidl_generator_py.so[0m
+[10.037s] [ 87%] Built target booster_msgs__rosidl_generator_py
+[10.203s] [ 89%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/booster_msgs/_booster_msgs_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[10.248s] [ 91%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/booster_msgs/_booster_msgs_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[10.257s] [ 93%] [32mBuilding C object CMakeFiles/booster_msgs__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/booster_msgs/_booster_msgs_s.ep.rosidl_typesupport_c.c.o[0m
+[10.737s] [ 95%] [32m[1mLinking C shared library rosidl_generator_py/booster_msgs/booster_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so[0m
+[10.760s] [ 97%] [32m[1mLinking C shared library rosidl_generator_py/booster_msgs/booster_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so[0m
+[10.779s] [100%] [32m[1mLinking C shared library rosidl_generator_py/booster_msgs/booster_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so[0m
+[10.985s] [100%] Built target booster_msgs__rosidl_typesupport_introspection_c__pyext
+[11.028s] [100%] Built target booster_msgs__rosidl_typesupport_c__pyext
+[11.031s] [100%] Built target booster_msgs__rosidl_typesupport_fastrtps_c__pyext
+[11.121s] Invoked command in '/home/booster/Work/robocuppublic/build/booster_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/booster/Work/robocuppublic/build/booster_msgs -- -j8 -l8
+[11.175s] Invoking command in '/home/booster/Work/robocuppublic/build/booster_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/booster_msgs
+[11.229s] -- Install configuration: ""
+[11.235s] -- Execute custom install script
+[11.236s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/ament_index/resource_index/rosidl_interfaces/booster_msgs
+[11.294s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/binary_data.h
+[11.347s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__functions.h
+[11.431s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__struct.h
+[11.481s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__type_support.h
+[11.538s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__functions.h
+[11.577s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__struct.h
+[11.638s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__type_support.h
+[11.734s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__functions.h
+[11.797s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__struct.h
+[11.842s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__type_support.h
+[11.906s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rosidl_generator_c__visibility_control.h
+[11.935s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rpc_req_msg.h
+[11.985s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rpc_resp_msg.h
+[12.025s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/library_path.sh
+[12.084s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/library_path.dsv
+[12.137s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__rosidl_typesupport_fastrtps_c.h
+[12.172s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__rosidl_typesupport_fastrtps_c.h
+[12.194s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__rosidl_typesupport_fastrtps_c.h
+[12.231s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[12.276s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__rosidl_typesupport_introspection_c.h
+[12.341s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__rosidl_typesupport_introspection_c.h
+[12.380s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__rosidl_typesupport_introspection_c.h
+[12.423s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[12.465s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/binary_data.hpp
+[12.508s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__builder.hpp
+[12.555s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__struct.hpp
+[12.595s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__traits.hpp
+[12.634s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__type_support.hpp
+[12.685s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__builder.hpp
+[12.729s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__struct.hpp
+[12.749s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__traits.hpp
+[12.790s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__type_support.hpp
+[12.834s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__builder.hpp
+[12.877s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__struct.hpp
+[12.909s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__traits.hpp
+[12.926s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__type_support.hpp
+[12.982s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[13.025s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rpc_req_msg.hpp
+[13.070s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rpc_resp_msg.hpp
+[13.132s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__rosidl_typesupport_fastrtps_cpp.hpp
+[13.192s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__rosidl_typesupport_fastrtps_cpp.hpp
+[13.226s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__rosidl_typesupport_fastrtps_cpp.hpp
+[13.294s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[13.336s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/binary_data__rosidl_typesupport_introspection_cpp.hpp
+[13.389s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_req_msg__rosidl_typesupport_introspection_cpp.hpp
+[13.431s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/include/booster_msgs/booster_msgs/msg/detail/rpc_resp_msg__rosidl_typesupport_introspection_cpp.hpp
+[13.475s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/pythonpath.sh
+[13.522s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/pythonpath.dsv
+[13.562s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs-0.0.0-py3.10.egg-info/PKG-INFO
+[13.606s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs-0.0.0-py3.10.egg-info/SOURCES.txt
+[13.648s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs-0.0.0-py3.10.egg-info/dependency_links.txt
+[13.696s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs-0.0.0-py3.10.egg-info/top_level.txt
+[13.736s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/__init__.py
+[13.754s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/_booster_msgs_s.ep.rosidl_typesupport_c.c
+[13.771s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/_booster_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[13.803s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/_booster_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[13.844s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/booster_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[13.893s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/booster_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[13.923s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/booster_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[13.975s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/libbooster_msgs__rosidl_generator_py.so
+[14.008s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/__init__.py
+[14.033s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_binary_data.py
+[14.053s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_binary_data_s.c
+[14.070s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_rpc_req_msg.py
+[14.116s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_rpc_req_msg_s.c
+[14.134s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_rpc_resp_msg.py
+[14.173s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_rpc_resp_msg_s.c
+[14.209s] -- Up-to-date symlink: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/booster_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[14.209s] -- Up-to-date symlink: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/booster_msgs_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[14.209s] -- Up-to-date symlink: /home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/booster_msgs_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[14.209s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/msg/BinaryData.idl
+[14.253s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/msg/RpcReqMsg.idl
+[14.290s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/msg/RpcRespMsg.idl
+[14.331s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/msg/BinaryData.msg
+[14.367s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/msg/RpcReqMsg.msg
+[14.414s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/msg/RpcRespMsg.msg
+[14.488s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/ament_index/resource_index/package_run_dependencies/booster_msgs
+[14.526s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/ament_index/resource_index/parent_prefix_path/booster_msgs
+[14.572s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/ament_prefix_path.sh
+[14.632s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/ament_prefix_path.dsv
+[14.702s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/path.sh
+[14.747s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/environment/path.dsv
+[14.790s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/local_setup.bash
+[14.831s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/local_setup.sh
+[14.885s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/local_setup.zsh
+[14.934s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/local_setup.dsv
+[14.965s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.dsv
+[14.991s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/ament_index/resource_index/packages/booster_msgs
+[15.022s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/rosidl_cmake-extras.cmake
+[15.064s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[15.083s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[15.101s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[15.127s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[15.153s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[15.209s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[15.267s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgsConfig.cmake
+[15.314s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgsConfig-version.cmake
+[15.347s] -- Symlinking: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/package.xml
+[15.377s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_generator_c.so
+[15.377s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_generator_c.so" to ""
+[15.377s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_fastrtps_c.so
+[15.377s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_fastrtps_c.so" to ""
+[15.377s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_introspection_c.so
+[15.377s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_introspection_c.so" to ""
+[15.377s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_c.so
+[15.378s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_c.so" to ""
+[15.378s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_fastrtps_cpp.so
+[15.378s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_fastrtps_cpp.so" to ""
+[15.378s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_introspection_cpp.so
+[15.378s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_introspection_cpp.so" to ""
+[15.378s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_cpp.so
+[15.378s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_typesupport_cpp.so" to ""
+[15.472s] Listing '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs'...
+[15.472s] Compiling '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/__init__.py'...
+[15.472s] Listing '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg'...
+[15.472s] Compiling '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/__init__.py'...
+[15.472s] Compiling '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_binary_data.py'...
+[15.472s] Compiling '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_rpc_req_msg.py'...
+[15.473s] Compiling '/home/booster/Work/robocuppublic/install/booster_msgs/local/lib/python3.10/dist-packages/booster_msgs/msg/_rpc_resp_msg.py'...
+[15.486s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_generator_py.so
+[15.487s] -- Set runtime path of "/home/booster/Work/robocuppublic/install/booster_msgs/lib/libbooster_msgs__rosidl_generator_py.so" to ""
+[15.487s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_generator_cExport.cmake
+[15.487s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_generator_cExport-noconfig.cmake
+[15.487s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[15.488s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[15.488s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_introspection_cExport.cmake
+[15.488s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[15.488s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_cExport.cmake
+[15.489s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[15.489s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_generator_cppExport.cmake
+[15.489s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[15.489s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[15.490s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[15.490s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[15.490s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_cppExport.cmake
+[15.490s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/booster_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[15.491s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_generator_pyExport.cmake
+[15.491s] -- Installing: /home/booster/Work/robocuppublic/install/booster_msgs/share/booster_msgs/cmake/export_booster_msgs__rosidl_generator_pyExport-noconfig.cmake
+[15.503s] Invoked command in '/home/booster/Work/robocuppublic/build/booster_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/booster/Work/robocuppublic/build/booster_msgs

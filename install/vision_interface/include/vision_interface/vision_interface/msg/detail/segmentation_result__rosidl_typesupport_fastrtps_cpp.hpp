@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/vision_interface/rosidl_typesupport_fastrtps_cpp/vision_interface/msg/detail/segmentation_result__rosidl_typesupport_fastrtps_cpp.hpp

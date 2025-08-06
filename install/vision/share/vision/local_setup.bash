@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/vision/ament_cmake_environment_hooks/local_setup.bash

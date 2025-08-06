@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/brain/rosidl_generator_c/brain/msg/rosidl_generator_c__visibility_control.h

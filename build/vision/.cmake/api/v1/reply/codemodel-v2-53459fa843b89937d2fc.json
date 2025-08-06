@@ -1,0 +1,258 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-8600a724e6ffc6b96b8b.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						4,
+						6
+					]
+				},
+				{
+					"build" : "src",
+					"childIndexes" : 
+					[
+						2,
+						3,
+						5,
+						6
+					],
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-src-b6cf2213fc5053b67c22.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src",
+					"targetIndexes" : 
+					[
+						5
+					]
+				},
+				{
+					"build" : "src/base",
+					"jsonFile" : "directory-src.base-85461d0ec0c55311a4f7.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/base",
+					"targetIndexes" : 
+					[
+						0
+					]
+				},
+				{
+					"build" : "src/model",
+					"childIndexes" : 
+					[
+						4
+					],
+					"jsonFile" : "directory-src.model-4cacfdfa714b48e7c0f6.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/model",
+					"targetIndexes" : 
+					[
+						8
+					]
+				},
+				{
+					"build" : "src/model/trt",
+					"jsonFile" : "directory-src.model.trt-59dcde5f2438f597281a.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 3,
+					"projectIndex" : 0,
+					"source" : "src/model/trt",
+					"targetIndexes" : 
+					[
+						7,
+						9,
+						10
+					]
+				},
+				{
+					"build" : "src/pose_estimator",
+					"jsonFile" : "directory-src.pose_estimator-6c2bb0e0878601a2eef5.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/pose_estimator",
+					"targetIndexes" : 
+					[
+						2
+					]
+				},
+				{
+					"build" : "src/calibration",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-src.calibration-ce1b6a4847c689189f91.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/calibration",
+					"targetIndexes" : 
+					[
+						1,
+						3
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					],
+					"name" : "vision",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 2,
+					"id" : "booster_vision_base::@da17c8cd1000ca7e4b79",
+					"jsonFile" : "target-booster_vision_base-35982ff64e90207ac7eb.json",
+					"name" : "booster_vision_base",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 6,
+					"id" : "booster_vision_calibration::@1e32fe08d28c36fb7f93",
+					"jsonFile" : "target-booster_vision_calibration-7a485370eeece3cec086.json",
+					"name" : "booster_vision_calibration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "booster_vision_pose_estimator::@abb948db4a7ea4f10cc1",
+					"jsonFile" : "target-booster_vision_pose_estimator-5fa76acac79589906d18.json",
+					"name" : "booster_vision_pose_estimator",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 6,
+					"id" : "calibration_node::@1e32fe08d28c36fb7f93",
+					"jsonFile" : "target-calibration_node-3d0b4659ddca94db0017.json",
+					"name" : "calibration_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-fe119e3e057a5f79d437.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "vision_node::@145eef247bfb46b6828c",
+					"jsonFile" : "target-vision_node-c639b3c904836db20ade.json",
+					"name" : "vision_node",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "vision_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-vision_uninstall-064af98016924f97b189.json",
+					"name" : "vision_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "yolov8_det::@7281d2ee4857f8206782",
+					"jsonFile" : "target-yolov8_det-9450eebfae8c6cc0da90.json",
+					"name" : "yolov8_det",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "yolov8_model::@dd52281f56f5d51f359a",
+					"jsonFile" : "target-yolov8_model-f6d16647ffdb65d9aefd.json",
+					"name" : "yolov8_model",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "yolov8_seg::@7281d2ee4857f8206782",
+					"jsonFile" : "target-yolov8_seg-71a034188b34845bafee.json",
+					"name" : "yolov8_seg",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "yolov8_trt::@7281d2ee4857f8206782",
+					"jsonFile" : "target-yolov8_trt-dad24547a0b9bc7f5ed5.json",
+					"name" : "yolov8_trt",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/booster/Work/robocuppublic/build/vision",
+		"source" : "/home/booster/Work/robocuppublic/src/vision"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

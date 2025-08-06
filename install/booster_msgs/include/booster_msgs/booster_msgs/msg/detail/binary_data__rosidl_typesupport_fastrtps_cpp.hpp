@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_msgs/rosidl_typesupport_fastrtps_cpp/booster_msgs/msg/detail/binary_data__rosidl_typesupport_fastrtps_cpp.hpp

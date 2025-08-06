@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_msgs/ament_cmake_export_dependencies/ament_cmake_export_dependencies-extras.cmake

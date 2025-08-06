@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_msgs/rosidl_generator_py/booster_msgs/msg/_binary_data.py

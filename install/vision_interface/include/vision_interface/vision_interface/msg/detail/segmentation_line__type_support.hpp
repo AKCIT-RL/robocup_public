@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/vision_interface/rosidl_generator_cpp/vision_interface/msg/detail/segmentation_line__type_support.hpp

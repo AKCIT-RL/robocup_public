@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/game_controller_interface/rosidl_cmake/rosidl_cmake-extras.cmake

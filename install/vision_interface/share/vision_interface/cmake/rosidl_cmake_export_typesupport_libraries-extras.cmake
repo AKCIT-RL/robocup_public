@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/vision_interface/rosidl_cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake

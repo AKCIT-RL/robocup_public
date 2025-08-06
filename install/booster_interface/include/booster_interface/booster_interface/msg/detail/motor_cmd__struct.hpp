@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_cpp/booster_interface/msg/detail/motor_cmd__struct.hpp

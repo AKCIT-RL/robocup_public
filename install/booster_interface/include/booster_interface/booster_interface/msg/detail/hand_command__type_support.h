@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_c/booster_interface/msg/detail/hand_command__type_support.h

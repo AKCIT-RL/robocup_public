@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_interface/rosidl_typesupport_introspection_c/booster_interface/msg/detail/remote_controller_state__rosidl_typesupport_introspection_c.h

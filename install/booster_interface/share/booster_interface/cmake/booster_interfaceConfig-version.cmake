@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/booster_interface/ament_cmake_core/booster_interfaceConfig-version.cmake

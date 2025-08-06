@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/game_controller/ament_cmake_environment_hooks/local_setup.sh

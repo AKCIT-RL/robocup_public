@@ -1,0 +1,1 @@
+/home/booster/Work/robocuppublic/build/brain/rosidl_generator_cpp/brain/msg/detail/kick__traits.hpp
