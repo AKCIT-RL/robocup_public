@@ -1,24 +1,24 @@
 #!/bin/bash
 
-# SSH 时间同步脚本
-# 使用方法: ./sync_time.sh [remote_host] [remote_user]
+# SSH 时间同步脚本                                           //script de sincronizacao de horario SSH
+# 使用方法: ./sync_time.sh [remote_host] [remote_user]      //uso: ./sync_time.sh [host_remoto] [usuario_remoto]
 
-# 配置参数
-REMOTE_HOST="${1:-192.168.10.101}"  # 远程主机IP，默认值
-REMOTE_USER="${2:-master}"        # 远程用户名，默认值
+# 配置参数                                                  //configuracao de parametros    
+REMOTE_HOST="${1:-192.168.10.101}"  # 远程主机IP，默认值     //IP do host remoto, valor padrao
+REMOTE_USER="${2:-master}"        # 远程用户名，默认值       //nome do usuario remoto, valor padrao
 
-# 颜色输出
+# 颜色输出                                                 //codigo para cores
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-echo -e "${YELLOW}开始时间同步...${NC}"
-echo "远程主机: $REMOTE_HOST"
-echo "远程用户: $REMOTE_USER"
+echo -e "${YELLOW}开始时间同步...${NC}"                     #-e "${YELLOW}inicio da sincronizacao de horario...${NC}"
+echo "远程主机: $REMOTE_HOST"                              #"host remoto: $REMOTE_HOST"                
+echo "远程用户: $REMOTE_USER"                              #"usuario remoto: $REMOTE_USER"
 echo
 
-# 显示当前本机时间
+# 显示当前本机时间                                          //mostra o horario atual da maquina local
 echo -e "${YELLOW}当前本机时间:${NC}"
 date
 echo
