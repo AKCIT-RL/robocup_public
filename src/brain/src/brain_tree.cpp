@@ -1060,11 +1060,13 @@ NodeStatus GoalieDecide::tick()
 
     double avgVelocity;
 
-    for (const auto &vel : brain->data->velocityBuffer) {
-        avgVelocity += vel;
-    }
+    // for (const auto &vel : brain->data->velocityBuffer) {
+    //     avgVelocity += vel;
+    // }
 
-    avgVelocity = avgVelocity / brain->data->velocityBuffer.size();
+    // avgVelocity = avgVelocity / brain->data->velocityBuffer.size();
+
+    avgVelocity = brain->data->velocityBuffer[0];
 
     string newDecision;
     auto color = 0xFFFFFFFF; 
