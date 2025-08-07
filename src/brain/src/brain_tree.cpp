@@ -40,8 +40,6 @@ void BrainTree::init()
     REGISTER_BUILDER(CamFindBall)
     REGISTER_BUILDER(CamFastScan)
     REGISTER_BUILDER(CamScanField)
-    REGISTER_BUILDER(Prepare)
-    REGISTER_BUILDER(DefenderDecide)
     // REGISTER_BUILDER(SelfLocate)
     // REGISTER_BUILDER(SelfLocateEnterField)
     // REGISTER_BUILDER(SelfLocate1M)
@@ -894,58 +892,6 @@ NodeStatus Adjust::tick()
     return NodeStatus::SUCCESS;
 }
 
-NodeStatus DefenderDecide::tick()
-{
-    double chaseRangeThreshold;
-    getInput("chase_threshold", chaseRangeThreshold);
-    string lastDecision, position;
-    getInput("decision_in", lastDecision);
-    getInput("position", position);
-
-    double kickDir = (position == "defense") ? atan2(brain->data->ball.posToField.y, brain->data->ball.posToField.x + brain->config->fieldDimensions.length / 2) : atan2(-brain->data->ball.posToField.y, brain->config->fieldDimensions.length / 2 - brain->data->ball.posToField.x);
-    double dir_rb_f = brain->data->robotBallAngleToField;
-    auto goalPostAngles = brain->getGoalPostAngles(0.3);
-    double theta_l = goalPostAngles[0];
-    double theta_r = goalPostAngles[1];
-    bool angleIsGood = (theta_l > dir_rb_f && theta_r < dir_rb_f);
-    double ballRange = brain->data->ball.range;
-    double ballYaw = brain->data->ball.yawToRobot;
-
-    string newDecision;
-    auto color = 0xFFFFFFFF; // for log
-    if (!brain->tree->getEntry<bool>("ball_location_known"))
-    {
-        newDecision = "find";
-        color = 0x0000FFFF;
-    } 
-    else if (brain->data->ball.posToField.x < 0) 
-    {
-        newDecision = "prepare";
-        color = 0xFF00FFFF;        
-    }
-    else if (ballRange > chaseRangeThreshold)
-    {
-        newDecision = "chase";
-        color = 0x00FF00FF;
-    }
-    else if (angleIsGood)
-    {
-        newDecision = "kick";
-        color = 0xFF0000FF;
-    }
-    else
-    {
-        newDecision = "adjust";
-        color = 0x00FFFFFF;
-    }
-
-    setOutput("decision_out", newDecision);
-    brain->log->logToScreen("tree/Decide",
-                            format("Decision: %s ballrange: %.2f ballyaw: %.2f kickDir: %.2f rbDir: %.2f angleIsGood: %d", newDecision.c_str(), ballRange, ballYaw, kickDir, dir_rb_f, angleIsGood),
-                            color);
-    return NodeStatus::SUCCESS;
-}
-
 NodeStatus CalcKickDir::tick()
 {
     // 读取和处理参数
@@ -1110,10 +1056,19 @@ NodeStatus GoalieDecide::tick()
     bool angleIsGood = (dir_rb_f > -M_PI / 2 && dir_rb_f < M_PI / 2);
     double ballRange = brain->data->ball.range;
     double ballYaw = brain->data->ball.yawToRobot;
+    double minVelocityThreshold = 0.2;
 
     double field_position = -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength);
 
     bool insidePenaltyArea = (brain->data->ball.posToField.x < field_position && brain->data->ball.posToField.x > -brain->config->fieldDimensions.length / 2 && brain->data->ball.posToField.y > -brain->config->fieldDimensions.penaltyAreaWidth / 2 && brain->data->ball.posToField.y < brain->config->fieldDimensions.penaltyAreaWidth / 2);
+
+    double avgVelocity;
+
+    for (const auto &vel : brain->data->velocityBuffer) {
+        avgVelocity += vel;
+    }
+
+    avgVelocity = avgVelocity / brain->data->velocityBuffer.size();
 
     string newDecision;
     auto color = 0xFFFFFFFF; 
@@ -1124,12 +1079,12 @@ NodeStatus GoalieDecide::tick()
         newDecision = "find";
         color = 0x0000FFFF;
     }
-    else if (!insidePenaltyArea)
+    else if (!insidePenaltyArea || (insidePenaltyArea && avgVelocity > minVelocityThreshold))
     {
         newDecision = "positioning";
         color = 0xFFFF00FF;
     }
-    else if (insidePenaltyArea)
+    else if (insidePenaltyArea && avgVelocity < minVelocityThreshold)
     {
         newDecision = "chase";
         color = 0x00FF00FF;

@@ -630,7 +630,29 @@ void Brain::updateBallMemory()
     updateRelativePos(data->tmBall);
     tree->setEntry<double>("ball_range", data->ball.range);
 
+    data->ballBuffer.insert(data->ballBuffer.begin(), data->ball);  // Insere no início (lento para vetores grandes)
+    if (data->ballBuffer.size() > 10) {
+        data->ballBuffer.pop_back();  // Remove o último
+    }
 
+    double distX = pow(data->ballBuffer[0].posToField.x - data->ballBuffer[1].posToField.x, 2);
+    double distY = pow(data->ballBuffer[0].posToField.y - data->ballBuffer[1].posToField.y, 2);
+
+    double dist = sqrt(distX + distY);
+
+    double timeNow = get_clock()->now().nanoseconds() / 1e6;
+
+    double deltaTime = timeNow - data->lastTime;
+
+    double ballVelocity = dist / deltaTime;
+
+    data->velocityBuffer.insert(data->velocityBuffer.begin(), ballVelocity);
+    if(data->velocityBuffer.size() > 10)
+    {
+        data->velocityBuffer.pop_back();
+    }
+
+    data->lastTime = timeNow;
 
     log->setTimeNow();
     log->logBall(

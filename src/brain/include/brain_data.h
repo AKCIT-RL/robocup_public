@@ -50,8 +50,10 @@ public:
     bool ballDetected = false;   
     GameObject ball;              
     GameObject tmBall;           
-    double robotBallAngleToField; 
-
+    double robotBallAngleToField;
+    vector<GameObject> ballBuffer = {};
+    vector<double> velocityBuffer = {};
+    double lastTime;
 
     inline vector<GameObject> getRobots() const {
         std::lock_guard<std::mutex> lock(_robotsMutex);

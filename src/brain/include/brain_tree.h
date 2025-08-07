@@ -263,49 +263,6 @@ private:
     double _dir = 1.0; 
 };
 
-class DefenderDecide : public SyncActionNode
-{
-public:
-    DefenderDecide(const std::string &name, const NodeConfig &config, Brain *_brain) : SyncActionNode(name, config), brain(_brain) {}
-
-    static BT::PortsList providedPorts()
-    {
-        return {
-            InputPort<double>("chase_threshold", 1.0, "Perform the chasing action if the distance exceeds this threshold"),
-            InputPort<double>("adjust_angle_tolerance", 0.1, "Consider the adjustment successful if the angle is smaller than this value"),
-            InputPort<double>("adjust_y_tolerance", 0.1, "Consider the y-direction adjustment successful if the offset is smaller than this value"),
-            InputPort<string>("decision_in", "", "Used to read the last decision"),
-            OutputPort<string>("decision_out"),
-        };
-    }
-
-    BT::NodeStatus tick() override;
-
-private:
-    Brain *brain;
-};
-
-
-class Prepare : public SyncActionNode
-{
-public:
-    Prepare(const string &name, const NodeConfig &config, Brain *_brain) : SyncActionNode(name, config), brain(_brain) {}
-
-    static PortsList providedPorts()
-    {
-        return {
-            InputPort<double>("vx_limit", 0.6, "追球的最大 x 速度"),
-            InputPort<double>("vy_limit", 0.4, "追球的最大 y 速度"),
-            InputPort<double>("dist", 0.1, "追球的目标是球后面多少距离"),
-        };
-    }
-
-    NodeStatus tick() override;
-
-private:
-    Brain *brain;
-};
-
 // Chasing the ball: If the ball is behind the robot, it will move around to the back of the ball.
 class Positioning : public SyncActionNode
 {
