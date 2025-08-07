@@ -157,7 +157,7 @@ int RobotClient::setVelocity(double x, double y, double theta, bool applyMinX, b
     return call(booster_interface::CreateMoveMsg(x, y, theta));
 }
 
-int RobotClient::crabWalk(double angle, double speed) {
+int RobotClient::crabWalk(double angle, double speed) {     
     double vxFactor = brain->config->vxFactor;   // 用于调整 vx, vx *= vxFactor, 以补偿 x, y 方向的速度参数与实际速度比例的偏差, 使运动方向准确
     double yawOffset = brain->config->yawOffset; // 用于补偿定位角度的偏差
     double vxLimit = brain->config->vxLimit;

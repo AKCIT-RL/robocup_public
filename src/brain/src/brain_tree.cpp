@@ -555,7 +555,7 @@ void GoToFreekickPosition::onHalted() {
     // brain->log->log("debug/freekick_position/onHault", rerun::TextLog(format("stage OnHalted")));
 }
 
-NodeStatus GoToGoalBlockingPosition::tick() {
+NodeStatus GoToGoalBlockingPosition::tick() {   //funcao do zagueiro
     auto log = [=](string msg) {
         // brain->log->setTimeNow();
         // brain->log->log("debug/GoToGoalBlockingPosition", rerun::TextLog(msg));
@@ -588,7 +588,7 @@ NodeStatus GoToGoalBlockingPosition::tick() {
     }
 
     double dist = norm(targetPose.x - robotPose.x, targetPose.y - robotPose.y);
-    if ( // 认为到达了目标位置
+    if ( // 认为到达了目标位置      considere que a posicao exata nunca sera alcancada
         dist < distTolerance
         && fabs(brain->data->ball.yawToRobot) < thetaTolerance
     ) {
@@ -1043,7 +1043,7 @@ NodeStatus Kick::onStart()
         return NodeStatus::SUCCESS;
     }
 
-    // 发布运动指令
+    // 发布运动指令     comando de movimento
     double angle = brain->data->ball.yawToRobot;
     brain->client->crabWalk(angle, _speed);
     return NodeStatus::RUNNING;

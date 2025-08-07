@@ -1132,7 +1132,7 @@ void Brain::joystickCallback(const booster_interface::msg::RemoteControllerState
             );
         }
 
-        // 用于控制切换不同的状态
+        // 用于控制切换不同的状态 maquina de estados
         if (joy.x)
         {
             tree->setEntry<int>("control_state", 1);
@@ -1203,7 +1203,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
 {
     data->timeLastGamecontrolMsg = get_clock()->now();
 
-    // 处理比赛的一级状态
+    // 处理比赛的一级状态       estado primario de jogo
     auto lastGameState = tree->getEntry<string>("gc_game_state"); // 比赛的一级状态
     vector<string> gameStateMap = {
         "INITIAL", // 初始化状态, 球员在场外准备
@@ -1214,10 +1214,10 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
     };
     string gameState = gameStateMap[static_cast<int>(msg.state)];
     tree->setEntry<string>("gc_game_state", gameState);
-    bool isKickOffSide = (msg.kick_off_team == config->teamId); // 我方是否是开球方
+    bool isKickOffSide = (msg.kick_off_team == config->teamId); // 我方是否是开球方 somos o time inicial?
     tree->setEntry<bool>("gc_is_kickoff_side", isKickOffSide);
 
-    // 处理比赛的二级状态
+    // 处理比赛的二级状态       estado secundario de jogo
     string gameSubStateType;
     switch (static_cast<int>(msg.secondary_state)) {
         case 0:
@@ -1228,7 +1228,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
             gameSubStateType = "TIMEOUT"; // 包含两队 timeout 和 裁判 timeout
             data->realGameSubState = "TIMEOUT";
             break;
-        // 暂时不处理其它状态, 除 TIMEOUT 外, 都按 FREE_KICK 处理
+        // 暂时不处理其它状态, 除 TIMEOUT 外, 都按 FREE_KICK 处理   tudo pra baixo considera como free kick
         case 4:
             // gameSubStateType = "DIRECT_FREEKICK";
             gameSubStateType = "FREE_KICK";
@@ -1335,7 +1335,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
         30.0
     );
 
-    // FOR FUN 处理进球后的庆祝挥手的逻辑
+    // FOR FUN 处理进球后的庆祝挥手的逻辑       comemora o gol
     data->score = static_cast<int>(myTeamInfo.score);
     data->oppoScore = static_cast<int>(oppoTeamInfo.score);
 }
