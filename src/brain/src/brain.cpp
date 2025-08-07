@@ -624,7 +624,6 @@ void Brain::updateBallMemory()
         tree->setEntry<bool>("ball_location_known", false);
         tree->setEntry<bool>("ball_out", false); 
     }
-
     
     updateRelativePos(data->ball);
     updateRelativePos(data->tmBall);
@@ -653,6 +652,9 @@ void Brain::updateBallMemory()
     }
 
     data->lastTime = timeNow;
+
+    log->log("field/ballVelocity", 
+            rerun::TextLog(format("%.4f", ballVelocity)));
 
     log->setTimeNow();
     log->logBall(

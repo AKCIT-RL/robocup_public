@@ -711,15 +711,11 @@ NodeStatus Positioning::tick()
 
     double tx, ty;
 
-    float offsetGoalie = 0.3;
+    float offsetGoalie = brain->config->fieldDimensions.goalAreaLength;
 
     float deltaPosThreshold = 0.5;
 
     auto color = 0xFFFFFFFF;
-
-    if (brain->data->ballBuffer.size() != 10){
-        return NodeStatus::FAILURE;
-    }
 
     // Calculate the average position of the ball from the buffer
     Pose2D avgBallPos = {};
