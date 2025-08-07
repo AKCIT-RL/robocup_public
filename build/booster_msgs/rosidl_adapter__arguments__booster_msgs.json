@@ -1,0 +1,8 @@
+{
+  "package_name": "booster_msgs",
+  "non_idl_tuples": [
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_msgs:msg/BinaryData.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_msgs:msg/RpcReqMsg.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_msgs:msg/RpcRespMsg.msg"
+  ]
+}

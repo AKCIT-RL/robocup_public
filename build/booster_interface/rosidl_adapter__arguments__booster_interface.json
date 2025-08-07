@@ -1,0 +1,23 @@
+{
+  "package_name": "booster_interface",
+  "non_idl_tuples": [
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/BoosterApiReqMsg.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/BoosterApiRespMsg.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/ButtonEventMsg.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/MotorState.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/MotorCmd.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/LowCmd.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/ImuState.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/LowState.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/RawBytesMsg.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/RawBytesStamped.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/Odometer.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/FallDownState.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/RemoteControllerState.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/HandCommand.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/HandDdsMsg.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:msg/HandParam.msg",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:srv/RpcService.srv",
+    "/home/robofei/Workspace/booster/robocuppublic/src/booster_ros2_interface:srv/AgentService.srv"
+  ]
+}
