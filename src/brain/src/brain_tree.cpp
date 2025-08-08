@@ -711,7 +711,7 @@ NodeStatus Positioning::tick()
 
     double tx, ty;
 
-    float offsetGoalie = brain->config->fieldDimensions.goalAreaLength;
+    float offsetGoalie = 0.3;
 
     float deltaPosThreshold = 0.05;
 
@@ -750,12 +750,12 @@ NodeStatus Positioning::tick()
             positionDecided = "Ball going to the goal";
         }
         else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2){
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
             positionDecided = "Ball going to the left";
         }
         else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2){
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
             positionDecided = "Ball going to the right";
         }
@@ -771,28 +771,28 @@ NodeStatus Positioning::tick()
         if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
             brain->data->ball.posToField.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
         {
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
             positionDecided = "Left Lower quadrant";
         }
         else if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
                     brain->data->ball.posToField.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior direito
         {
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
             positionDecided = "Right Lower quadrant";
         }
         else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
                     brain->data->ball.posToField.y < -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior esquerdo
         {
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = -brain->config->fieldDimensions.goalWidth / 4;
             positionDecided = "Left Upper quadrant";
         }
         else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
                     brain->data->ball.posToField.y > (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior direito
         {
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = brain->config->fieldDimensions.goalWidth / 4;
             positionDecided = "Right Upper quadrant";
         }
@@ -800,13 +800,13 @@ NodeStatus Positioning::tick()
                     brain->data->ball.posToField.y < (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4) && 
                     brain->data->ball.posToField.y > -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante central
         {
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = 0.0;
             positionDecided = "Central Quadrant";
         }
         else // Qualquer outra posição
         {
-            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = 0.0;
             positionDecided = "Any other position";
         }
@@ -819,6 +819,7 @@ NodeStatus Positioning::tick()
                     -ty} })
         .with_radii({0.1})
         .with_colors({color}));
+    brain->log->log("robot/goalieDecision", rerun::TextLog(format("Decision Goalie: %s", positionDecided)));
     return NodeStatus::SUCCESS;
 }
 
@@ -1109,7 +1110,7 @@ NodeStatus GoalieDecide::tick()
 
     setOutput("decision_out", newDecision);
     brain->log->logToScreen("tree/Decide",
-                            format("Decision: %s ballrange: %.2f ballVelocity: %.2f ballPosX: %.2f ballPosY: %.2f oldBallPosX: %.2f oldBallPosY: %.2f time: %.2f", newDecision.c_str(), ballRange, ballVelocity, ballPos.x, ballPos.y, oldBallPos.x, oldBallPos.y, brain->data->lastTime),
+                            format("Decision: %s ballrange: %.4f ballVelocity: %.4f ballPosX: %.4f ballPosY: %.4f oldBallPosX: %.4f oldBallPosY: %.4f deltaTime: %.4f", newDecision.c_str(), ballRange, ballVelocity, ballPos.x, ballPos.y, oldBallPos.x, oldBallPos.y, brain->data->deltaTime),
                             color);
     return NodeStatus::SUCCESS;
 }

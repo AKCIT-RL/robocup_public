@@ -53,7 +53,8 @@ public:
     double robotBallAngleToField;
     vector<GameObject> ballBuffer = {};
     vector<double> velocityBuffer = {};
-    double lastTime;
+    double lastTime = get_clock()->now().nanoseconds() / 1e6; // em milisegundos
+    double deltaTime;
 
     inline vector<GameObject> getRobots() const {
         std::lock_guard<std::mutex> lock(_robotsMutex);

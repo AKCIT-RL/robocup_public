@@ -655,6 +655,8 @@ void Brain::updateBallMemory()
 
     data->lastTime = timeNow;
 
+    data->deltaTime = deltaTime;
+
     log->log("plots/ballVelocity", rerun::Scalar(data->velocityBuffer[0]));
 
     log->setTimeNow();
