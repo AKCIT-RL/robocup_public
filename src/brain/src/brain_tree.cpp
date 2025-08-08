@@ -722,7 +722,6 @@ NodeStatus Adjust::onRunning() {
   }
 
   Point2D target_pass, ball_pos, target_pos, robot_pos;
-  double ballYaw = brain->data->ball.yawToRobot;
 
   target_pass.x = brain->config->fieldDimensions.length / 2.0;
   target_pass.y = 0;
@@ -735,6 +734,9 @@ NodeStatus Adjust::onRunning() {
 
   double dist = 0.2; // 1.4 para fancyKick
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
+
+  double ballYaw = atan2(data->ball.posToField.y - target_pos.y,
+                         data->ball.posToField.x - target_pos.x);
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.5, 0.6, // limites de velocidade
