@@ -1064,9 +1064,9 @@ NodeStatus GoalieDecide::tick()
     double ballRange = brain->data->ball.range;
     double ballYaw = brain->data->ball.yawToRobot;
     double minVelocityThreshold = 0.2;
-    double ballPos = brain->data->ball.posToField;
+    Point ballPos = brain->data->ball.posToField;
     double ballVelocity = brain->data->velocityBuffer[0];
-    double oldBallPos = brain->data->ballBuffer[0].posToField;
+    Point oldBallPos = brain->data->ballBuffer[0].posToField;
 
     double field_position = -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength);
 
