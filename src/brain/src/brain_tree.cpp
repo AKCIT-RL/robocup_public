@@ -733,10 +733,12 @@ NodeStatus Adjust::onRunning() {
   robot_pos.x = brain->data->robotPoseToField.x;
   robot_pos.y = brain->data->robotPoseToField.y;
 
-  double dist = 0.2;
+  double dist = 0.2; // 1.4 para fancyKick
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
-  brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw, 1.5,
-                                    0.4, 1.0, 0.5, 0.4, 0.2, 0.2, 0.1);
+  brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
+                                    1.5, 0.4,
+                                    1.0, 0.5, 0.6, // limites de velocidade
+                                    0.2, 0.2, 0.1); // limites de tolerância
 
   brain->log->setTimeNow();
   brain->log->logBall("field/adjust_target", Point({target_pos.x, target_pos.y, 0}),
@@ -744,7 +746,7 @@ NodeStatus Adjust::onRunning() {
 
   double robot_dist_target = robot_pos.distanceToPoint(target_pos);
 
-  if (robot_dist_target < 0.15)
+  if (robot_dist_target < 0.1 && ballYaw * 180.0/M_PI < 10)
     return NodeStatus::SUCCESS;
 
   return NodeStatus::RUNNING;
@@ -931,8 +933,11 @@ NodeStatus StrikerDecide::tick() {
              chaseRangeThreshold * (lastDecision == "chase" ? 0.9 : 1.0)) {
     newDecision = "chase";
     color = 0x0000FFFF;
-  } else if (((angleGoodForKick && !brain->data->isFreekickKickingOff) || reachedKickDir) &&
-             brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < 15.0 * 180.0/M_PI && !avoidKick && ball.range < 0.5) {
+  } 
+  else if (((angleGoodForKick && !brain->data->isFreekickKickingOff) || reachedKickDir) &&
+             brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < 15.0 * 180.0/M_PI && 
+            !avoidKick && ball.range < 0.5)  // ball.range = 1.5 para fancyKick
+  {
     if (brain->data->kickType == "cross")
       newDecision = "cross";
     else
