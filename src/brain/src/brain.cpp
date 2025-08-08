@@ -641,9 +641,11 @@ void Brain::updateBallMemory()
 
     double timeNow = get_clock()->now().nanoseconds() / 1e6;
 
+    log->log("plots/timeBall", rerun::Scalar(timeNow));
+
     double deltaTime = timeNow - data->lastTime;
 
-    double ballVelocity = dist / deltaTime;
+    double ballVelocity = dist / (deltaTime * 1e-3);
 
     data->velocityBuffer.insert(data->velocityBuffer.begin(), ballVelocity);
     if(data->velocityBuffer.size() > 10)
@@ -653,8 +655,7 @@ void Brain::updateBallMemory()
 
     data->lastTime = timeNow;
 
-    log->log("field/ballVelocity", 
-            rerun::TextLog(format("%.4f", ballVelocity)));
+    log->log("plots/ballVelocity", rerun::Scalar(data->velocityBuffer[0]));
 
     log->setTimeNow();
     log->logBall(
@@ -1626,8 +1627,6 @@ void Brain::lowStateCallback(const booster_interface::msg::LowState &msg)
 {
     data->headYaw = msg.motor_state_serial[0].q;
     data->headPitch = msg.motor_state_serial[1].q;
-
-    log->log("plots/ballVelocity", rerun::Scalar(data->velocityBuffer[0]));
     log->log("debug/head_angles", rerun::TextLog(format("pitch: %.1f, yaw: %.1f", data->headYaw, data->headPitch)));
 }
 
