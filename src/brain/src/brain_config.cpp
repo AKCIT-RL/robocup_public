@@ -225,7 +225,7 @@ void BrainConfig::calcMapMarkings() {
 void BrainConfig::handle()
 {
     // playerRole [striker, goal_keeper]
-    if (playerRole != "striker" && playerRole != "goal_keeper")
+    if (playerRole != "striker" && playerRole != "goal_keeper" && playerRole != "defender")
     {
         throw invalid_argument("player_role must be one of [striker, goal_keeper]. Got: " + playerRole);
     }

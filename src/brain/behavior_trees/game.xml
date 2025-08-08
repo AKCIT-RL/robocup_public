@@ -67,6 +67,7 @@
                         <ReactiveSequence _while="gc_game_state=='PLAY'" name="比赛">
                             <SubTree ID="StrikerPlay" _autoremap="true" _while="player_role == 'striker'" />
                             <SubTree ID="GoalKeeperPlay" _autoremap="true" _while="player_role == 'goal_keeper'" />
+                            <SubTree ID="DefenderPlay" _autoremap="true" _while="player_role == 'defender'" />
                         </ReactiveSequence>
 
                         <ReactiveSequence _while="gc_game_state=='END'" name="比赛结束">
@@ -85,6 +86,7 @@
                             <SubTree ID="Locate" _autoremap="true" _while="ball_location_known" />
                             <SubTree ID="StrikerFreekick" _autoremap="true" _while="player_role == 'striker'" />
                             <SubTree ID="GoalKeeperFreekick" _autoremap="true" _while="player_role == 'goal_keeper'"/>
+                            <SubTree ID="DefenderPlay" _autoremap="true" _while="player_role == 'defender'" />
                         </ReactiveSequence>
                         <ReactiveSequence _while="gc_game_sub_state=='SET'">
                             <SubTree ID="CamFindAndTrackBall" _autoremap="true" />

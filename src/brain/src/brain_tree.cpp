@@ -918,12 +918,12 @@ NodeStatus DefenderDecide::tick()
         newDecision = "find";
         color = 0x0000FFFF;
     } 
-    else if (brain->data->ball.posToField.x < 0) 
+    else if (brain->data->ball.posToField.x < 0) // entra na defesa
     {
         newDecision = "prepare";
         color = 0xFF00FFFF;        
     }
-    else if (ballRange > chaseRangeThreshold)
+    else if (ballRange > chaseRangeThreshold) 
     {
         newDecision = "chase";
         color = 0x00FF00FF;
@@ -933,11 +933,7 @@ NodeStatus DefenderDecide::tick()
         newDecision = "kick";
         color = 0xFF0000FF;
     }
-    else
-    {
-        newDecision = "adjust";
-        color = 0x00FFFFFF;
-    }
+    
 
     setOutput("decision_out", newDecision);
     brain->log->logToScreen("tree/Decide",
@@ -945,6 +941,23 @@ NodeStatus DefenderDecide::tick()
                             color);
     return NodeStatus::SUCCESS;
 }
+
+NodeStatus Prepare::tick()
+{
+    double quad_size = brain->config->fieldDimensions.width / 3.0;
+    double y_ball = brain->data->ball.posToField.y;
+
+    if (y_ball < -quad_size) {
+        // quadrante esquerdo
+    }
+    else if (y_ball > quad_size) {
+        // quadrante inferior
+    }
+    else {
+        // quadrante central 
+    }
+}
+
 
 NodeStatus CalcKickDir::tick()
 {
@@ -1518,6 +1531,10 @@ NodeStatus GoToReadyPosition::tick()
     } else if (role == "goal_keeper") {
         tx = -fd.length / 2.0 + fd.goalAreaLength;
         ty = 0;
+        ttheta = 0;
+    } else if (role == "defender") {
+        tx = -fd.length / 2.0 + fd.penaltyAreaLength + 0.5;
+        ty = -fd.goalAreaWidth / 2.0;
         ttheta = 0;
     }
 
