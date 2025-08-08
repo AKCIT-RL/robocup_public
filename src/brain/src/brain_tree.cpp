@@ -744,8 +744,8 @@ NodeStatus Adjust::tick() {
   // double st = cap(fabs(deltaDir), st_far, st_near);
   double st = st_far;
   double R = ballRange;
-  double r = range;
-  double sr = cap(R - r, 0.5, 0);
+  double r = 0.1; //range;
+  double sr = R-r; //cap(R - r, 0.5, 0);
   log(format("R: %.2f, r: %.2f, sr: %.2f", R, r, sr));
 
   log(format("deltaDir = %.1f", deltaDir));
@@ -896,7 +896,7 @@ NodeStatus StrikerDecide::tick() {
     newDecision = "chase";
     color = 0x0000FFFF;
   } else if (((angleGoodForKick && !brain->data->isFreekickKickingOff) || reachedKickDir) &&
-             brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < M_PI / 2. && !avoidKick && ball.range < 1.5) {
+             brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < 15.0 * 180.0/M_PI && !avoidKick && ball.range < 0.5) {
     if (brain->data->kickType == "cross")
       newDecision = "cross";
     else
@@ -1009,7 +1009,7 @@ tuple<double, double, double> Kick::_calcSpeed() {
 NodeStatus Kick::onStart() {
   _minRange = brain->data->ball.range;
   _speed = 0.5;
-  _startTime = brain->get_clock()->now();
+  // _startTime = brain->get_clock()->now();
 
   bool avoidPushing;
   double kickAoSafeDist;
@@ -1028,6 +1028,7 @@ NodeStatus Kick::onStart() {
   // 发布运动指令
   // double angle = brain->data->ball.yawToRobot;
   // brain->client->crabWalk(angle, _speed);
+  brain->client->setVelocity(0.0, 0, 0);
   return NodeStatus::RUNNING;
 }
 
@@ -1074,13 +1075,15 @@ NodeStatus Kick::onRunning() {
   //   return NodeStatus::SUCCESS;
   // }
 
-  if (brain->data->ballDetected) {
+  if (brain->data->ballDetected && brain->msecsSince(_startTime) > 3000) {
     double angle = brain->data->ball.yawToRobot;
     double speed = getInput<double>("speed_limit").value();
     _speed += 0.1;
     speed = min(speed, _speed);
     // brain->client->crabWalk(angle, speed);
     brain->client->highKick();
+    _startTime = brain->get_clock()->now();
+    return NodeStatus::SUCCESS;
   }
 
   return NodeStatus::RUNNING;
