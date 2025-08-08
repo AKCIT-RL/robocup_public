@@ -707,7 +707,11 @@ NodeStatus Assist::tick() {
   return NodeStatus::SUCCESS;
 }
 
-NodeStatus Adjust::tick() {
+NodeStatus Adjust::onStart() {
+  return NodeStatus::RUNNING;
+}
+
+NodeStatus Adjust::onRunning() {
   auto log = [=](string msg) {
     brain->log->setTimeNow();
     brain->log->log("debug/adjust5", rerun::TextLog(msg));
@@ -806,6 +810,9 @@ NodeStatus Adjust::tick() {
   // log(format("vx: %.1f vy: %.1f vtheta: %.1f", vx, vy, vtheta));
   // brain->client->setVelocity(vx, vy, vtheta);
   // return NodeStatus::SUCCESS;
+}
+
+void Adjust::onHalted() {
 }
 
 NodeStatus CalcKickDir::tick() {

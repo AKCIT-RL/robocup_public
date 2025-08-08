@@ -264,10 +264,10 @@ private:
 };
 
 
-class Adjust : public SyncActionNode
+class Adjust : public StatefulActionNode
 {
 public:
-    Adjust(const string &name, const NodeConfig &config, Brain *_brain) : SyncActionNode(name, config), brain(_brain) {}
+    Adjust(const string &name, const NodeConfig &config, Brain *_brain) : StatefulActionNode(name, config), brain(_brain) {}
 
     static PortsList providedPorts()
     {
@@ -287,7 +287,9 @@ public:
         };
     }
 
-    NodeStatus tick() override;
+    NodeStatus onStart() override;
+    NodeStatus onRunning() override;
+    void onHalted() override;
 
 private:
     Brain *brain;
