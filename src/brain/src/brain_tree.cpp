@@ -705,121 +705,30 @@ NodeStatus Assist::tick() {
 
 NodeStatus Positioning::tick()
 {
-    Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = 0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double headYaw = brain->data->headYaw;
+    double headPitch = brain->data->headPitch;
 
-    double tx, ty;
-
-    float offsetGoalie = 0.3;
-
-    float deltaPosThreshold = 0.05;
-
-    auto color = 0xFFFFFFFF;
-
-    string positionDecided = "?";
-
-    // Calculate the average position of the ball from the buffer
-    Pose2D avgBallPos = {};
-    for (const auto &ball : brain->data->ballBuffer) {
-        avgBallPos.x += ball.posToField.x;
-        avgBallPos.y += ball.posToField.y;
-    }
-
-    avgBallPos.x /= brain->data->ballBuffer.size();
-    avgBallPos.y /= brain->data->ballBuffer.size();
-
-    start_pos.x = brain->data->ballBuffer[0].posToField.x;
-    start_pos.y = brain->data->ballBuffer[0].posToField.y;
-    ending_pos.x = brain->data->ballBuffer[2].posToField.x;
-    ending_pos.y = brain->data->ballBuffer[2].posToField.y;
-
-    double goal_x = -(brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.penaltyAreaLength);
-    double goal_y = 0;
-    if (abs(start_pos.x - ending_pos.x) > deltaPosThreshold || abs(start_pos.y - ending_pos.y) > deltaPosThreshold) {
-        // If the ball has moved, create a line from the start to the end position
-        double a = (ending_pos.y - start_pos.y) / (ending_pos.x - start_pos.x);
-        double b = start_pos.y - a * start_pos.x;
-
-        // Check intersection with the goal line
-        double expected_goal_y = a * goal_x + b;
-        
-        if (expected_goal_y > -brain->config->fieldDimensions.goalWidth / 2 && expected_goal_y < brain->config->fieldDimensions.goalWidth / 2) {
-            tx = goal_x;
-            ty = expected_goal_y;
-            positionDecided = "Ball going to the goal";
-        }
-        else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2){
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
-            positionDecided = "Ball going to the left";
-        }
-        else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2){
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
-            positionDecided = "Ball going to the right";
-        }
-
-        color = 0xFF00FFFF;      
-    } else {
-        // Bola parada
-        double a = (goal_y - start_pos.y) / (goal_x - start_pos.x);
-        double b = start_pos.y - a * start_pos.x;
+    double headYawThreshold = 0.1;
     
-        double expected_goal_y = a * goal_x + b;
+    double vx = 0.0, vy = 0.0;
 
-        if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-            brain->data->ball.posToField.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
+    // Se a posição yaw do pescoço nao estiver centralizada, ando na direção q estou olhando
+    while (abs(headYaw) != headYawThreshold){
+        headYaw = brain->data->headYaw;
+        if (headYaw >= 0) // olhando pra direita
         {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
-            positionDecided = "Left Lower quadrant";
-        }
-        else if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior direito
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
-            positionDecided = "Right Lower quadrant";
-        }
-        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y < -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior esquerdo
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 4;
-            positionDecided = "Left Upper quadrant";
-        }
-        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y > (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior direito
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 4;
-            positionDecided = "Right Upper quadrant";
-        }
-        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y < (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4) && 
-                    brain->data->ball.posToField.y > -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante central
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = 0.0;
-            positionDecided = "Central Quadrant";
-        }
-        else // Qualquer outra posição
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = 0.0;
-            positionDecided = "Any other position";
-        }
+            vx = 0;
+            vy = 0.2;
 
-        color = 0x00FFFFFF;
+        }
+        else // olhando pra esquerda
+        {
+            vx = 0;
+            vy = -0.2;
+        }
+        brain->client->setVelocity(vx, vy, 0, true, true, true);
     }
-    brain->client->moveToPoseOnField(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance);
-        brain->log->log("field/expected_position",
-        rerun::Points2D({ {tx,
-                    -ty} })
-        .with_radii({0.1})
-        .with_colors({color}));
-    brain->log->log("robot/goalieDecision", rerun::TextLog(format("Decision Goalie: %s", positionDecided)));
     return NodeStatus::SUCCESS;
 }
 
