@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/game_controller_interface/ament_cmake_environment_hooks/local_setup.zsh

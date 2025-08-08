@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_c/booster_interface/srv/agent_service.h

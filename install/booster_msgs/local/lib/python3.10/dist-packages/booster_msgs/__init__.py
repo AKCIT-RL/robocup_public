@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_msgs/rosidl_generator_py/booster_msgs/__init__.py

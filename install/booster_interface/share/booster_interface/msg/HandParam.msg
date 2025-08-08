@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/src/booster_ros2_interface/msg/HandParam.msg

@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/vision_interface/rosidl_generator_c/vision_interface/msg/detail/cal_param__functions.h

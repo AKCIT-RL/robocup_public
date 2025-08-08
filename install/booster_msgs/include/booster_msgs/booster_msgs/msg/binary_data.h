@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_msgs/rosidl_generator_c/booster_msgs/msg/binary_data.h

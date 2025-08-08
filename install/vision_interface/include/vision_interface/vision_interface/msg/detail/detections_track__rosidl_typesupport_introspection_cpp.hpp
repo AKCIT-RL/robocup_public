@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/vision_interface/rosidl_typesupport_introspection_cpp/vision_interface/msg/detail/detections_track__rosidl_typesupport_introspection_cpp.hpp

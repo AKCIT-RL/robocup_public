@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/brain/rosidl_generator_cpp/brain/msg/kick.hpp

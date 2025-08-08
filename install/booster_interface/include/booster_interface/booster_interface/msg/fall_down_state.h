@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_c/booster_interface/msg/fall_down_state.h

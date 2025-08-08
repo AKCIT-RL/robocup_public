@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/src/booster_msgs/msg/RpcRespMsg.msg

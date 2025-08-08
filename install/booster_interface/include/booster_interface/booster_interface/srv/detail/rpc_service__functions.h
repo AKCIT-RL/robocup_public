@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_c/booster_interface/srv/detail/rpc_service__functions.h

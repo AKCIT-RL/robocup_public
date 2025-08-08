@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_typesupport_fastrtps_c/booster_interface/msg/detail/booster_api_req_msg__rosidl_typesupport_fastrtps_c.h

@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/game_controller_interface/rosidl_generator_py/game_controller_interface/_game_controller_interface_s.ep.rosidl_typesupport_introspection_c.c

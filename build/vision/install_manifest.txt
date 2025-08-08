@@ -1,3 +1,0 @@
-/home/booster/Work/robocuppublic/install/vision/lib/libceres.so.2.2.0
-/home/booster/Work/robocuppublic/install/vision/lib/libceres.so.4
-/home/booster/Work/robocuppublic/install/vision/lib/libceres.so

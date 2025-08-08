@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_c/booster_interface/msg/detail/raw_bytes_msg__functions.h

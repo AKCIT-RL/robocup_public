@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_typesupport_fastrtps_c/booster_interface/msg/detail/raw_bytes_stamped__rosidl_typesupport_fastrtps_c.h

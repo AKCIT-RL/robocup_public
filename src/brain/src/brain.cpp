@@ -1088,12 +1088,76 @@ rclcpp::Time Brain::timePointFromHeader(std_msgs::msg::Header header) {
 
 void Brain::joystickCallback(const booster_interface::msg::RemoteControllerState &joy)
 {
+    using namespace booster_internal::robot::b1;
     auto log_ = [=](string msg) {
         log->setTimeNow();
         log->log("debug/joystick", rerun::TextLog(msg));
     };
     // prtDebug("joy!!", RED_CODE);
     string soundPack = config->soundPack;
+    static double kickSpeed = 1.0;
+
+    // if (data->currentRobotModeIndex == 8)
+    // {
+    //     if (joy.a)
+    //     {
+    //         client->highKick();
+    //     }
+    //     else if (joy.b)
+    //     {
+    //         client->enableVisualKickMode();
+    //     }
+    //     else if (joy.x)
+    //     {
+    //         client->rlKickBall(kickSpeed, 1.0);
+    //     }
+    //     else if (joy.y)
+    //     {
+    //         client->fancyKick(kickSpeed, 0.1);
+    //     }
+    //     else if (joy.lb)
+    //     {
+    //         SquatDirection dir = kSquatDown;
+    //         client->squatAction(dir);
+    //     }
+    //     else if (joy.rb)
+    //     {
+    //         SquatDirection dir = kSquatUp;
+    //         client->squatAction(dir);
+    //     }
+    //     else if (joy.lt)
+    //     {
+    //         SquatDirection dir = kSquatDown;
+    //         SquatSide side = kLeft;
+    //         client->goalieSquatDown(dir, side);
+    //     }
+    //     else if (joy.rt)
+    //     {
+    //         SquatDirection dir = kSquatDown;
+    //         SquatSide side = kRight;
+    //         client->goalieSquatDown(dir, side);
+    //     }
+    //     else if (joy.hat_d)
+    //     {
+    //         client->enterDamping();
+    //     }
+    //     else if (joy.hat_u)
+    //     {
+    //         client->standUp();
+    //     }
+    //     else if (joy.hat_l)
+    //     {
+    //         kickSpeed -= 0.1;
+    //     }
+    //     else if (joy.hat_r)
+    //     {
+    //         kickSpeed += 0.1;
+    //     }
+    //     else if (joy.back)
+    //     {
+    //         kickSpeed = 1.0;
+    //     }
+    // }
 
     // 通过手柄控制机器人, 不阻塞按键
     if (

@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/brain/rosidl_typesupport_introspection_c/brain/msg/rosidl_typesupport_introspection_c__visibility_control.h

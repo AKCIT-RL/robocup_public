@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_interface/rosidl_generator_cpp/booster_interface/msg/detail/low_state__type_support.hpp

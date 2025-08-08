@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/game_controller_interface/msg/RobotInfo.msg

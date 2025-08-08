@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/brain/rosidl_typesupport_fastrtps_cpp/brain/msg/detail/kick__rosidl_typesupport_fastrtps_cpp.hpp

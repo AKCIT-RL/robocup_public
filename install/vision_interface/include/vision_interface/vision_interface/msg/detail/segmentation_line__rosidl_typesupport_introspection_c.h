@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/vision_interface/rosidl_typesupport_introspection_c/vision_interface/msg/detail/segmentation_line__rosidl_typesupport_introspection_c.h

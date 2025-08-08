@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/booster_msgs/ament_cmake_core/booster_msgsConfig-version.cmake

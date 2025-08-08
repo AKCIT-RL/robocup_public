@@ -282,17 +282,17 @@ void BrainCommunication::spinDiscoveryReceiver() {
 
         if (msg.playerId == brain->config->playerId) { 
             // 处理自己的消息
-            // cout << YELLOW_CODE <<  format(
-            //     "discoveryID: %d, teamId:%d, playerId: %d, address: %s:%d",
-            //     msg.communicationId, msg.teamId, msg.playerId, inet_ntoa(addr.sin_addr), ntohs(addr.sin_port))
-            //     << RESET_CODE << endl;
+            cout << YELLOW_CODE <<  format(
+                "discoveryID: %d, teamId:%d, playerId: %d, address: %s:%d",
+                msg.communicationId, msg.teamId, msg.playerId, inet_ntoa(addr.sin_addr), ntohs(addr.sin_port))
+                << RESET_CODE << endl;
             continue;
         } else {
             // 处理队友消息
-            // cout << GREEN_CODE <<  format(
-            //     "discoveryID: %d, teamId:%d, playerId: %d, address: %s:%d",
-            //     msg.communicationId, msg.teamId, msg.playerId, inet_ntoa(addr.sin_addr), ntohs(addr.sin_port))
-            //     << RESET_CODE << endl;
+            cout << GREEN_CODE <<  format(
+                "discoveryID: %d, teamId:%d, playerId: %d, address: %s:%d",
+                msg.communicationId, msg.teamId, msg.playerId, inet_ntoa(addr.sin_addr), ntohs(addr.sin_port))
+                << RESET_CODE << endl;
             
             auto time_now = brain->get_clock()->now();
             std::lock_guard<std::mutex> lock(_teammate_addresses_mutex);
@@ -375,8 +375,8 @@ void BrainCommunication::unicastCommunication() {
         for (auto it = _teammate_addresses.begin(); it != _teammate_addresses.end(); ++it) {
             auto ip = it->second.ip;
 
-            // cout << GREEN_CODE << format("unicastCommunication to %s", inet_ntoa(*(in_addr *)&ip))
-            //     << RESET_CODE << endl;
+            cout << GREEN_CODE << format("unicastCommunication to %s", inet_ntoa(*(in_addr *)&ip))
+                << RESET_CODE << endl;
             brain->data->tmIP = inet_ntoa(*(in_addr *)&ip);
             brain->data->sendId = msg.communicationId;
             brain->data->sendTime = brain->get_clock()->now();

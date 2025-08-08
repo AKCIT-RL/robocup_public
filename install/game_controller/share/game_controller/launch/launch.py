@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/src/game_controller/launch/launch.py

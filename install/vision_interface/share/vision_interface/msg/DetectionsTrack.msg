@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/src/robocup_ros2_interface/src/vision_interface/msg/DetectionsTrack.msg

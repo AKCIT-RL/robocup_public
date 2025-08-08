@@ -123,6 +123,19 @@ public:
 
     int highKick();
 
+    int squatAction(booster_internal::robot::b1::SquatDirection direction);
+
+    int goalieSquatDown(booster_internal::robot::b1::SquatDirection direction,
+                        booster_internal::robot::b1::SquatSide side = booster_internal::robot::b1::SquatSide::kLeft);
+
+    int enableVisualKickMode();
+
+    int rlKickBall(float kick_speed, float kick_dir);
+
+    int fancyKick(float kick_speed, float kick_dir);
+
+    int32_t moveToTargetWithKick(float x, float y, float yaw);
+
 private:
     int call(booster_interface::msg::BoosterApiReqMsg msg);
     rclcpp::Publisher<booster_msgs::msg::RpcReqMsg>::SharedPtr publisher;

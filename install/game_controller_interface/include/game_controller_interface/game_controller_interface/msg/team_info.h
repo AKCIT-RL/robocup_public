@@ -1,1 +1,0 @@
-/home/booster/Work/robocuppublic/build/game_controller_interface/rosidl_generator_c/game_controller_interface/msg/team_info.h
