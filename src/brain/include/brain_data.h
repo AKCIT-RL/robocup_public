@@ -53,7 +53,7 @@ public:
     double robotBallAngleToField;
     vector<GameObject> ballBuffer = {};
     vector<double> velocityBuffer = {};
-    double lastTime = get_clock()->now().nanoseconds() / 1e6; // em milisegundos
+    double lastTime = 0.0; // em milisegundos
     double deltaTime;
 
     inline vector<GameObject> getRobots() const {
