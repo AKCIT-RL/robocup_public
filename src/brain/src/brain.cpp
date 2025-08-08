@@ -647,10 +647,19 @@ void Brain::updateBallMemory()
 
     double ballVelocity = dist / (deltaTime * 1e-3);
 
-    data->velocityBuffer.insert(data->velocityBuffer.begin(), ballVelocity);
-    if(data->velocityBuffer.size() > 10)
+    if(ballVelocity < 0.01 && data->lastBallVelocity > 0.01)
     {
-        data->velocityBuffer.pop_back();
+        data->lastBallVelocity = ballVelocity;
+    }
+    else
+    {
+        data->velocityBuffer.insert(data->velocityBuffer.begin(), ballVelocity);
+        if(data->velocityBuffer.size() > 10)
+        {
+            data->velocityBuffer.pop_back();
+        }
+        
+        data->lastBallVelocity = ballVelocity;
     }
 
     data->lastTime = timeNow;

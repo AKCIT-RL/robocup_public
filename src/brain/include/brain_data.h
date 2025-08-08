@@ -55,6 +55,7 @@ public:
     vector<double> velocityBuffer = {};
     double lastTime = 0.0; // em milisegundos
     double deltaTime;
+    double lastBallVelocity;
 
     inline vector<GameObject> getRobots() const {
         std::lock_guard<std::mutex> lock(_robotsMutex);
