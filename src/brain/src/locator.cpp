@@ -715,7 +715,7 @@ NodeStatus SelfLocate2X::tick()
 
     
     double dx = - (p0.posToField.x + p1.posToField.x) / 2.0;
-    double dy = - (p1.posToField.y + p1.posToField.y) / 2.0;
+    double dy = - (p0.posToField.y + p1.posToField.y) / 2.0;
     double drift = norm(dx, dy);
 
     if (drift > maxDrift) { 
