@@ -724,8 +724,8 @@ NodeStatus Adjust::onRunning() {
   Point2D target_pass, ball_pos, target_pos, robot_pos;
   double ballYaw = brain->data->ball.yawToRobot;
 
-  target_pass.x = 0;
-  target_pass.y = brain->config->fieldDimensions.width / 2.0;
+  target_pass.x = brain->config->fieldDimensions.length / 2.0;
+  target_pass.y = 0;
 
   ball_pos.x = brain->data->ball.posToField.x;
   ball_pos.y = brain->data->ball.posToField.y;
@@ -733,10 +733,14 @@ NodeStatus Adjust::onRunning() {
   robot_pos.x = brain->data->robotPoseToField.x;
   robot_pos.y = brain->data->robotPoseToField.y;
 
-  double dist = 0.1;
+  double dist = 0.2;
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw, 1.5,
                                     0.4, 1.0, 0.5, 0.4, 0.2, 0.2, 0.1);
+
+  brain->log->setTimeNow();
+  brain->log->logBall("field/adjust_target", Point({target_pos.x, target_pos.y, 0}),
+                      0xFFFFFFFF, false, false);
 
   double robot_dist_target = robot_pos.distanceToPoint(target_pos);
 
