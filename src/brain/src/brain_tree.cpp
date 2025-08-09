@@ -707,7 +707,7 @@ NodeStatus Positioning::tick()
 {
     Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = 0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double ttheta = 0.0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
 
     double tx, ty;
 
@@ -1056,6 +1056,11 @@ NodeStatus GoalieDecide::tick()
     string lastDecision, position;
     getInput("decision_in", lastDecision);
 
+    if (brain->data->ballBuffer.empty() || brain->data->velocityBuffer.empty()) {
+        std::cerr << "Erro: ballBuffer ou velocityBuffer vazio!" << std::endl;
+        return NodeStatus::FAILURE;
+    }
+
     double kickDir = atan2(brain->data->ball.posToField.y, brain->data->ball.posToField.x + brain->config->fieldDimensions.length / 2);
     double dir_rb_f = brain->data->robotBallAngleToField;
     auto goalPostAngles = brain->getGoalPostAngles(0.3);
@@ -1067,7 +1072,12 @@ NodeStatus GoalieDecide::tick()
     double minVelocityThreshold = 0.2;
     Point ballPos = brain->data->ballBuffer[0].posToField;
     double ballVelocity = brain->data->velocityBuffer[0];
-    Point oldBallPos = brain->data->ballBuffer[1].posToField;
+    Point oldBallPos;
+    if (brain->data->ballBuffer.size() >= 2) {
+        oldBallPos = brain->data->ballBuffer[1].posToField;
+    } else {
+        oldBallPos = ballPos; // Usa a mesma posição se não houver histórico
+    }
 
     double field_position = -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength);
 

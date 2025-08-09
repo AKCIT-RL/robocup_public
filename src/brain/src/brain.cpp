@@ -614,6 +614,10 @@ void Brain::updateObstacleMemory() {
 void Brain::updateBallMemory()
 {
 
+    if(!data){
+        return;
+    }
+
     double secs = msecsSince(data->ball.timePoint) / 1000;
     
     double ballMemTimeout;
@@ -629,44 +633,63 @@ void Brain::updateBallMemory()
     updateRelativePos(data->tmBall);
     tree->setEntry<double>("ball_range", data->ball.range);
 
-    data->ballBuffer.insert(data->ballBuffer.begin(), data->ball);  // Insere no início (lento para vetores grandes)
-    if (data->ballBuffer.size() > 10) {
-        data->ballBuffer.pop_back();  // Remove o último
-    }
-
-    double distX = pow(data->ballBuffer[0].posToField.x - data->ballBuffer[1].posToField.x, 2);
-    double distY = pow(data->ballBuffer[0].posToField.y - data->ballBuffer[1].posToField.y, 2);
-
-    double dist = sqrt(distX + distY);
-
-    double timeNow = get_clock()->now().nanoseconds() / 1e6;
-
-    log->log("plots/timeBall", rerun::Scalar(timeNow));
-
-    double deltaTime = timeNow - data->lastTime;
-
-    double ballVelocity = dist / (deltaTime * 1e-3);
-
-    if(ballVelocity < 0.01 && data->lastBallVelocity > 0.01)
-    {
-        data->lastBallVelocity = ballVelocity;
-    }
-    else
-    {
-        data->velocityBuffer.insert(data->velocityBuffer.begin(), ballVelocity);
-        if(data->velocityBuffer.size() > 10)
-        {
-            data->velocityBuffer.pop_back();
+    if (std::isfinite(data->ball.posToField.x) && std::isfinite(data->ball.posToField.y)) {
+        data->ballBuffer.insert(data->ballBuffer.begin(), data->ball);
+        if (data->ballBuffer.size() > 10) {
+            data->ballBuffer.pop_back();
         }
-        
-        data->lastBallVelocity = ballVelocity;
     }
 
-    data->lastTime = timeNow;
+    if(data->ballBuffer.size() >= 2){
+        if (!std::isfinite(data->ballBuffer[0].posToField.x) ||
+            !std::isfinite(data->ballBuffer[1].posToField.x)) {
+            return;
+        }
 
-    data->deltaTime = deltaTime;
+        double distX = pow(data->ballBuffer[0].posToField.x - data->ballBuffer[1].posToField.x, 2);
+        double distY = pow(data->ballBuffer[0].posToField.y - data->ballBuffer[1].posToField.y, 2);
 
-    log->log("plots/ballVelocity", rerun::Scalar(data->velocityBuffer[0]));
+        double dist = sqrt(distX + distY);
+
+        double timeNow = get_clock()->now().nanoseconds() / 1e6;
+
+        log->log("plots/timeBall", rerun::Scalar(timeNow));
+
+        if (data->lastTime <= 0.0) {
+            data->lastTime = timeNow; 
+            return; 
+        }
+
+        double deltaTime = timeNow - data->lastTime;
+        if (deltaTime <= 1e-6) { 
+            deltaTime = 1e-3; 
+        }
+
+        double ballVelocity = dist / (deltaTime * 1e-3);
+
+        if(ballVelocity < 0.01)
+        {
+            data->lastBallVelocity = ballVelocity;
+        }
+        else
+        {
+            data->velocityBuffer.insert(data->velocityBuffer.begin(), ballVelocity);
+            if(data->velocityBuffer.size() > 10)
+            {
+                data->velocityBuffer.pop_back();
+            }
+            
+            data->lastBallVelocity = ballVelocity;
+        }
+
+        data->lastTime = timeNow;
+
+        data->deltaTime = deltaTime;
+
+        if (!data->velocityBuffer.empty()) {
+            log->log("plots/ballVelocity", rerun::Scalar(data->velocityBuffer[0]));
+        }
+    }
 
     log->setTimeNow();
     log->logBall(
