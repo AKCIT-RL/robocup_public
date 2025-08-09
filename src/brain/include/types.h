@@ -204,15 +204,19 @@ struct Point2D
     }
 
     bool pointInsideCircle(double radius, const Point2D &center,
-                           double degreesRange, double orientation) const
+                           double degreesRange, double orientation,
+                           vector<Point2D> &anglesOut) const
     {
         const double angleResolution = 10.0, interceptTol = 0.3;
         Point2D orientPt{radius * cos(orientation), radius * sin(orientation)},
                 thisPt{x, y}, testPt;
         orientPt = orientPt + center;
 
+        vector<Point2D> detectedAngles(static_cast<int>(degreesRange) / angleResolution, {0, 0});
+
         bool isInside = false;
 
+        int n = 0;
         for (double angle = -degreesRange / 2.0; angle <= degreesRange / 2.0;
                 angle+= angleResolution)
         {
@@ -220,9 +224,12 @@ struct Point2D
 
             if (thisPt.interceptLine(testPt, center, interceptTol)) {
                 isInside = true;
-                break;
+                detectedAngles.at(n) = testPt;
             }
+            n++;
         }
+
+        anglesOut = detectedAngles;
 
         return isInside;
     }

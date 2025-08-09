@@ -748,6 +748,8 @@ NodeStatus Adjust::onRunning() {
   }
   else{
     dist = 0.1;
+    // target_pass = direção de drible
+    target_pass = brain->findDribleDir();
   }
   
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
@@ -858,11 +860,11 @@ NodeStatus CalcKickDir::tick() {
                       brain->data->ball.posToField.y};
   auto fd = brain->config->fieldDimensions;
   auto color = 0xFFFFFFFF; // for log
-  auto goalPostAngles = getGoalPostAngles(goalPostMargin);
+  auto goalPostAngles = brain->getGoalPostAngles(brain->config->goalPostMargin);
   double theta_l = goalPostAngles[0]; 
   double theta_r = goalPostAngles[1]; 
 
-  bool angleGood = brain->isAngleGood() && fabs(theta_l - theta_r) > avoidAngleDegrees * M_PI / 180.0;
+  bool angleGood = brain->isAngleGood() && fabs(theta_l - theta_r) > brain->config->avoidAngleDegrees * M_PI / 180.0;
 
   // if (thetal - thetar < crossThreshold &&
   //     brain->data->ball.posToField.x > fd.circleRadius) 
@@ -882,6 +884,7 @@ NodeStatus CalcKickDir::tick() {
   bool drible = false;
   auto opponents = brain->data->getRobots();
   Point2D oppPos;
+  vector<Point2D> dummy;
 
   for (auto &opp : opponents)
   {
@@ -891,7 +894,8 @@ NodeStatus CalcKickDir::tick() {
     drible = drible | oppPos.pointInsideCircle(brain->config->dribleRadius,
                                                bPos,
                                                brain->config->dribleCircleDegrees,
-                                               brain->data->robotPoseToField.theta);
+                                               brain->data->robotPoseToField.theta,
+                                               dummy);
     if (drible)
       break;
   }

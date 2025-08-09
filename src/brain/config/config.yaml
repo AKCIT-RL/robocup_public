@@ -5,7 +5,7 @@ brain_node:
       player_id: 1 # 1 | 2 | 3 | 4 | 5
       field_type: "adult_size" # adult_size | kid_size | robo_league
       player_role: "striker" # striker | goal_keeper
-      treat_person_as_robot: false 
+      treat_person_as_robot: true 
       number_of_players: 3
       
     robot:

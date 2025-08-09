@@ -176,6 +176,8 @@ public:
 
     double calcAvoidDir(double startAngle, double safeDist);
 
+    Point2D findDribleDir();
+
 
 private:
     void loadConfig();

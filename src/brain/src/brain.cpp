@@ -2898,6 +2898,66 @@ double Brain::calcAvoidDir(double startAngle, double safeDist) {
     return toPInPI(determinedAngle);
 }
 
+Point2D Brain::findDribleDir()
+{
+    auto opponents = data->getRobots();
+    Point2D oppPos;
+    Point2D bPos = Point2D{data->ball.posToField.x,
+                            data->ball.posToField.y};
+    vector<Point2D> aux, opponentAngles;
+    opponentAngles.clear();
+
+    int rangeBegin = 0, rangeSize = 0,
+        maxRangeBegin = 0, maxRangeSize = 0;
+
+    for (auto &opp : opponents)
+    {
+        oppPos.x = opp.posToField.x;
+        oppPos.y = opp.posToField.y;
+
+        oppPos.pointInsideCircle(config->dribleRadius,
+                                bPos,
+                                config->dribleCircleDegrees,
+                                data->robotPoseToField.theta,
+                                aux);
+
+        if (opponentAngles.empty())
+        {
+            opponentAngles = aux;
+        }
+        else
+        {
+            for (int n = 0; n < aux.size(); n++)
+            {
+                if (aux.at(n).norm() > 0.001)
+                {
+                    opponentAngles.at(n) = aux.at(n);
+                }
+            }
+        }
+    }
+
+    for (int n = 0; n < opponentAngles.size(); n++)
+    {
+        if (opponentAngles.at(n).norm() > 0.001)
+        {
+            if (rangeSize > maxRangeSize)
+            {
+                maxRangeSize = rangeSize;
+                maxRangeBegin = rangeBegin;
+            }
+            rangeBegin = n+1;
+        }
+        else
+        {
+            rangeSize++;
+        }
+    }
+
+    Point2D driblePos = opponentAngles.at(static_cast<int>(maxRangeBegin + maxRangeSize / 2));
+    return driblePos;
+}
+
 void Brain::updateLogFile() {
     if (config->rerunLogEnableFile && msecsSince(data->timeLastLogSave) > config->rerunLogMaxFileMins * 60000)
         log->updateLogFilePath();
