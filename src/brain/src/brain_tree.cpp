@@ -717,7 +717,7 @@ NodeStatus Positioning::tick()
 
     auto color = 0xFFFFFFFF;
 
-    string positionDecided = "?";
+    string positionDecided = "None";
 
     // Calculate the average position of the ball from the buffer
     Pose2D avgBallPos = {};
@@ -819,7 +819,7 @@ NodeStatus Positioning::tick()
                     -ty} })
         .with_radii({0.1})
         .with_colors({color}));
-    brain->log->log("robot/goalieDecision", rerun::TextLog(format("Decision Goalie: %s", positionDecided)));
+    brain->log->log("robot/goalieDecision", rerun::TextLog(format("Decision Goalie: %s", positionDecided.c_str())));
     return NodeStatus::SUCCESS;
 }
 

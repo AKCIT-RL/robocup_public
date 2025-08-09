@@ -42,9 +42,9 @@ public:
     Pose2D odomToField;      
     Pose2D robotPoseToField; 
 
-    double headPitch; 
-    double headYaw;  
-    Eigen::Matrix4d camToRobot = Eigen::Matrix4d::Identity(); 
+    double headPitch;
+    double headYaw;
+    Eigen::Matrix4d camToRobot = Eigen::Matrix4d::Identity();
 
 
     bool ballDetected = false;   
