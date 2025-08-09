@@ -440,11 +440,13 @@ NodeStatus GoToFreekickPosition::onStart() {
 
 NodeStatus GoToFreekickPosition::onRunning() {
     auto log = [=](string msg) {
-        // brain->log->setTimeNow();
-        // brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
+        brain->log->setTimeNow();
+        brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
     };
     log("running");
-
+    brain->log->log("debug/freekick_position", rerun::TextLog(format("bom, pelo menos eu sei q e penalti:" )));
+    
+    string freeKickType;
     getInput("gc_game_sub_state_name", freeKickType);
     string side;
     getInput("side", side);
@@ -456,6 +458,8 @@ NodeStatus GoToFreekickPosition::onRunning() {
     auto robotPose = brain->data->robotPoseToField;
 
     if (side == "attack") {
+        brain->log->log("debug/freekick_position", rerun::TextLog(format("estou atacando mas sou idiota e acho q sou goleiro: ")));
+    
         double targetDir = brain->data->kickDir;
        double dist;
        getInput("attack_dist", dist);
@@ -481,26 +485,32 @@ NodeStatus GoToFreekickPosition::onRunning() {
 
     } else if (side == "defense") {
         if(freeKickType == "PENALTY_KICK") {    //penalti
-            if(brain->config->playerRole == "goal_keeper"){     //do goleiro
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("estou defendendo no free kick: ")));
+    
+            if(brain->config->playerRole == "goal_keeper"){ 
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("sou striker e acho que sou goleiro. Numeros aleatorios: ")));
+        //do goleiro
                 targetPose.x = -fd.length /2;
                 targetPose.y = 0; 
                 targetPose.theta = 0; 
             } else {
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("sou striker e estou na posicao de defesa. Numeros aleatorios:" )));
+    
                                                                 //dos strikers
-                double strikerPos = (brain->config->playerRole == 2) ? 1 : -1;
+                double strikerPos = (brain->config->playerId == 2) ? 1 : -1;
                 targetPose.x = -fd.length /2 + fd.penaltyAreaLength;
                 targetPose.y = fd.width /4 * strikerPos ; 
                 targetPose.theta = 0; 
             }
             
-        }// if (freeKickType == "CORNER_KICK"){       //escanteio
+        // if (freeKickType == "CORNER_KICK"){       //escanteio
         //     bool lead = getInput("is_lead");
         //     if(brain->config->playerRole == "striker" && !lead){     //do cobrador
         //         targetPose.x = -fd.length /2;
         //         targetPose.y = 0; 
         //     }
 
-        // } else {
+        } else {
 
             double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
             double dist;
@@ -570,7 +580,6 @@ NodeStatus GoToFreekickPosition::onRunning() {
     double vyLimit = 0.5;
     double vthetaLimit = 1.5;
     bool avoidObstacle = true;
-    // brain->log->log("debug/freekick_position", rerun::TextLog(format("stage move: targetPose: (%.2f, %.2f, %.2f)", targetPose.x, targetPose.y, targetPose.theta)));
     brain->client->moveToPoseOnField3(targetPose.x, targetPose.y, targetPose.theta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, 0.2, 0.2, 0.1, avoidObstacle);
 
     return NodeStatus::RUNNING;

@@ -595,6 +595,7 @@ public:
     static PortsList providedPorts()
     {
         return {
+            InputPort<string>("gc_game_sub_state_name", "NONE" ,"tipo de free kick" ),
             InputPort<string>("side", "attack", "attack | defense"),                    //free kick e de quem? atacaos ou defendemos?
             InputPort<double>("attack_dist", 0.7, "attack side target dist to ball"),   //se for atacar fica mais perto da bola
             InputPort<double>("defense_dist", 1.9, "defense side target dist to ball"), //se for defender fica mais longe da bola
