@@ -202,6 +202,30 @@ struct Point2D
     {
         return x*x + y*y;
     }
+
+    bool pointInsideCircle(double radius, const Point2D &center,
+                           double degreesRange, double orientation) const
+    {
+        const double angleResolution = 10.0, interceptTol = 0.3;
+        Point2D orientPt{radius * cos(orientation), radius * sin(orientation)},
+                thisPt{x, y}, testPt;
+        orientPt = orientPt + center;
+
+        bool isInside = false;
+
+        for (double angle = -degreesRange / 2.0; angle <= degreesRange / 2.0;
+                angle+= angleResolution)
+        {
+            testPt = orientPt.rotateAround(center, angle);
+
+            if (thisPt.interceptLine(testPt, center, interceptTol)) {
+                isInside = true;
+                break;
+            }
+        }
+
+        return isInside;
+    }
 };
 
 // BoundingBox

@@ -732,14 +732,14 @@ NodeStatus Adjust::onRunning() {
   robot_pos.x = brain->data->robotPoseToField.x;
   robot_pos.y = brain->data->robotPoseToField.y;
 
-  double dist = 0.2; // 1.4 para fancyKick
+  double dist = 0.2; // 1.45 para fancyKick, 0.2 para highKick
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
 
-  double ballYaw = atan2(data->ball.posToField.y - target_pos.y,
-                         data->ball.posToField.x - target_pos.x);
+  double ballYaw = atan2(brain->data->ball.posToField.y - target_pos.y,
+                         brain->data->ball.posToField.x - target_pos.x);
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
-                                    1.0, 0.5, 0.6, // limites de velocidade
+                                    1.0, 0.7, 0.6, // limites de velocidade
                                     0.2, 0.2, 0.1); // limites de tolerância
 
   brain->log->setTimeNow();
@@ -748,7 +748,7 @@ NodeStatus Adjust::onRunning() {
 
   double robot_dist_target = robot_pos.distanceToPoint(target_pos);
 
-  if (robot_dist_target < 0.1 && ballYaw * 180.0/M_PI < 10)
+  if (robot_dist_target < 0.1 && fabs(ballYaw - brain->data->robotPoseToField.theta) * 180.0/M_PI < 10)
     return NodeStatus::SUCCESS;
 
   return NodeStatus::RUNNING;
@@ -938,7 +938,7 @@ NodeStatus StrikerDecide::tick() {
   } 
   else if (((angleGoodForKick && !brain->data->isFreekickKickingOff) || reachedKickDir) &&
              brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < 15.0 * 180.0/M_PI && 
-            !avoidKick && ball.range < 0.5)  // ball.range = 1.5 para fancyKick
+            !avoidKick && ball.range < 0.5)  // ball.range = 1.6 para fancyKick
   {
     if (brain->data->kickType == "cross")
       newDecision = "cross";
@@ -1071,7 +1071,49 @@ NodeStatus Kick::onStart() {
   // 发布运动指令
   // double angle = brain->data->ball.yawToRobot;
   // brain->client->crabWalk(angle, _speed);
-  brain->client->setVelocity(0.0, 0, 0);
+  // brain->client->setVelocity(0.0, 0, 0);
+
+
+  //---- Kick Set Velocity
+
+  _startTime = brain->get_clock()->now();
+  double vxLimit = 1.2, vyLimit = 0.6;
+  // getInput("vx_limit", vxLimit);
+  // getInput("vy_limit", vyLimit);
+  int minMSecKick = 2000;
+  // getInput("min_msec_kick", minMSecKick);
+  double vxFactor = brain->config->vxFactor;
+  double yawOffset = brain->config->yawOffset;
+
+  double adjustedYaw = brain->data->ball.yawToRobot - yawOffset;
+  double tx = cos(adjustedYaw) * brain->data->ball.range;
+  double ty = sin(adjustedYaw) * brain->data->ball.range;
+
+  double vx, vy;
+
+  if (fabs(ty) < 0.01 && fabs(adjustedYaw) < 0.01)
+  {
+      vx = vxLimit;
+      vy = 0.0;
+  }
+  else
+  {
+      vy = ty > 0 ? vyLimit : -vyLimit;
+      vx = vy / ty * tx * vxFactor;
+      if (fabs(vx) > vxLimit)
+      {
+          vy *= vxLimit / vx;
+          vx = vxLimit;
+      }
+  }
+
+  double speed = norm(vx, vy);
+
+  _msecKick = speed > 1e-5 ? minMSecKick + static_cast<int>(brain->data->ball.range / speed * 1000) : minMSecKick;
+
+  brain->client->setVelocity(vx, vy, 0, false, false, false);
+  //---- Kick Set Velocity
+
   return NodeStatus::RUNNING;
 }
 
@@ -1118,18 +1160,27 @@ NodeStatus Kick::onRunning() {
   //   return NodeStatus::SUCCESS;
   // }
 
-  if (brain->data->ballDetected && brain->msecsSince(_startTime) > 3000) {
-    double angle = brain->data->ball.yawToRobot;
-    double speed = getInput<double>("speed_limit").value();
-    _speed += 0.1;
-    speed = min(speed, _speed);
-    // brain->client->crabWalk(angle, speed);
-    brain->client->highKick();
-    _startTime = brain->get_clock()->now();
-    return NodeStatus::SUCCESS;
-  }
+  // New Kick
+  // if (brain->data->ballDetected && brain->msecsSince(_startTime) > 3000) {
+  //   double angle = brain->data->ball.yawToRobot;
+  //   double speed = getInput<double>("speed_limit").value();
+  //   _speed += 0.1;
+  //   speed = min(speed, _speed);
+  //   // brain->client->crabWalk(angle, speed);
+  //   brain->client->highKick();
+  //   _startTime = brain->get_clock()->now();
+  //   return NodeStatus::SUCCESS;
+  // }
+  // return NodeStatus::RUNNING;
 
-  return NodeStatus::RUNNING;
+  //---- Kick Set Velocity
+  if (brain->msecsSince(_startTime) < _msecKick)
+      return NodeStatus::RUNNING;
+
+  brain->client->setVelocity(0, 0, 0);
+  return NodeStatus::SUCCESS;
+  //---- Kick Set Velocity
+
 }
 
 void Kick::onHalted() { _startTime -= rclcpp::Duration(100, 0); }
