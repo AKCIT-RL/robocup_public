@@ -737,22 +737,35 @@ NodeStatus Positioning::tick()
     start_pos.y = newAvgBallPos.y / 10.0;
     ending_pos.x = oldAvgBallPos.x / 10.0;
     ending_pos.y = oldAvgBallPos.y / 10.0;
+
+    vector<rerun::Position2D> starting_points;
+    starting_points.push_back(rerun::Position2D{start_pos.x, -start_pos.y});
+
+    vector<rerun::Position2D> ending_points;
+    ending_points.push_back(rerun::Position2D{ending_pos.x, -ending_pos.y});
     
     brain->log->log("field/starting_pos",
-    rerun::Points2D(start_pos)
+    rerun::Points2D(starting_points)
     .with_radii({0.1})
     .with_colors({0xFFFF0000}));
 
     brain->log->log("field/ending_pos",
-    rerun::Points2D(ending_pos)
+    rerun::Points2D(ending_points)
     .with_radii({0.1})
     .with_colors({0xFFFF00FF}));
+    
+    
+    brain->log->log(
+        "field/expected_line",
+        rerun::LineStrips2D(rerun::LineStrip2D({{start_pos.x, -start_pos.y}, {ending_pos.x, -ending_pos.y}}))
+            .with_colors({0xFFFFFFFF})
+            .with_radii({0.03})
+            .with_draw_order(0.0)
+    );
 
-    brain->log->log("field/expected_line", rerun::LineStrip2D(start_pos, ending_pos)
-    .with_colors({0xFF00FFFF})
-    .with_thickness(0.02));
 
     double goal_x = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+    double goal_y = 0.0;
 
     if (abs(start_pos.x - ending_pos.x) > deltaPosThreshold || abs(start_pos.y - ending_pos.y) > deltaPosThreshold) {
         // If the ball has moved, create a line from the start to the end position
