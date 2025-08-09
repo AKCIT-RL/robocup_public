@@ -119,6 +119,13 @@ Brain::Brain() : rclcpp::Node("brain_node")
 
     declare_parameter<string>("game_control_ip", "0.0.0.0");
 
+    declare_parameter<double>("striker.kick_radius_to_goal", 3.5);
+    declare_parameter<double>("striker.avoid_angle_degrees", 25.0);
+    declare_parameter<double>("striker.drible_radius", 1.5);
+    declare_parameter<double>("striker.kickao_radius", 2.0);
+    declare_parameter<double>("striker.drible_circle_degrees", 180.0);
+    declare_parameter<bool>("striker.enable_kickao", false);
+
     declare_parameter<string>("tree_file_path", "");
     declare_parameter<string>("vision_config_path", "");
     declare_parameter<string>("vision_config_local_path", "");
@@ -231,6 +238,13 @@ void Brain::loadConfig()
     get_parameter("rerunLog.log_dir", config->rerunLogLogDir);
     get_parameter("rerunLog.max_log_file_mins", config->rerunLogMaxFileMins);
     get_parameter("rerunLog.img_interval", config->rerunLogImgInterval);
+
+    get_parameter<double>("striker.kick_radius_to_goal", config->kickRadiusToGoal);
+    get_parameter<double>("striker.avoid_angle_degrees", config->avoidAngleDegrees);
+    get_parameter<double>("striker.drible_radius", config->dribleRadius);
+    get_parameter<double>("striker.kickao_radius", config->kickaoRadius);
+    get_parameter<double>("striker.drible_circle_degrees", config->dribleCircleDegrees);
+    get_parameter<bool>("striker.enable_kickao", config->enableKickao);
 
     get_parameter("sound.enable", config->soundEnable);
     get_parameter("sound.sound_pack", config->soundPack);

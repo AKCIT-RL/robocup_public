@@ -53,6 +53,14 @@ brain_node:
       avoid_during_chase: true 
       chase_ao_safe_dist: 3.5 
 
+    striker:
+      kick_radius_to_goal: 3.5 
+      avoid_angle_degrees: 25.0 
+      drible_radius: 1.5 
+      kickao_radius: 2.0 
+      drible_circle_degrees: 180.0 
+      enable_kickao: false
+
     locator:
       min_marker_count: 5
       max_residual: 0.3 
