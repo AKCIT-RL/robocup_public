@@ -723,8 +723,8 @@ NodeStatus Positioning::tick()
     Pose2D newAvgBallPos = {};
     Pose2D oldAvgBallPos = {};
     for (int i  = 0; i < 10; i++) {
-        avgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
-        avgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
+        newAvgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
+        newAvgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
     }
 
     for (int i  = 10; i < 20; i++) {
@@ -751,6 +751,8 @@ NodeStatus Positioning::tick()
     brain->log->log("field/expected_line", rerun::LineStrip2D(start_pos, ending_pos)
     .with_colors({0xFF00FFFF})
     .with_thickness(0.02));
+
+    double goal_x = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
 
     if (abs(start_pos.x - ending_pos.x) > deltaPosThreshold || abs(start_pos.y - ending_pos.y) > deltaPosThreshold) {
         // If the ball has moved, create a line from the start to the end position
