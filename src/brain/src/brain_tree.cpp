@@ -723,7 +723,7 @@ NodeStatus Adjust::onRunning() {
 
   Point2D target_pass, ball_pos, target_pos, robot_pos;
 
-  target_pass.x = brain->config->fieldDimensions.length / 2.0;
+  target_pass.x = brain->config->fieldDimensions.length / 2.0; // Gol
   target_pass.y = 0;
 
   ball_pos.x = brain->data->ball.posToField.x;
@@ -732,11 +732,30 @@ NodeStatus Adjust::onRunning() {
   robot_pos.x = brain->data->robotPoseToField.x;
   robot_pos.y = brain->data->robotPoseToField.y;
 
-  double dist = 0.2; // 1.45 para fancyKick, 0.2 para highKick
+  double dist; // 1.45 para fancyKick, 0.2 para highKick
+
+  if(brain->data->kickType == "kickinho"){
+    dist = 0.5;
+  }
+  else if(brain->data->kickType == "kick"){
+    dist = 0.2;
+  }
+  else if(brain->data->kickType == "kickao"){
+    dist = 1.45;
+  }
+  else if(brain->data->kickType == "conduzir"){
+    dist = 0.0;
+  }
+  else{
+    dist = 0.1;
+  }
+  
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
 
   double ballYaw = atan2(brain->data->ball.posToField.y - target_pos.y,
                          brain->data->ball.posToField.x - target_pos.x);
+
+                         
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.7, 0.6, // limites de velocidade
@@ -839,7 +858,11 @@ NodeStatus CalcKickDir::tick() {
                       brain->data->ball.posToField.y};
   auto fd = brain->config->fieldDimensions;
   auto color = 0xFFFFFFFF; // for log
-  bool angleGood = brain->isAngleGood();
+  auto goalPostAngles = getGoalPostAngles(goalPostMargin);
+  double theta_l = goalPostAngles[0]; 
+  double theta_r = goalPostAngles[1]; 
+
+  bool angleGood = brain->isAngleGood() && fabs(theta_l - theta_r) > avoidAngleDegrees * M_PI / 180.0;
 
   // if (thetal - thetar < crossThreshold &&
   //     brain->data->ball.posToField.x > fd.circleRadius) 
