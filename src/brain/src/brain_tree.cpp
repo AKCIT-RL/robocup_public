@@ -707,7 +707,7 @@ NodeStatus Positioning::tick()
 {
     Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = 0.0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double ttheta = brain->data->headYaw, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
 
     double tx, ty;
 
@@ -729,7 +729,7 @@ NodeStatus Positioning::tick()
 
     for (int i  = 10; i < 20; i++) {
         oldAvgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
-        oldAvgBallPos.y += bbrain->data->ballBuffer.at(i).posToField.y;
+        oldAvgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
     }
 
 
