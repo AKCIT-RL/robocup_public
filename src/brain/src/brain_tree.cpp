@@ -480,27 +480,27 @@ NodeStatus GoToFreekickPosition::onRunning() {
         }
 
     } else if (side == "defense") {
-        if(freeKickType == "PENALTY_KICK") {
-            if(brain->config->playerRole == "goal_keeper"){
+        if(freeKickType == "PENALTY_KICK") {    //penalti
+            if(brain->config->playerRole == "goal_keeper"){     //do goleiro
                 targetPose.x = -fd.length /2;
                 targetPose.y = 0; 
                 targetPose.theta = 0; 
             } else {
-
+                                                                //dos strikers
                 double strikerPos = (brain->config->playerRole == 2) ? 1 : -1;
                 targetPose.x = -fd.length /2 + fd.penaltyAreaLength;
                 targetPose.y = fd.width /4 * strikerPos ; 
                 targetPose.theta = 0; 
             }
             
-        } if (freeKickType == "CORNER_KICK"){
-            double lead
-            if(brain->config->playerRole == "striker"){
-                targetPose.x = -fd.length /2;
-                targetPose.y = 0; 
-            }
+        }// if (freeKickType == "CORNER_KICK"){       //escanteio
+        //     bool lead = getInput("is_lead");
+        //     if(brain->config->playerRole == "striker" && !lead){     //do cobrador
+        //         targetPose.x = -fd.length /2;
+        //         targetPose.y = 0; 
+        //     }
 
-        } else {
+        // } else {
 
             double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
             double dist;
