@@ -763,35 +763,31 @@ void Brain::updateCostToKick() {
     };
     double cost = 0.;
 
-
-    // if (!data->ballDetected) cost += 2.0;
-    double secsSinceBallDet = msecsSince(data->ball.timePoint) / 1000;
-    cost += secsSinceBallDet;
-    log_(format("ball not dectect cost: %.1f", secsSinceBallDet));
-
-
+    // se ele não sabe onde esta a bola
     if (!tree->getEntry<bool>("ball_location_known")) {
         cost += 5.0;
         log_(format("ball lost cost: %.1f", 5.0));
     }
 
-
-    cost += data->ball.range;
-    log_(format("ball range cost: %.1f", data->ball.range));
-    
-    
-
+    // se tiver obstaculos dentro do raio 
     if (distToObstacle(data->ball.yawToRobot) < 1.5) {
         log_(format("obstacle cost: %.1f", 2.0));
         cost += 2.0;
     }
 
+    // se tiver caido
+    if (data->recoveryState == RobotRecoveryState::HAS_FALLEN) {
+        cost += 15.0;
+        log_(format("fall cost: %.1f", 15.0));  
+    }
 
-    cost += fabs(data->ball.yawToRobot) / 1.0; 
-    log_(format("ball yaw cost: %.1f", fabs(data->ball.yawToRobot) / 1.0));
-
-
-
+    // se nao tiver localizado
+    if (!tree->getEntry<bool>("odom_calibrated")) {
+        cost += 100;
+        log_(format("localization cost: %.1f", 100.0));  
+    }
+    
+    // itera sobre os jogadores e avalia a posição deles em relação a bola
     int selfIdx = config->playerId - 1;
     for (int i = 0; i < HL_MAX_NUM_PLAYERS; i++) {
         if (i == selfIdx) continue; 
@@ -805,6 +801,7 @@ void Brain::updateCostToKick() {
         double range_me2ball = data->ball.range;
         double deltaTheta = fabs(toPInPI(theta_tm2ball - theta_me2ball));
 
+        // avalia a distancia lateral entre o colega e a bola e a minha distancia com a bola 
         const double BUMP_DIST = 1.0;
         if (range_tm2ball < range_me2ball && sin(deltaTheta) * range_tm2ball < BUMP_DIST) {
             cost += 2.0;
@@ -812,21 +809,23 @@ void Brain::updateCostToKick() {
         }
     }
 
+    // atualiza o custo dependendo do quanto devo ajustar meu angulo pra chutar
     cost += fabs(toPInPI(data->kickDir - data->robotBallAngleToField)) * 0.4 / 0.3; 
     log_(format("ajust cost: %.1f", fabs(toPInPI(data->kickDir - data->robotBallAngleToField)) * 0.4 / 0.3));
+
+    // aumenta o custo de acordo com o theta da bola em relacao a mim
+    cost += fabs(data->ball.yawToRobot) / 1.0; 
+    log_(format("ball yaw cost: %.1f", fabs(data->ball.yawToRobot) / 1.0));
+
+    // aumenta o custo de acordo com os segundos contados apos detecção da bola
+    // if (!data->ballDetected) cost += 2.0;
+    double secsSinceBallDet = msecsSince(data->ball.timePoint) / 1000;
+    cost += secsSinceBallDet;
+    log_(format("ball not dectect cost: %.1f", secsSinceBallDet));
     
-
-    if (data->recoveryState == RobotRecoveryState::HAS_FALLEN) {
-        cost += 15.0;
-        log_(format("fall cost: %.1f", 15.0));  
-    }
-
-    
-    if (!tree->getEntry<bool>("odom_calibrated")) {
-        cost += 100;
-        log_(format("localization cost: %.1f", 100.0));  
-
-    }
+    // aumenta o custo dependendo da distancia com a bola 
+    cost += data->ball.range;
+    log_(format("ball range cost: %.1f", data->ball.range));
     
     double lastCost = data->tmMyCost;
     data->tmMyCost = lastCost * 0.5 + cost * 0.5;
