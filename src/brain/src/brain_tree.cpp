@@ -707,7 +707,7 @@ NodeStatus Positioning::tick()
 {
     Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = brain->data->headYaw, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.0, vyLimit = 0.5, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double ttheta = brain->data->headYaw, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 1.0, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
 
     double tx, ty;
 
@@ -779,56 +779,65 @@ NodeStatus Positioning::tick()
             ty = expected_goal_y;
             positionDecided = "Ball going to the goal";
         }
-        else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2){
+        else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2 - margin){
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
             positionDecided = "Ball going to the left";
         }
-        else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2){
+        else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2 + margin){
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
             positionDecided = "Ball going to the right";
         }
 
         color = 0xFF00FFFF;      
     } else {
-        // bola parada
-
+        // Bola parada - abordagem com elipse correta
         const double goal_center_x = -brain->config->fieldDimensions.length / 2;
         const double goal_center_y = 0.0;
-        const double ball_x = start_pos.x;
-        const double ball_y = start_pos.y;
+        const double ball_x = brain->data->ball.posToField.x;
+        const double ball_y = brain->data->ball.posToField.y;
 
-        // Parâmetros fixos da elipse
-        const double ellipse_radius = 1.4; // Raio desejado (semi-eixo maior)
-        const double max_width = brain->config->fieldDimensions.goalAreaWidth / 2;      // Largura máxima permitida (semi-eixo menor limitado)
-        
-        // Calcula distância entre a bola e o centro do gol (distância focal)
-        const double focal_distance = sqrt(pow(ball_x - goal_center_x, 2) + 
-                                        pow(ball_y - goal_center_y, 2));
+        // Parâmetros da elipse
+        const double sum_of_distances = 2.8; // 2a = 1.4*2
+        const double max_width = 1.0; // Limite de largura
 
-        // Ângulo da linha bola-gol
-        const double angle = atan2(goal_center_y - ball_y, goal_center_x - ball_x);
-        
-        // Calcula o semi-eixo menor (b), limitado a max_width
-        const double b = min(max_width, ellipse_radius * 0.7); // 0.7 para manter proporção
-        
-        // Ponto na elipse (na direção da linha bola-gol)
-        tx = goal_center_x + ellipse_radius * cos(angle);
-        ty = goal_center_y + b * sin(angle);
-        
-        // Ajuste final para ficar dentro da área do gol
-        tx = max(tx, -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength);
+        // Distância entre os focos (2c)
+        const double focal_dist = sqrt(pow(ball_x - goal_center_x, 2) + 
+                                    pow(ball_y - goal_center_y, 2));
+
+        // Verifica se é possível formar a elipse
+        const double a = sum_of_distances / 2.0;
+        const double c = focal_dist / 2.0;
+        const double b = min(max_width, sqrt(a*a - c*c)); // Limita a largura
+
+        // Ângulo da linha gol-bola
+        const double angle = atan2(ball_y - goal_center_y, ball_x - goal_center_x);
+
+        // Ponto na elipse (oposto à bola)
+        tx = goal_center_x + (a * cos(angle)) * (1 - c/a);
+        ty = goal_center_y + (b * sin(angle)) * (1 - c/a);
+
+        // Ajuste para área do gol
+        tx = max(tx, goal_center_x + 0.3); // Não deixa colado no gol
         ty = max(min(ty, max_width), -max_width);
 
+        positionDecided = "Ellipse positioning";
+        // Visualização da elipse (Rerun)
         vector<rerun::Position2D> ellipse_points;
-        for (double theta = 0; theta < 2*M_PI; theta += 0.1) {
-            ellipse_points.push_back(rerun::Position2D{
-                goal_center_x + ellipse_radius * cos(theta),
-                -(goal_center_y + b * sin(theta)) // Note o -y para o Rerun
-            });
+        const int points = 36;
+        for (int i = 0; i < points; ++i) {
+            double theta = 2 * M_PI * i / points;
+            double x = goal_center_x + (a * cos(theta) * cos(angle) - b * sin(theta) * sin(angle));
+            double y = goal_center_y + (a * cos(theta) * sin(angle) + b * sin(theta) * cos(angle));
+            ellipse_points.push_back(rerun::Position2D{x, -y}); // Inverte y para Rerun
         }
-        brain->log->log("field/ellipse", rerun::LineStrips2D(ellipse_points));
+        
+        brain->log->log("field/ellipse",
+            rerun::LineStrips2D(ellipse_points)
+            .with_colors({0x00FF00FF})
+            .with_radii({0.02})
+        );
 
         positionDecided = "Ellipse positioning";
         color = 0x00FFFFFF;
