@@ -792,54 +792,50 @@ NodeStatus Positioning::tick()
 
         color = 0xFF00FFFF;      
     } else {
-        // Bola parada - abordagem com elipse correta
-        const double goal_center_x = -brain->config->fieldDimensions.length / 2;
-        const double goal_center_y = 0.0;
-        const double ball_x = brain->data->ball.posToField.x;
-        const double ball_y = brain->data->ball.posToField.y;
-
-        // Parâmetros da elipse
-        const double sum_of_distances = 2.8; // 2a = 1.4*2
-        const double max_width = 1.0; // Limite de largura
-
-        // Distância entre os focos (2c)
-        const double focal_dist = sqrt(pow(ball_x - goal_center_x, 2) + 
-                                    pow(ball_y - goal_center_y, 2));
-
-        // Verifica se é possível formar a elipse
-        const double a = sum_of_distances / 2.0;
-        const double c = focal_dist / 2.0;
-        const double b = min(max_width, sqrt(a*a - c*c)); // Limita a largura
-
-        // Ângulo da linha gol-bola
-        const double angle = atan2(ball_y - goal_center_y, ball_x - goal_center_x);
-
-        // Ponto na elipse (oposto à bola)
-        tx = goal_center_x + (a * cos(angle)) * (1 - c/a);
-        ty = goal_center_y + (b * sin(angle)) * (1 - c/a);
-
-        // Ajuste para área do gol
-        tx = max(tx, goal_center_x + 0.3); // Não deixa colado no gol
-        ty = max(min(ty, max_width), -max_width);
-
-        positionDecided = "Ellipse positioning";
-        // Visualização da elipse (Rerun)
-        vector<rerun::Position2D> ellipse_points;
-        const int points = 36;
-        for (int i = 0; i < points; ++i) {
-            double theta = 2 * M_PI * i / points;
-            double x = goal_center_x + (a * cos(theta) * cos(angle) - b * sin(theta) * sin(angle));
-            double y = goal_center_y + (a * cos(theta) * sin(angle) + b * sin(theta) * cos(angle));
-            ellipse_points.push_back(rerun::Position2D{x, -y}); // Inverte y para Rerun
-        }
         
-        brain->log->log("field/ellipse",
-            rerun::LineStrips2D(ellipse_points)
-            .with_colors({0x00FF00FF})
-            .with_radii({0.02})
-        );
+        if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+            start_pos.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+            positionDecided = "Left Lower quadrant";
+        }
+        else if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    start_pos.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior direito
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+            positionDecided = "Right Lower quadrant";
+        }
+        else if((start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    start_pos.y < -(brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante superior esquerdo
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+            ty = -brain->config->fieldDimensions.goalWidth / 4;
+            positionDecided = "Left Upper quadrant";
+        }
+        else if((start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    start_pos.y > (brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante superior direito
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+            ty = brain->config->fieldDimensions.goalWidth / 4;
+            positionDecided = "Right Upper quadrant";
+        }
+        else if((start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+                    start_pos.y < (brain->config->fieldDimensions.goalAreaWidth / 2) && 
+                    start_pos.y > -(brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante central
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+            ty = 0.0;
+            positionDecided = "Central Quadrant";
+        }
+        else // Qualquer outra posição
+        {
+            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+            ty = 0.0;
+            positionDecided = "Any other position";
+        }
 
-        positionDecided = "Ellipse positioning";
         color = 0x00FFFFFF;
     }
 
