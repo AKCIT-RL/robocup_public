@@ -714,6 +714,7 @@ NodeStatus Positioning::tick()
     float offsetGoalie = 0.3;
 
     float deltaPosThreshold = 0.05;
+    float margin = 0.8;
 
     auto color = 0xFFFFFFFF;
 
@@ -732,7 +733,6 @@ NodeStatus Positioning::tick()
         oldAvgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
     }
 
-
     start_pos.x = newAvgBallPos.x / 10.0;
     start_pos.y = newAvgBallPos.y / 10.0;
     ending_pos.x = oldAvgBallPos.x / 10.0;
@@ -747,7 +747,7 @@ NodeStatus Positioning::tick()
     brain->log->log("field/starting_pos",
     rerun::Points2D(starting_points)
     .with_radii({0.1})
-    .with_colors({0xFFFF0000}));
+    .with_colors({0xFF0000FF}));
 
     brain->log->log("field/ending_pos",
     rerun::Points2D(ending_points)
@@ -775,30 +775,25 @@ NodeStatus Positioning::tick()
         // Check intersection with the goal line
         double expected_goal_y = a * goal_x + b;
         
-        if (expected_goal_y > -brain->config->fieldDimensions.goalWidth / 2 && expected_goal_y < brain->config->fieldDimensions.goalWidth / 2) {
+        if (expected_goal_y > -brain->config->fieldDimensions.goalWidth / 2 - margin && expected_goal_y < brain->config->fieldDimensions.goalWidth / 2 + margin) {
             tx = goal_x;
             ty = expected_goal_y;
             positionDecided = "Ball going to the goal";
         }
         else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2){
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
             positionDecided = "Ball going to the left";
         }
         else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2){
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
             positionDecided = "Ball going to the right";
         }
 
         color = 0xFF00FFFF;      
     } else {
-        // Bola parada
-        double a = (goal_y - start_pos.y) / (goal_x - start_pos.x);
-        double b = start_pos.y - a * start_pos.x;
-    
-        double expected_goal_y = a * goal_x + b;
-
+        // bola parada
         if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
             brain->data->ball.posToField.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
         {
