@@ -835,28 +835,70 @@ NodeStatus CalcKickDir::tick() {
   auto gpAngles = brain->getGoalPostAngles(0.0);
   auto thetal = gpAngles[0];
   auto thetar = gpAngles[1];
-  auto bPos = brain->data->ball.posToField;
+  Point2D bPos = Point2D{brain->data->ball.posToField.x,
+                      brain->data->ball.posToField.y};
   auto fd = brain->config->fieldDimensions;
   auto color = 0xFFFFFFFF; // for log
+  bool angleGood = brain->isAngleGood();
 
-  if (thetal - thetar < crossThreshold &&
-      brain->data->ball.posToField.x > fd.circleRadius) {
-    brain->data->kickType = "cross";
-    color = 0xFF00FFFF;
-    brain->data->kickDir =
-        atan2(-bPos.y, fd.length / 2 - fd.penaltyDist / 2 - bPos.x);
-  } else if (brain->isDefensing()) {
-    brain->data->kickType = "block";
-    color = 0xFFFF00FF;
-    brain->data->kickDir = atan2(bPos.y, bPos.x + fd.length / 2);
+  // if (thetal - thetar < crossThreshold &&
+  //     brain->data->ball.posToField.x > fd.circleRadius) 
+  // {
+  //   brain->data->kickType = "cross";
+  //   color = 0xFF00FFFF;
+  //   brain->data->kickDir =
+  //       atan2(-bPos.y, fd.length / 2 - fd.penaltyDist / 2 - bPos.x);
+  // }
+  // else if (brain->isDefensing()) 
+  // {
+  //   brain->data->kickType = "block";
+  //   color = 0xFFFF00FF;
+  //   brain->data->kickDir = atan2(bPos.y, bPos.x + fd.length / 2);
+  //
+  // } 
+  bool drible = false;
+  auto opponents = brain->data->getRobots();
+  Point2D oppPos;
 
-  } else {
-    brain->data->kickType = "shoot";
-    color = 0x00FF00FF;
-    brain->data->kickDir = atan2(-bPos.y, fd.length / 2 - bPos.x);
-    if (brain->data->ball.posToField.x >
-        brain->config->fieldDimensions.length / 2)
-      brain->data->kickDir = 0;
+  for (auto &opp : opponents)
+  {
+    oppPos.x = opp.posToField.x;
+    oppPos.y = opp.posToField.y;
+
+    drible = drible | oppPos.pointInsideCircle(brain->config->dribleRadius,
+                                               bPos,
+                                               brain->config->dribleCircleDegrees,
+                                               brain->data->robotPoseToField.theta);
+    if (drible)
+      break;
+  }
+
+  if (!drible)
+  {
+    if (bPos.x < 0)
+    {
+      brain->data->kickType = "conduzir";
+    }
+    else if (bPos.isInsideKickinho(fd.length, brain->config->kickRadiusToGoal))
+    {
+      brain->data->kickType = "kickinho";
+    }
+    else if (bPos.isInsideKick(fd.length, brain->config->kickRadiusToGoal, angleGood))
+    {
+      brain->data->kickType = "kick";
+    }
+    else {
+      brain->data->kickType = "shoot";
+      color = 0x00FF00FF;
+      brain->data->kickDir = atan2(-bPos.y, fd.length / 2 - bPos.x);
+      if (brain->data->ball.posToField.x >
+          brain->config->fieldDimensions.length / 2)
+        brain->data->kickDir = 0;
+    }
+  }
+  else
+  {
+      brain->data->kickType = "drible";
   }
 
   brain->log->setTimeNow();
@@ -1123,35 +1165,35 @@ NodeStatus Kick::onRunning() {
     brain->log->log("debug/Kick", rerun::TextLog(msg));
   };
 
-  // bool enableAbort;
-  // brain->get_parameter("strategy.abort_kick_when_ball_moved", enableAbort);
-  // auto ballRange = brain->data->ball.range;
-  // const double MOVE_RANGE_THRESHOLD = 0.3;
-  // const double BALL_LOST_THRESHOLD = 1000;
-  // if (enableAbort &&
-  //     ((brain->data->ballDetected &&
-  //       ballRange - _minRange > MOVE_RANGE_THRESHOLD) ||
-  //      brain->msecsSince(brain->data->ball.timePoint) > BALL_LOST_THRESHOLD)) {
-  //   log("ball moved, abort kick");
-  //   return NodeStatus::SUCCESS;
-  // }
-  //
-  // if (ballRange < _minRange)
-  //   _minRange = ballRange;
-  //
-  // bool avoidPushing;
-  // brain->get_parameter("obstacle_avoidance.avoid_during_kick", avoidPushing);
-  // double kickAoSafeDist;
-  // brain->get_parameter("obstacle_avoidance.kick_ao_safe_dist", kickAoSafeDist);
-  // if (avoidPushing &&
-  //     brain->data->robotPoseToField.x <
-  //         brain->config->fieldDimensions.length / 2 -
-  //             brain->config->fieldDimensions.goalAreaLength &&
-  //     brain->distToObstacle(brain->data->ball.yawToRobot) < kickAoSafeDist) {
-  //   brain->client->setVelocity(-0.1, 0, 0);
-  //   return NodeStatus::SUCCESS;
-  // }
-  //
+  bool enableAbort;
+  brain->get_parameter("strategy.abort_kick_when_ball_moved", enableAbort);
+  auto ballRange = brain->data->ball.range;
+  const double MOVE_RANGE_THRESHOLD = 0.3;
+  const double BALL_LOST_THRESHOLD = 1000;
+  if (enableAbort &&
+      ((brain->data->ballDetected &&
+        ballRange - _minRange > MOVE_RANGE_THRESHOLD) ||
+       brain->msecsSince(brain->data->ball.timePoint) > BALL_LOST_THRESHOLD)) {
+    log("ball moved, abort kick");
+    return NodeStatus::SUCCESS;
+  }
+
+  if (ballRange < _minRange)
+    _minRange = ballRange;
+
+  bool avoidPushing;
+  brain->get_parameter("obstacle_avoidance.avoid_during_kick", avoidPushing);
+  double kickAoSafeDist;
+  brain->get_parameter("obstacle_avoidance.kick_ao_safe_dist", kickAoSafeDist);
+  if (avoidPushing &&
+      brain->data->robotPoseToField.x <
+          brain->config->fieldDimensions.length / 2 -
+              brain->config->fieldDimensions.goalAreaLength &&
+      brain->distToObstacle(brain->data->ball.yawToRobot) < kickAoSafeDist) {
+    brain->client->setVelocity(-0.1, 0, 0);
+    return NodeStatus::SUCCESS;
+  }
+
   // double msecs = getInput<double>("min_msec_kick").value();
   // double speed = getInput<double>("speed_limit").value();
   // msecs = msecs + brain->data->ball.range / speed * 1000;
@@ -1161,25 +1203,17 @@ NodeStatus Kick::onRunning() {
   // }
 
   // New Kick
-  // if (brain->data->ballDetected && brain->msecsSince(_startTime) > 3000) {
-  //   double angle = brain->data->ball.yawToRobot;
-  //   double speed = getInput<double>("speed_limit").value();
-  //   _speed += 0.1;
-  //   speed = min(speed, _speed);
-  //   // brain->client->crabWalk(angle, speed);
-  //   brain->client->highKick();
-  //   _startTime = brain->get_clock()->now();
-  //   return NodeStatus::SUCCESS;
-  // }
-  // return NodeStatus::RUNNING;
-
-  //---- Kick Set Velocity
-  if (brain->msecsSince(_startTime) < _msecKick)
-      return NodeStatus::RUNNING;
-
-  brain->client->setVelocity(0, 0, 0);
-  return NodeStatus::SUCCESS;
-  //---- Kick Set Velocity
+  if (brain->data->ballDetected && brain->msecsSince(_startTime) > 3000) {
+    double angle = brain->data->ball.yawToRobot;
+    double speed = getInput<double>("speed_limit").value();
+    _speed += 0.1;
+    speed = min(speed, _speed);
+    // brain->client->crabWalk(angle, speed);
+    brain->client->highKick();
+    _startTime = brain->get_clock()->now();
+    return NodeStatus::SUCCESS;
+  }
+  return NodeStatus::RUNNING;
 
 }
 

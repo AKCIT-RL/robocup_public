@@ -226,6 +226,29 @@ struct Point2D
 
         return isInside;
     }
+
+    bool isInsideKickinho(double fieldLength, double kickRadius)
+    {
+        Point2D goalPoint{fieldLength / 2.0, 0};
+
+        if (x > 0 && goalPoint.distanceToPoint({x, y}) > kickRadius)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    bool isInsideKick(double fieldLength, double kickRadius, bool isAngleGood)
+    {
+        Point2D goalPoint{fieldLength / 2.0, 0}, testPoint{x, y};
+
+        if (x > 0 && 
+            goalPoint.distanceToPoint(testPoint) < kickRadius && isAngleGood)
+        {
+            return true;
+        }
+        return false;
+    }
 };
 
 // BoundingBox

@@ -92,6 +92,13 @@ public:
     bool soundEnable = false;
     string soundPack = "espeak";
 
+    double kickRadiusToGoal;
+    double avoidAngleDegrees;
+    double dribleRadius;
+    double kickaoRadius;
+    double dribleCircleDegrees;
+    bool enableKickao;
+
     void calcMapLines();
     void calcMapMarkings();
 
