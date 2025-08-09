@@ -1219,7 +1219,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
     bool isKickOffSide = (msg.kick_off_team == config->teamId); // 我方是否是开球方 somos o time inicial?
     tree->setEntry<bool>("gc_is_kickoff_side", isKickOffSide);
 
-    // 处理比赛的二级状态       estado secundario de jogo
+    // 处理比赛的二级状态       estado secundario de jogo //checkpoint
     string gameSubStateType;
     switch (static_cast<int>(msg.secondary_state)) {
         case 0:

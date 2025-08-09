@@ -95,6 +95,7 @@ void BrainTree::initEntry()
     setEntry<string>("gc_game_state", "");
     setEntry<string>("gc_game_sub_state_type", "NONE");
     setEntry<string>("gc_game_sub_state", "");
+    setEntry<string>("gc_game_sub_state_name", "");
     setEntry<bool>("gc_is_kickoff_side", false);
     setEntry<bool>("gc_is_sub_state_kickoff_side", false);
     setEntry<bool>("gc_is_under_penalty", false);
@@ -444,7 +445,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
     };
     log("running");
 
-
+    getInput("gc_game_sub_state_name", freeKickType);
     string side;
     getInput("side", side);
     if (side !="attack" && side != "defense") return NodeStatus::SUCCESS;
@@ -479,18 +480,41 @@ NodeStatus GoToFreekickPosition::onRunning() {
         }
 
     } else if (side == "defense") {
-        double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
-        double dist;
-        getInput("defense_dist", dist);
-        targetPose.x = ballPos.x - dist * cos(targetDir);
-        targetPose.y = ballPos.y - dist * sin(targetDir);
-        targetPose.theta = targetDir;
-        if (ballPos.x < -fd.length / 2 + 1.0)  targetPose.x = -fd.length / 2 + 1.5;
+        if(freeKickType == "PENALTY_KICK") {
+            if(brain->config->playerRole == "goal_keeper"){
+                targetPose.x = -fd.length /2;
+                targetPose.y = 0; 
+                targetPose.theta = 0; 
+            } else {
 
-        if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2)
-        {
-            if (!brain->isPrimaryStriker()) {
-                targetPose.y = targetPose.y > 0 ? targetPose.y - 1.0 : targetPose.y + 1.0;
+                double strikerPos = (brain->config->playerRole == 2) ? 1 : -1;
+                targetPose.x = -fd.length /2 + fd.penaltyAreaLength;
+                targetPose.y = fd.width /4 * strikerPos ; 
+                targetPose.theta = 0; 
+            }
+            
+        } if (freeKickType == "CORNER_KICK"){
+            double lead
+            if(brain->config->playerRole == "striker"){
+                targetPose.x = -fd.length /2;
+                targetPose.y = 0; 
+            }
+
+        } else {
+
+            double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
+            double dist;
+            getInput("defense_dist", dist);
+            targetPose.x = ballPos.x - dist * cos(targetDir);
+            targetPose.y = ballPos.y - dist * sin(targetDir);
+            targetPose.theta = targetDir;
+            if (ballPos.x < -fd.length / 2 + 1.0)  targetPose.x = -fd.length / 2 + 1.5;
+
+            if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2)
+            {
+                if (!brain->isPrimaryStriker()) {
+                    targetPose.y = targetPose.y > 0 ? targetPose.y - 1.0 : targetPose.y + 1.0;
+                }
             }
         }
     }
