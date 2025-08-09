@@ -635,7 +635,7 @@ void Brain::updateBallMemory()
 
     if (std::isfinite(data->ball.posToField.x) && std::isfinite(data->ball.posToField.y)) {
         data->ballBuffer.insert(data->ballBuffer.begin(), data->ball);
-        if (data->ballBuffer.size() > 10) {
+        if (data->ballBuffer.size() > 20) {
             data->ballBuffer.pop_back();
         }
     }

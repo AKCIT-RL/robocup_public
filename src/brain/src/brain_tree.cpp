@@ -720,22 +720,38 @@ NodeStatus Positioning::tick()
     string positionDecided = "None";
 
     // Calculate the average position of the ball from the buffer
-    Pose2D avgBallPos = {};
-    for (const auto &ball : brain->data->ballBuffer) {
-        avgBallPos.x += ball.posToField.x;
-        avgBallPos.y += ball.posToField.y;
+    Pose2D newAvgBallPos = {};
+    Pose2D oldAvgBallPos = {};
+    for (int i  = 0; i < 10; i++) {
+        avgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
+        avgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
     }
 
-    avgBallPos.x /= brain->data->ballBuffer.size();
-    avgBallPos.y /= brain->data->ballBuffer.size();
+    for (int i  = 10; i < 20; i++) {
+        oldAvgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
+        oldAvgBallPos.y += bbrain->data->ballBuffer.at(i).posToField.y;
+    }
 
-    start_pos.x = brain->data->ballBuffer[0].posToField.x;
-    start_pos.y = brain->data->ballBuffer[0].posToField.y;
-    ending_pos.x = brain->data->ballBuffer[2].posToField.x;
-    ending_pos.y = brain->data->ballBuffer[2].posToField.y;
 
-    double goal_x = -(brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.penaltyAreaLength);
-    double goal_y = 0;
+    start_pos.x = newAvgBallPos.x / 10.0;
+    start_pos.y = newAvgBallPos.y / 10.0;
+    ending_pos.x = oldAvgBallPos.x / 10.0;
+    ending_pos.y = oldAvgBallPos.y / 10.0;
+    
+    brain->log->log("field/starting_pos",
+    rerun::Points2D(start_pos)
+    .with_radii({0.1})
+    .with_colors({0xFFFF0000}));
+
+    brain->log->log("field/ending_pos",
+    rerun::Points2D(ending_pos)
+    .with_radii({0.1})
+    .with_colors({0xFFFF00FF}));
+
+    brain->log->log("field/expected_line", rerun::LineStrip2D(start_pos, ending_pos)
+    .with_colors({0xFF00FFFF})
+    .with_thickness(0.02));
+
     if (abs(start_pos.x - ending_pos.x) > deltaPosThreshold || abs(start_pos.y - ending_pos.y) > deltaPosThreshold) {
         // If the ball has moved, create a line from the start to the end position
         double a = (ending_pos.y - start_pos.y) / (ending_pos.x - start_pos.x);
