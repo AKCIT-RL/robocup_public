@@ -713,7 +713,7 @@ NodeStatus Positioning::tick()
 
     float offsetGoalie = 0.3;
 
-    float deltaPosThreshold = 0.05;
+    float deltaPosThreshold = brain->config->deltaPosThreshold;
     float margin = 0.8;
 
     auto color = 0xFFFFFFFF;
@@ -754,7 +754,6 @@ NodeStatus Positioning::tick()
     .with_radii({0.1})
     .with_colors({0xFFFF00FF}));
     
-    
     brain->log->log(
         "field/expected_line",
         rerun::LineStrips2D(rerun::LineStrip2D({{start_pos.x, -start_pos.y}, {ending_pos.x, -ending_pos.y}}))
@@ -794,51 +793,47 @@ NodeStatus Positioning::tick()
         color = 0xFF00FFFF;      
     } else {
         // bola parada
-        if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-            brain->data->ball.posToField.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
-            positionDecided = "Left Lower quadrant";
-        }
-        else if((brain->data->ball.posToField.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior direito
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
-            positionDecided = "Right Lower quadrant";
-        }
-        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y < -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior esquerdo
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 4;
-            positionDecided = "Left Upper quadrant";
-        }
-        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y > (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante superior direito
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 4;
-            positionDecided = "Right Upper quadrant";
-        }
-        else if((brain->data->ball.posToField.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    brain->data->ball.posToField.y < (brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4) && 
-                    brain->data->ball.posToField.y > -(brain->config->fieldDimensions.goalAreaWidth / 4 + brain->config->fieldDimensions.penaltyAreaWidth / 4)) // Quadrante central
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = 0.0;
-            positionDecided = "Central Quadrant";
-        }
-        else // Qualquer outra posição
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = 0.0;
-            positionDecided = "Any other position";
-        }
 
+        const double goal_center_x = -brain->config->fieldDimensions.length / 2;
+        const double goal_center_y = 0.0;
+        const double ball_x = start_pos.x;
+        const double ball_y = start_pos.y;
+
+        // Parâmetros fixos da elipse
+        const double ellipse_radius = 1.4; // Raio desejado (semi-eixo maior)
+        const double max_width = brain->config->fieldDimensions.goalAreaWidth / 2;      // Largura máxima permitida (semi-eixo menor limitado)
+        
+        // Calcula distância entre a bola e o centro do gol (distância focal)
+        const double focal_distance = sqrt(pow(ball_x - goal_center_x, 2) + 
+                                        pow(ball_y - goal_center_y, 2));
+
+        // Ângulo da linha bola-gol
+        const double angle = atan2(goal_center_y - ball_y, goal_center_x - ball_x);
+        
+        // Calcula o semi-eixo menor (b), limitado a max_width
+        const double b = min(max_width, ellipse_radius * 0.7); // 0.7 para manter proporção
+        
+        // Ponto na elipse (na direção da linha bola-gol)
+        tx = goal_center_x + ellipse_radius * cos(angle);
+        ty = goal_center_y + b * sin(angle);
+        
+        // Ajuste final para ficar dentro da área do gol
+        tx = max(tx, -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength);
+        ty = max(min(ty, max_width), -max_width);
+
+        vector<rerun::Position2D> ellipse_points;
+        for (double theta = 0; theta < 2*M_PI; theta += 0.1) {
+            ellipse_points.push_back(rerun::Position2D{
+                goal_center_x + ellipse_radius * cos(theta),
+                -(goal_center_y + b * sin(theta)) // Note o -y para o Rerun
+            });
+        }
+        brain->log->log("field/ellipse", rerun::LineStrips2D(ellipse_points));
+
+        positionDecided = "Ellipse positioning";
         color = 0x00FFFFFF;
     }
+
     brain->client->moveToPoseOnField(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance);
         brain->log->log("field/expected_position",
         rerun::Points2D({ {tx,

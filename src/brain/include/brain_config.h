@@ -86,6 +86,8 @@ public:
     double nearBallSpeedLimit = 0.2;      
     double nearBallRange = 3.0;           
 
+    double deltaPosThreshold = 0.05;
+
     int pfMinMarkerCnt = 5;
     double pfMaxResidual = 0.3;
 

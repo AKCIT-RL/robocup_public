@@ -124,6 +124,8 @@ Brain::Brain() : rclcpp::Node("brain_node")
     declare_parameter<string>("vision_config_local_path", "");
 
     declare_parameter<int>("recovery.retry_max_count", 2);
+
+    declare_parameter<double>("goalie.deltathreshold", 0.05);
 }
 
 Brain::~Brain()
@@ -223,6 +225,8 @@ void Brain::loadConfig()
     get_parameter("locator.max_residual", config->pfMaxResidual);
 
     get_parameter("enable_com", config->enableCom);
+
+    get_parameter("goalie.deltathreshold", config->deltaPosThreshold);
 
     // get_parameter("rerunLog.enable", config->rerunLogEnable);
     get_parameter("rerunLog.enable_tcp", config->rerunLogEnableTCP);

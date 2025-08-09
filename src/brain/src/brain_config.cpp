@@ -300,4 +300,7 @@ void BrainConfig::print(ostream &os)
     os << "    enable = " << soundEnable << endl;
     os << "    soundPack = " << soundPack << endl;
     os << "----------------------------------------" << endl;
+    os << "Goalie Parameters:" << endl;
+    os << "    deltaPosThreshold = " << deltaPosThreshold << endl;
+    os << "----------------------------------------" << endl;
 }
