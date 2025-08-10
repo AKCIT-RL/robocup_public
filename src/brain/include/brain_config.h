@@ -98,6 +98,7 @@ public:
     double kickaoRadius;
     double dribleCircleDegrees;
     bool enableKickao;
+    bool enableKick;
 
     struct adjustDists {
         double kickinho;

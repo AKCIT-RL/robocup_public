@@ -760,13 +760,18 @@ NodeStatus Adjust::onRunning() {
 
   double ballYaw = atan2(brain->data->ball.posToField.y - target_pos.y,
                          brain->data->ball.posToField.x - target_pos.x);
+  double distTol = brain->config->adjustDists.tolerance,
+         contourDist = 0.6;
 
-  if(ball_pos.interceptLine(robot_pos, target_pos, 0.4)) // Contornar
+  if(ball_pos.interceptLine(robot_pos, target_pos, contourDist)) // Contornar
   {
-      target_pos = (robot_pos - ball_pos).perpendVector(ball_pos - target_pos).normalized() * 0.4;
+      target_pos = (robot_pos - ball_pos).perpendVector(ball_pos - target_pos).normalized() * contourDist + ball_pos;
+      if (target_pos.distanceToPoint(robot_pos) < distTol)
+      {
+        target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
+      }
   }
                          
-  double distTol = brain->config->adjustDists.tolerance;
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.7, 0.6, // limites de velocidade
@@ -857,6 +862,8 @@ NodeStatus CalcKickDir::tick() {
       break;
   }
 
+  bool enableKick = brain->config->enableKick;
+
   if (!drible)
   {
     if (bPos.x < 0)
@@ -867,7 +874,7 @@ NodeStatus CalcKickDir::tick() {
     {
       brain->data->kickType = "kickinho";
     }
-    else if (bPos.isInsideKick(fd.length, brain->config->kickRadiusToGoal, angleGood))
+    else if (enableKick && bPos.isInsideKick(fd.length, brain->config->kickRadiusToGoal, angleGood))
     {
       brain->data->kickType = "kick";
     }

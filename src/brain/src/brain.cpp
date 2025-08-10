@@ -125,6 +125,7 @@ Brain::Brain() : rclcpp::Node("brain_node")
     declare_parameter<double>("striker.kickao_radius", 2.0);
     declare_parameter<double>("striker.drible_circle_degrees", 180.0);
     declare_parameter<bool>("striker.enable_kickao", false);
+    declare_parameter<bool>("striker.enable_kick", false);
 
     declare_parameter<double>("striker.adjust_dists.kickinho", 0.5);
     declare_parameter<double>("striker.adjust_dists.kick", 0.2);
@@ -252,6 +253,7 @@ void Brain::loadConfig()
     get_parameter("striker.kickao_radius", config->kickaoRadius);
     get_parameter("striker.drible_circle_degrees", config->dribleCircleDegrees);
     get_parameter("striker.enable_kickao", config->enableKickao);
+    get_parameter("striker.enable_kick", config->enableKick);
 
     get_parameter("striker.adjust_dists.kickinho", config->adjustDists.kickinho);
     get_parameter("striker.adjust_dists.kick", config->adjustDists.kick);
