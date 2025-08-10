@@ -447,13 +447,16 @@ NodeStatus GoToFreekickPosition::onRunning() {
 
     brain->log->log("debug/freekick_position", rerun::TextLog(format("State: Penalty")));
     
+    // variavel que guarda se eh attack ou defense
     string side;
     getInput("side", side);
     brain->log->log("debug/freekick_position", rerun::TextLog(format("side type ", side.c_str())));
 
+    // variavel que guarda o tipo de freekick
     string freeKickType = brain->data->realGameSubState;
     brain->log->log("debug/freekick_position", rerun::TextLog(format("free kick type: %s", freeKickType.c_str())));
 
+    // variavel que guarda se eh striker ou goalkeeper
     string playerType = brain->config->playerRole;
     brain->log->log("debug/freekick_position", rerun::TextLog(format("player type: %s", playerType.c_str())));
 
@@ -492,32 +495,26 @@ NodeStatus GoToFreekickPosition::onRunning() {
 
     } else if (side == "defense") {
         brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm defending, kick type: %s", freeKickType.c_str())));
-        if(freeKickType == "PENALTY_KICK") {    //penalti
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("Enter de penalty kick: %s", freeKickType.c_str())));
+        if(freeKickType == "PENALTY_KICK" && brain->config->playerRole == "striker") {    //penalti
     
-            if(brain->config->playerRole == "goal_keeper"){ 
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a goal keeper, kick type: %s", freeKickType.c_str()))); //do goleiro
-                targetPose.x = -fd.length /2;
-                targetPose.y = 0; 
-                targetPose.theta = 0; 
-            } else {
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a striker and i'm defending, kick type: %s", freeKickType.c_str()))); //dos strikers
-                targetPose.y = brain->isPrimaryStriker() ? ballPos.y - 1.0 : ballPos.y + 1.0;
-                targetPose.x = 0;
-                targetPose.theta = atan2(
-                    brain->data->robotPoseToField.y - brain->data->ball.posToField.y,
-                    brain->data->robotPoseToField.x - brain->data->ball.posToField.x); 
-            }
+            brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a striker and i'm defending, kick type: %s", freeKickType.c_str()))); //dos strikers
             
-        // if (freeKickType == "CORNER_KICK"){       //escanteio
-        //     bool lead = getInput("is_lead");
-        //     if(brain->config->playerRole == "striker" && !lead){     //do cobrador
-        //         targetPose.x = -fd.length /2;
-        //         targetPose.y = 0; 
-        //     }
+            targetPose.y = brain->isPrimaryStriker() ? ballPos.y - 1.0 : ballPos.y + 1.0;
+            targetPose.x = 0;
+            targetPose.theta = atan2(
+            brain->data->robotPoseToField.y - brain->data->ball.posToField.y,
+            brain->data->robotPoseToField.x - brain->data->ball.posToField.x); 
+            
+            // if (freeKickType == "CORNER_KICK"){       //escanteio
+            //     bool lead = getInput("is_lead");
+            //     if(brain->config->playerRole == "striker" && !lead){     //do cobrador
+            //         targetPose.x = -fd.length /2;
+            //         targetPose.y = 0; 
+            //     }
 
-        } else {
-            brain->log->log("debug/freekick_position", rerun::TextLog(format("else")));
+        } 
+        else {
+            brain->log->log("debug/freekick_position", rerun::TextLog(format("Other free kick type: %s", freeKickType.c_str())));
             double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
             double dist;
             getInput("defense_dist", dist);
