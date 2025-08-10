@@ -709,7 +709,7 @@ NodeStatus Positioning::tick()
 {
     Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = brain->data->headYaw, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 1.0, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double ttheta = 0.0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 1.0, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
 
     double tx, ty;
 
@@ -1132,10 +1132,10 @@ NodeStatus GoalieDecide::tick()
         oldAvgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
     }
 
-    start_pos.x = newAvgBallPos.x / 10.0;
-    start_pos.y = newAvgBallPos.y / 10.0;
-    ending_pos.x = oldAvgBallPos.x / 10.0;
-    ending_pos.y = oldAvgBallPos.y / 10.0;
+    start_pos.x = newAvgBallPos.x / 20.0;
+    start_pos.y = newAvgBallPos.y / 20.0;
+    ending_pos.x = oldAvgBallPos.x / 20.0;
+    ending_pos.y = oldAvgBallPos.y / 20.0;
 
     bool movementDetection = (abs(start_pos.x - ending_pos.x) > deltaPosThreshold) || (abs(start_pos.y - ending_pos.y) > deltaPosThreshold);
 
@@ -1174,7 +1174,7 @@ NodeStatus GoalieDecide::tick()
 
     avgVelocity = brain->data->velocityBuffer[0];
 
-    string decision = "None";
+    bool decision = "None";
 
     string newDecision;
     auto color = 0xFFFFFFFF;
@@ -1183,14 +1183,11 @@ NodeStatus GoalieDecide::tick()
     if (!(iKnowBallPos || tmBallPosReliable))
     {
         newDecision = "find";
-        decision = "Find";
         color = 0x0000FFFF;
     }
     else if (!insidePenaltyArea || (insidePenaltyArea && movementDetection))
     {
         newDecision = "positioning";
-        decision = "Positioning";
-        
         color = 0xFFFF00FF;
     }
     else if (insidePenaltyArea && !movementDetection)
@@ -1198,19 +1195,16 @@ NodeStatus GoalieDecide::tick()
         if(ballRange > chaseRangeThreshold)
         {
             newDecision = "chase";
-            decision = "Chase";
             color = 0x00FF00FF;
         }
         else if(ballRange <= chaseRangeThreshold && !angleIsGood)
         {
             newDecision = "adjust";
-            decision = "Adjust";
             color = 0xFF0000FF;
         }
         else if(angleIsGood)
         {
             newDecision = "kick";
-            decision = "Kick";
             color = 0xFFFF00FF;
         }
     }
@@ -1219,8 +1213,7 @@ NodeStatus GoalieDecide::tick()
     brain->log->logToScreen("tree/Decide",
                             format("Decision: %s ballrange: %.4f ballVelocity: %.4f ballPosX: %.4f ballPosY: %.4f oldBallPosX: %.4f oldBallPosY: %.4f deltaTime: %.4f", newDecision.c_str(), ballRange, ballVelocity, ballPos.x, ballPos.y, oldBallPos.x, oldBallPos.y, brain->data->deltaTime),
                             color);
-    brain->log->log("goalie/goalieDecision", rerun::TextLog(format("Decision Goalie: %s", positionDecided.c_str())));
-    brain->log->log("goalie/movementDetection", rerun::TextLog(format("Movemente Detection: %s", movementDecision)))
+    brain->log->log("goalie/movementDetection", rerun::TextLog(format("Movemente Detection: %s", newDecision.c_str())));
     return NodeStatus::SUCCESS;
 }
 
