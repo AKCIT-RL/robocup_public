@@ -454,6 +454,9 @@ NodeStatus GoToFreekickPosition::onRunning() {
     string freeKickType = brain->data->realGameSubState;
     brain->log->log("debug/freekick_position", rerun::TextLog(format("free kick type: %s", freeKickType.c_str())));
 
+    string playerType = brain->config->playerRole;
+    brain->log->log("debug/freekick_position", rerun::TextLog(format("player type: %s", playerType.c_str())));
+
     if (side !="attack" && side != "defense") return NodeStatus::SUCCESS;
     
     Pose2D targetPose;
@@ -499,11 +502,11 @@ NodeStatus GoToFreekickPosition::onRunning() {
                 targetPose.theta = 0; 
             } else {
                 brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a striker and i'm defending, kick type: %s", freeKickType.c_str()))); //dos strikers
-                if (!brain->isPrimaryStriker()) {
-                    targetPose.y = targetPose.y > 0 ? targetPose.y - 1.0 : targetPose.y + 1.0;
-                }
+                targetPose.y = brain->isPrimaryStriker() ? ballPos.y - 1.0 : ballPos.y + 1.0;
                 targetPose.x = 0;
-                targetPose.theta = 0; 
+                targetPose.theta = atan2(
+                    brain->data->robotPoseToField.y - brain->data->ball.posToField.y,
+                    brain->data->robotPoseToField.x - brain->data->ball.posToField.x); 
             }
             
         // if (freeKickType == "CORNER_KICK"){       //escanteio
