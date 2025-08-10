@@ -577,7 +577,7 @@ NodeStatus GoToGoalBlockingPosition::tick() {
 
     Pose2D targetPose;
     targetPose.x = curRole == "striker" ? (std::max(- fd.length / 2.0 + distToGoalline, ballPos.x - 1.5))
-            : (- fd.length / 2.0 + distToGoalline);
+            : (- fd.length / 2.0 + 0.3);
     if (ballPos.x + fd.length / 2.0 < distToGoalline) {
         targetPose.y = curRole == "striker" ? (ballPos.y > 0 ? fd.goalWidth / 2.0 : -fd.goalWidth / 2.0)
             : (ballPos.y > 0 ? fd.goalWidth / 4.0 : -fd.goalWidth / 4.0);
