@@ -126,6 +126,7 @@ Brain::Brain() : rclcpp::Node("brain_node")
     declare_parameter<int>("recovery.retry_max_count", 2);
 
     declare_parameter<double>("goalie.deltathreshold", 0.05);
+    declare_parameter<double>("goalie.corneroffset", 0.3);
 }
 
 Brain::~Brain()
@@ -227,6 +228,7 @@ void Brain::loadConfig()
     get_parameter("enable_com", config->enableCom);
 
     get_parameter("goalie.deltathreshold", config->deltaPosThreshold);
+    get_parameter("goalie.corneroffset", config->GoalieoffsetCorner);
 
     // get_parameter("rerunLog.enable", config->rerunLogEnable);
     get_parameter("rerunLog.enable_tcp", config->rerunLogEnableTCP);

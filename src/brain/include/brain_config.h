@@ -87,6 +87,7 @@ public:
     double nearBallRange = 3.0;           
 
     double deltaPosThreshold = 0.05;
+    double GoalieoffsetCorner = 0.3;
 
     int pfMinMarkerCnt = 5;
     double pfMaxResidual = 0.3;

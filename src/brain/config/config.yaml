@@ -80,6 +80,7 @@ brain_node:
     
     goalie:
         deltathreshold: 0.1
+        corneroffset: 0.3
 
     game_control_ip: "192.168.50.115"
 
