@@ -794,36 +794,52 @@ NodeStatus Positioning::tick()
     } else {
         
         if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
+            start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)
             start_pos.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
         {
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 2;
             positionDecided = "Left Lower quadrant";
         }
-        else if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    start_pos.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior direito
+        else if ((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)) && 
+                  start_pos.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante escanteio esquerdo
+        {
+            tx = -brain->config->fieldDimensios.length / 2 + offsetGoalie;
+            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+            positionDecided = "Left Corner";
+        }
+        else if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) &&
+                (start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)) && 
+                (start_pos.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2))) // Quadrante inferior direito
         {
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 2;
             positionDecided = "Right Lower quadrant";
         }
+        else if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)) && 
+                 start_pos.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante escanteio direito
+        {
+            tx = -brain->config->fieldDimensios.length / 2 + offsetGoalie;
+            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+            positionDecided = "Right Corner";
+        }
         else if((start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    start_pos.y < -(brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante superior esquerdo
+                 start_pos.y < -(brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante superior esquerdo
         {
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = -brain->config->fieldDimensions.goalWidth / 4;
             positionDecided = "Left Upper quadrant";
         }
         else if((start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    start_pos.y > (brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante superior direito
+                 start_pos.y > (brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante superior direito
         {
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = brain->config->fieldDimensions.goalWidth / 4;
             positionDecided = "Right Upper quadrant";
         }
         else if((start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-                    start_pos.y < (brain->config->fieldDimensions.goalAreaWidth / 2) && 
-                    start_pos.y > -(brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante central
+                 start_pos.y < (brain->config->fieldDimensions.goalAreaWidth / 2) && 
+                 start_pos.y > -(brain->config->fieldDimensions.goalAreaWidth / 2)) // Quadrante central
         {
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
             ty = 0.0;
