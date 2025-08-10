@@ -735,21 +735,22 @@ NodeStatus Adjust::onRunning() {
   double dist; // 1.45 para fancyKick, 0.2 para highKick
 
   if(brain->data->kickType == "kickinho"){
-    dist = 0.5;
+    dist = brain->config->adjustDists.kickinho;
   }
   else if(brain->data->kickType == "kick"){
-    dist = 0.2;
+    dist = brain->config->adjustDists.kick;
   }
   else if(brain->data->kickType == "kickao"){
-    dist = 1.45;
+    dist = brain->config->adjustDists.kickao;
   }
   else if(brain->data->kickType == "conduzir"){
-    dist = 0.0;
+    dist = brain->config->adjustDists.conduzir;
   }
   else{
-    dist = 0.1;
+    dist = brain->config->adjustDists.drible;
     // target_pass = direção de drible
-    target_pass = brain->findDribleDir();
+    vector<Point2D> dummy;
+    target_pass = brain->findDribleDir(dummy);
   }
   
   target_pos = ((target_pass - ball_pos).normalized()) * -dist + ball_pos;
@@ -757,6 +758,10 @@ NodeStatus Adjust::onRunning() {
   double ballYaw = atan2(brain->data->ball.posToField.y - target_pos.y,
                          brain->data->ball.posToField.x - target_pos.x);
 
+  if(ball_pos.interceptLine(robot_pos, target_pos, 0.4)) // Contornar
+  {
+      target_pos = (robot_pos - ball_pos).perpendVector(ball_pos - target_pos).normalized() * 0.4;
+  }
                          
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
@@ -886,6 +891,16 @@ NodeStatus CalcKickDir::tick() {
   Point2D oppPos;
   vector<Point2D> dummy;
 
+
+  brain->log->setTimeNow();
+  vector<rerun::LineStrip2D> circles = {};
+  circles.push_back(brain->log->circle(bPos.x,
+                                -bPos.y, brain->config->dribleRadius));
+  brain->log->log("striker/drible_radius",
+      rerun::LineStrips2D(rerun::Collection<rerun::components::LineStrip2D>(circles))
+      .with_radii(0.01)
+      .with_colors(0xFF00FFFF));
+
   for (auto &opp : opponents)
   {
     oppPos.x = opp.posToField.x;
@@ -926,7 +941,13 @@ NodeStatus CalcKickDir::tick() {
   else
   {
       brain->data->kickType = "drible";
+      brain->log->setTimeNow();
+      brain->log->logDrible("striker/drible_dir");
   }
+
+  brain->log->setTimeNow();
+  brain->log->log("striker/kickType", rerun::TextLog(format("KickType: %s",
+                                                            brain->data->kickType.c_str())));
 
   brain->log->setTimeNow();
   brain->log->log(

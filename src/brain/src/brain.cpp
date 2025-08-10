@@ -126,6 +126,12 @@ Brain::Brain() : rclcpp::Node("brain_node")
     declare_parameter<double>("striker.drible_circle_degrees", 180.0);
     declare_parameter<bool>("striker.enable_kickao", false);
 
+    declare_parameter<double>("striker.adjust_dists.kickinho", 0.5);
+    declare_parameter<double>("striker.adjust_dists.kick", 0.2);
+    declare_parameter<double>("striker.adjust_dists.kickao", 1.45);
+    declare_parameter<double>("striker.adjust_dists.conduzir", 0.5);
+    declare_parameter<double>("striker.adjust_dists.drible", 0.1);
+
     declare_parameter<string>("tree_file_path", "");
     declare_parameter<string>("vision_config_path", "");
     declare_parameter<string>("vision_config_local_path", "");
@@ -239,12 +245,18 @@ void Brain::loadConfig()
     get_parameter("rerunLog.max_log_file_mins", config->rerunLogMaxFileMins);
     get_parameter("rerunLog.img_interval", config->rerunLogImgInterval);
 
-    get_parameter<double>("striker.kick_radius_to_goal", config->kickRadiusToGoal);
-    get_parameter<double>("striker.avoid_angle_degrees", config->avoidAngleDegrees);
-    get_parameter<double>("striker.drible_radius", config->dribleRadius);
-    get_parameter<double>("striker.kickao_radius", config->kickaoRadius);
-    get_parameter<double>("striker.drible_circle_degrees", config->dribleCircleDegrees);
-    get_parameter<bool>("striker.enable_kickao", config->enableKickao);
+    get_parameter("striker.kick_radius_to_goal", config->kickRadiusToGoal);
+    get_parameter("striker.avoid_angle_degrees", config->avoidAngleDegrees);
+    get_parameter("striker.drible_radius", config->dribleRadius);
+    get_parameter("striker.kickao_radius", config->kickaoRadius);
+    get_parameter("striker.drible_circle_degrees", config->dribleCircleDegrees);
+    get_parameter("striker.enable_kickao", config->enableKickao);
+
+    get_parameter("striker.adjust_dists.kickinho", config->adjustDists.kickinho);
+    get_parameter("striker.adjust_dists.kick", config->adjustDists.kick);
+    get_parameter("striker.adjust_dists.kickao", config->adjustDists.kickao);
+    get_parameter("striker.adjust_dists.conduzir", config->adjustDists.conduzir);
+    get_parameter("striker.adjust_dists.drible", config->adjustDists.drible);
 
     get_parameter("sound.enable", config->soundEnable);
     get_parameter("sound.sound_pack", config->soundPack);
@@ -1662,6 +1674,16 @@ void Brain::odometerCallback(const booster_interface::msg::Odometer &msg)
 
     log->setTimeNow();
     log->log("debug/odom_callback", rerun::TextLog(format("x: %.1f, y: %.1f, z: %.1f", data->robotPoseToOdom.x, data->robotPoseToOdom.y, data->robotPoseToOdom.theta)));
+
+    // Log kick circle
+    log->setTimeNow();
+    vector<rerun::LineStrip2D> circles = {};
+    circles.push_back(log->circle(config->fieldDimensions.length/2.0,
+                                  0, config->kickRadiusToGoal));
+    log->log("striker/kick_radius_to_goal",
+        rerun::LineStrips2D(rerun::Collection<rerun::components::LineStrip2D>(circles))
+       .with_radii(0.01)
+       .with_colors(0x0000FFFF));
     
     // 广播tf变换
     tf_broadcaster_->sendTransform(transform);
@@ -2898,7 +2920,7 @@ double Brain::calcAvoidDir(double startAngle, double safeDist) {
     return toPInPI(determinedAngle);
 }
 
-Point2D Brain::findDribleDir()
+Point2D Brain::findDribleDir(vector<Point2D> &detectedOpponents)
 {
     auto opponents = data->getRobots();
     Point2D oppPos;
@@ -2962,6 +2984,7 @@ Point2D Brain::findDribleDir()
                            opponentAngles.size()-1);
 
     Point2D driblePos = opponentAngles.at(driblePosIdx);
+    detectedOpponents = opponentAngles;
     return driblePos;
 }
 

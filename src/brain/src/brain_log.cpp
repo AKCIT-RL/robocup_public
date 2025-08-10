@@ -225,3 +225,27 @@ void BrainLog::logBall(string logPath, Point pos, u_int32_t color, bool detected
        .with_radii({0.01, 0.01, 0.01})
        .with_colors(color));
 }
+
+void BrainLog::logDrible(string logPath)
+{
+    vector<Point2D> oppPoints;
+    Point2D ballPos = Point2D{brain->data->ball.posToField.x, brain->data->ball.posToField.y};
+    u_int32_t color = 0xFF0000FF;
+
+    brain->findDribleDir(oppPoints);
+    vector<rerun::LineStrip2D> lines = {};
+
+    for (auto &pos : oppPoints)
+    {
+        if (pos.norm() > 0)
+        {
+            lines.push_back(rerun::LineStrip2D({{pos.x, -pos.y}, {ballPos.x, -ballPos.y}}));
+            color = 0x00FF00FF;
+        }
+    }
+
+    log(logPath,
+        rerun::LineStrips2D(rerun::Collection<rerun::components::LineStrip2D>(lines))
+       .with_radii({0.05, 0.05, 0.01})
+       .with_colors(color));
+}

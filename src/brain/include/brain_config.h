@@ -99,6 +99,14 @@ public:
     double dribleCircleDegrees;
     bool enableKickao;
 
+    struct adjustDists {
+        double kickinho;
+        double kick;
+        double kickao;
+        double conduzir;
+        double drible;
+    } adjustDists;
+
     void calcMapLines();
     void calcMapMarkings();
 

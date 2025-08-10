@@ -176,7 +176,7 @@ public:
 
     double calcAvoidDir(double startAngle, double safeDist);
 
-    Point2D findDribleDir();
+    Point2D findDribleDir(vector<Point2D> &detectedOpponents);
 
 
 private:

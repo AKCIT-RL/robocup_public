@@ -53,6 +53,8 @@ public:
 
     void logBall(string logPath, Point pos, u_int32_t color, bool detected, bool known);
 
+    void logDrible(string logPath);
+
     rerun::LineStrip2D circle (float x, float y, float r, int nSeg = 36);
     rerun::LineStrip2D crosshair(float x, float y, float r);
 
