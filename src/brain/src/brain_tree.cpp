@@ -444,7 +444,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
         brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
     };
     log("running");
-    brain->log->log("debug/freekick_position", rerun::TextLog(format("bom, pelo menos eu sei q e penalti:" )));
+    brain->log->log("debug/freekick_position", rerun::TextLog(format("State: Penalty")));
     
     string freeKickType;
     getInput("gc_game_sub_state_name", freeKickType);
@@ -458,7 +458,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
     auto robotPose = brain->data->robotPoseToField;
 
     if (side == "attack") {
-        brain->log->log("debug/freekick_position", rerun::TextLog(format("estou atacando mas sou idiota e acho q sou goleiro: ")));
+        brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm attacking, kick type: %s", freeKickType.c_str())));
     
         double targetDir = brain->data->kickDir;
        double dist;
@@ -485,18 +485,16 @@ NodeStatus GoToFreekickPosition::onRunning() {
 
     } else if (side == "defense") {
         if(freeKickType == "PENALTY_KICK") {    //penalti
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("estou defendendo no free kick: ")));
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm defending, kick type: %s", freeKickType.c_str())));
     
             if(brain->config->playerRole == "goal_keeper"){ 
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("sou striker e acho que sou goleiro. Numeros aleatorios: ")));
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a goal keeper, kick type: %s", freeKickType.c_str())));
         //do goleiro
                 targetPose.x = -fd.length /2;
                 targetPose.y = 0; 
                 targetPose.theta = 0; 
             } else {
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("sou striker e estou na posicao de defesa. Numeros aleatorios:" )));
-    
-                                                                //dos strikers
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a striker and i'm defending, kick type: %s", freeKickType.c_str()))); //dos strikers
                 double strikerPos = (brain->config->playerId == 2) ? 1 : -1;
                 targetPose.x = -fd.length /2 + fd.penaltyAreaLength;
                 targetPose.y = fd.width /4 * strikerPos ; 
