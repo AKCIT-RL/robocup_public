@@ -241,9 +241,9 @@ void BrainLog::logDrible(string logPath)
 {
     vector<Point2D> oppPoints;
     Point2D ballPos = Point2D{brain->data->ball.posToField.x, brain->data->ball.posToField.y};
-    u_int32_t color = 0xFF0000FF;
+    vector<u_int32_t> color = {};
 
-    brain->findDribleDir(oppPoints);
+    Point2D dribleDir = brain->findDribleDir(oppPoints);
     vector<rerun::LineStrip2D> lines = {};
 
     for (auto &pos : oppPoints)
@@ -251,12 +251,16 @@ void BrainLog::logDrible(string logPath)
         if (pos.norm() > 0)
         {
             lines.push_back(rerun::LineStrip2D({{pos.x, -pos.y}, {ballPos.x, -ballPos.y}}));
-            color = 0x00FF00FF;
+            color.push_back(0x00FF00FF);
         }
     }
 
+    lines.push_back(rerun::LineStrip2D({{dribleDir.x, -dribleDir.y},
+                                        {ballPos.x, -ballPos.y}}));
+    color.push_back(0xFFFF00FF);
+
     log(logPath,
         rerun::LineStrips2D(rerun::Collection<rerun::components::LineStrip2D>(lines))
-       .with_radii({0.05, 0.05, 0.01})
+       .with_radii(0.01)
        .with_colors(color));
 }
