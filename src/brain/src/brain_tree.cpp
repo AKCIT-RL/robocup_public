@@ -499,9 +499,10 @@ NodeStatus GoToFreekickPosition::onRunning() {
                 targetPose.theta = 0; 
             } else {
                 brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a striker and i'm defending, kick type: %s", freeKickType.c_str()))); //dos strikers
-                double strikerPos = (brain->config->playerId == 2) ? 1 : -1;
-                targetPose.x = -fd.length /2 + fd.penaltyAreaLength;
-                targetPose.y = fd.width /4 * strikerPos ; 
+                if (!brain->isPrimaryStriker()) {
+                    targetPose.y = targetPose.y > 0 ? targetPose.y - 1.0 : targetPose.y + 1.0;
+                }
+                targetPose.x = 0;
                 targetPose.theta = 0; 
             }
             
