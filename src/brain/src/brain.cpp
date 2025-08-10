@@ -1675,16 +1675,6 @@ void Brain::odometerCallback(const booster_interface::msg::Odometer &msg)
     log->setTimeNow();
     log->log("debug/odom_callback", rerun::TextLog(format("x: %.1f, y: %.1f, z: %.1f", data->robotPoseToOdom.x, data->robotPoseToOdom.y, data->robotPoseToOdom.theta)));
 
-    // Log kick circle
-    log->setTimeNow();
-    vector<rerun::LineStrip2D> circles = {};
-    circles.push_back(log->circle(config->fieldDimensions.length/2.0,
-                                  0, config->kickRadiusToGoal));
-    log->log("striker/kick_radius_to_goal",
-        rerun::LineStrips2D(rerun::Collection<rerun::components::LineStrip2D>(circles))
-       .with_radii(0.01)
-       .with_colors(0x0000FFFF));
-    
     // 广播tf变换
     tf_broadcaster_->sendTransform(transform);
 

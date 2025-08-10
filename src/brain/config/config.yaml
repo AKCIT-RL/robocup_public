@@ -54,7 +54,7 @@ brain_node:
       chase_ao_safe_dist: 3.5 
 
     striker:
-      kick_radius_to_goal: 3.5 
+      kick_radius_to_goal: 3.2 
       avoid_angle_degrees: 25.0 
       drible_radius: 1.0 
       kickao_radius: 2.0 
@@ -62,7 +62,7 @@ brain_node:
       enable_kickao: false
       adjust_dists:
         kickinho: 0.5
-        kick: 0.2
+        kick: 0.3
         kickao: 1.45
         conduzir: 0.5
         drible: 0.1

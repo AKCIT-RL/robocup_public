@@ -65,14 +65,14 @@ void BrainLog::logStatics()
     }
 
     // draw center circle
-    vector<rerun::Vec2D> circle = {{fd.circleRadius, 0}};
+    vector<rerun::Vec2D> circleCenter = {{fd.circleRadius, 0}};
     for (int i = 0; i < 360; i++)
     {
         double r = fd.circleRadius;
         double theta = (i + 1) * M_PI / 180;
-        circle.push_back(rerun::Vec2D{r * cos(theta), r * sin(theta)});
+        circleCenter.push_back(rerun::Vec2D{r * cos(theta), r * sin(theta)});
     }
-    mapLines.push_back(rerun::LineStrip2D(circle));
+    mapLines.push_back(rerun::LineStrip2D(circleCenter));
 
     // draw penalty points
     mapLines.push_back(rerun::LineStrip2D({{fd.length / 2 - fd.penaltyDist - 0.2, 0}, {fd.length / 2 - fd.penaltyDist + 0.2, 0}}));
@@ -150,6 +150,17 @@ void BrainLog::logStatics()
     //         .with_colors({0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xAAAAAAFF})
     //         .with_radii({0.005, 0.005, 0.005, 0.002, 0.002, 0.002})
     //         .with_draw_order(0.0));
+
+    // Log kick circle
+    setTimeNow();
+    vector<rerun::LineStrip2D> circles = {};
+    circles.push_back(this->circle(brain->config->fieldDimensions.length/2.0, 0,
+                             brain->config->kickRadiusToGoal));
+    log("striker/kick_radius_to_goal",
+        rerun::LineStrips2D(rerun::Collection<rerun::components::LineStrip2D>(circles))
+       .with_radii(0.01)
+       .with_colors(0x0000FFFF));
+    
 }
 
 void BrainLog::prepare()
