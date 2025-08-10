@@ -845,13 +845,6 @@ NodeStatus Positioning::tick()
             ty = 0.0;
             positionDecided = "Central Quadrant";
         }
-        else // Qualquer outra posição
-        {
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = 0.0;
-            positionDecided = "Any other position";
-        }
-
         color = 0x00FFFFFF;
     }
 
@@ -1103,6 +1096,8 @@ NodeStatus GoalieDecide::tick()
         return NodeStatus::FAILURE;
     }
 
+    Pose2D start_pos = {}, ending_pos = {};
+
     double kickDir = atan2(brain->data->ball.posToField.y, brain->data->ball.posToField.x + brain->config->fieldDimensions.length / 2);
     double dir_rb_f = brain->data->robotBallAngleToField;
     auto goalPostAngles = brain->getGoalPostAngles(0.3);
@@ -1112,6 +1107,7 @@ NodeStatus GoalieDecide::tick()
     double ballRange = brain->data->ball.range;
     double ballYaw = brain->data->ball.yawToRobot;
     double minVelocityThreshold = 0.2;
+    float deltaPosThreshold = brain->config->deltaPosThreshold;
     Point ballPos = brain->data->ballBuffer[0].posToField;
     double ballVelocity = brain->data->velocityBuffer[0];
     Point oldBallPos;
@@ -1121,17 +1117,54 @@ NodeStatus GoalieDecide::tick()
         oldBallPos = ballPos; // Usa a mesma posição se não houver histórico
     }
 
+    Pose2D newAvgBallPos = {};
+    Pose2D oldAvgBallPos = {};
+    for (int i  = 0; i < 20; i++) {
+        newAvgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
+        newAvgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
+    }
+
+    for (int i  = 20; i < 40; i++) {
+        oldAvgBallPos.x += brain->data->ballBuffer.at(i).posToField.x;
+        oldAvgBallPos.y += brain->data->ballBuffer.at(i).posToField.y;
+    }
+
+    start_pos.x = newAvgBallPos.x / 10.0;
+    start_pos.y = newAvgBallPos.y / 10.0;
+    ending_pos.x = oldAvgBallPos.x / 10.0;
+    ending_pos.y = oldAvgBallPos.y / 10.0;
+
+    bool movementDetection = (abs(start_pos.x - ending_pos.x) > deltaPosThreshold) || (abs(start_pos.y - ending_pos.y) > deltaPosThreshold);
+
+    vector<rerun::Position2D> starting_points;
+    starting_points.push_back(rerun::Position2D{start_pos.x, -start_pos.y});
+
+    vector<rerun::Position2D> ending_points;
+    ending_points.push_back(rerun::Position2D{ending_pos.x, -ending_pos.y});
+    
+    brain->log->log("goalie/starting_pos",
+    rerun::Points2D(starting_points)
+    .with_radii({0.1})
+    .with_colors({0xFF0000FF}));
+
+    brain->log->log("goalie/ending_pos",
+    rerun::Points2D(ending_points)
+    .with_radii({0.1})
+    .with_colors({0xFFFF00FF}));
+    
+    brain->log->log(
+        "goalie/expected_line",
+        rerun::LineStrips2D(rerun::LineStrip2D({{start_pos.x, -start_pos.y}, {ending_pos.x, -ending_pos.y}}))
+            .with_colors({0xFFFFFFFF})
+            .with_radii({0.03})
+            .with_draw_order(0.0)
+    );
+
     double field_position = -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength);
 
     bool insidePenaltyArea = (brain->data->ball.posToField.x < field_position && brain->data->ball.posToField.x > -brain->config->fieldDimensions.length / 2 && brain->data->ball.posToField.y > -brain->config->fieldDimensions.penaltyAreaWidth / 2 && brain->data->ball.posToField.y < brain->config->fieldDimensions.penaltyAreaWidth / 2);
 
     double avgVelocity;
-
-    // for (const auto &vel : brain->data->velocityBuffer) {
-    //     avgVelocity += vel;
-    // }
-
-    // avgVelocity = avgVelocity / brain->data->velocityBuffer.size();
 
     avgVelocity = brain->data->velocityBuffer[0];
 
@@ -1144,17 +1177,17 @@ NodeStatus GoalieDecide::tick()
         newDecision = "find";
         color = 0x0000FFFF;
     }
-    else if (!insidePenaltyArea || (insidePenaltyArea && avgVelocity > minVelocityThreshold))
+    else if (!insidePenaltyArea || (insidePenaltyArea && movementDetection))
     {
         newDecision = "positioning";
         color = 0xFFFF00FF;
     }
-    else if (insidePenaltyArea && avgVelocity < minVelocityThreshold)
+    else if (insidePenaltyArea && !movementDetection && ballRange > 1.2)
     {
         newDecision = "chase";
         color = 0x00FF00FF;
     }
-    else if (ballRange < 1.2) 
+    else if (lastDecision == "chase" && ballRange < 1.2) 
     {
         newDecision = "kick";
         color = 0xFF0000FF;
