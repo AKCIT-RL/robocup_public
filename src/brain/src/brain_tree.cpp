@@ -121,6 +121,9 @@ void BrainTree::initEntry()
     setEntry<double>("calibrate_yaw_step", 1.0);
     setEntry<double>("calibrate_z_center", 0.0);
     setEntry<double>("calibrate_z_step", 0.01);
+    
+    setEntry<double>("goal_start_x", -(brain->config->fieldDimensions.length / 2) + brain->config->fieldDimensions.penaltyAreaLength / 2);
+    
 }
 
 void BrainTree::tick()
@@ -776,20 +779,26 @@ NodeStatus Positioning::tick()
         // Check intersection with the goal line
         double expected_goal_y = a * goal_x + b;
         
-        if (expected_goal_y > -brain->config->fieldDimensions.goalWidth / 2 - margin && expected_goal_y < brain->config->fieldDimensions.goalWidth / 2 + margin) {
+        if (start_pos.x < ending_pos.x) {
+            if (expected_goal_y > -brain->config->fieldDimensions.goalWidth / 2 - margin && expected_goal_y < brain->config->fieldDimensions.goalWidth / 2 + margin) {
+                tx = goal_x;
+                ty = expected_goal_y;
+                positionDecided = "Ball going to the goal";
+            }
+            else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2 - margin){
+                tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+                ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
+                positionDecided = "Ball going to the left";
+            }
+            else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2 + margin){
+                tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
+                ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
+                positionDecided = "Ball going to the right";
+            }
+        } else {
             tx = goal_x;
-            ty = expected_goal_y;
-            positionDecided = "Ball going to the goal";
-        }
-        else if(expected_goal_y < -brain->config->fieldDimensions.goalWidth / 2 - margin){
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
-            positionDecided = "Ball going to the left";
-        }
-        else if(expected_goal_y > brain->config->fieldDimensions.goalWidth / 2 + margin){
-            tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
-            ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
-            positionDecided = "Ball going to the right";
+            ty = goal_y;
+            positionDecided = "Ball not pointing to the goal";
         }
 
         color = 0xFF00FFFF;      

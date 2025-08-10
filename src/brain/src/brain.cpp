@@ -152,13 +152,12 @@ void Brain::init()
 
    
     tree->init();
-
+    
+    tree->setEntry<double>("goal_start_x", -(config->fieldDimensions.length / 2) + 0.5);
    
     client->init();
 
     log->prepare();
-    
-
     
     communication->initCommunication();
 

@@ -43,8 +43,9 @@
               <GoalieDecide decision_out="{decision}"
                             decision_in="{decision}"
                             chase_threshold="1.0"/>
-              <GoToGoalBlockingPosition theta_tolerance="0.6"
-                                        _while="decision==&apos;find&apos;"/>
+              <MoveToPoseOnField x="{goal_start_x}"
+                                 long_range_threshold="100"
+                                 _while="decision==&apos;find&apos;&#10;"/>
               <GoToGoalBlockingPosition theta_tolerance="0.6"
                                         _while="decision == &apos;retreat&apos;"/>
               <Chase vx_limit="0.8"
@@ -110,6 +111,11 @@
             editable="true">
       <input_port name="speed_limit"/>
       <input_port name="min_msec_kick"/>
+    </Action>
+    <Action ID="MoveToPoseOnField"
+            editable="true">
+      <input_port name="x"/>
+      <input_port name="long_range_threshold"/>
     </Action>
     <Action ID="Positioning"
             editable="true"/>
