@@ -440,17 +440,20 @@ NodeStatus GoToFreekickPosition::onStart() {
 
 NodeStatus GoToFreekickPosition::onRunning() {
     auto log = [=](string msg) {
-        brain->log->setTimeNow();
-        brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
+        //brain->log->setTimeNow();
+        //brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
     };
     log("running");
+
     brain->log->log("debug/freekick_position", rerun::TextLog(format("State: Penalty")));
     
-    string freeKickType;
-    getInput("gc_game_sub_state_name", freeKickType);
     string side;
     getInput("side", side);
     brain->log->log("debug/freekick_position", rerun::TextLog(format("side type ", side.c_str())));
+
+    string freeKickType = brain->data->realGameSubState;
+    brain->log->log("debug/freekick_position", rerun::TextLog(format("free kick type: %s", freeKickType.c_str())));
+
     if (side !="attack" && side != "defense") return NodeStatus::SUCCESS;
     
     Pose2D targetPose;
@@ -485,12 +488,12 @@ NodeStatus GoToFreekickPosition::onRunning() {
         }
 
     } else if (side == "defense") {
+        brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm defending, kick type: %s", freeKickType.c_str())));
         if(freeKickType == "PENALTY_KICK") {    //penalti
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm defending, kick type: %s", freeKickType.c_str())));
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("Enter de penalty kick: %s", freeKickType.c_str())));
     
             if(brain->config->playerRole == "goal_keeper"){ 
-                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a goal keeper, kick type: %s", freeKickType.c_str())));
-        //do goleiro
+                brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a goal keeper, kick type: %s", freeKickType.c_str()))); //do goleiro
                 targetPose.x = -fd.length /2;
                 targetPose.y = 0; 
                 targetPose.theta = 0; 
@@ -510,7 +513,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
         //     }
 
         } else {
-
+            brain->log->log("debug/freekick_position", rerun::TextLog(format("else")));
             double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
             double dist;
             getInput("defense_dist", dist);
