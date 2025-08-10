@@ -794,7 +794,7 @@ NodeStatus Positioning::tick()
     } else {
         
         if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.penaltyAreaLength)) && 
-            start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)
+            start_pos.x > -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength) &&
             start_pos.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante inferior esquerdo
         {
             tx = -brain->config->fieldDimensions.length / 2 + brain->config->fieldDimensions.goalAreaLength;
@@ -804,7 +804,7 @@ NodeStatus Positioning::tick()
         else if ((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)) && 
                   start_pos.y < -(brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante escanteio esquerdo
         {
-            tx = -brain->config->fieldDimensios.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
             ty = -brain->config->fieldDimensions.goalWidth / 2 - offsetGoalie;
             positionDecided = "Left Corner";
         }
@@ -819,7 +819,7 @@ NodeStatus Positioning::tick()
         else if((start_pos.x < -(brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength)) && 
                  start_pos.y > (brain->config->fieldDimensions.penaltyAreaWidth / 2)) // Quadrante escanteio direito
         {
-            tx = -brain->config->fieldDimensios.length / 2 + offsetGoalie;
+            tx = -brain->config->fieldDimensions.length / 2 + offsetGoalie;
             ty = brain->config->fieldDimensions.goalWidth / 2 + offsetGoalie;
             positionDecided = "Right Corner";
         }
