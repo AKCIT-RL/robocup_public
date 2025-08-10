@@ -450,6 +450,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
     getInput("gc_game_sub_state_name", freeKickType);
     string side;
     getInput("side", side);
+    brain->log->log("debug/freekick_position", rerun::TextLog(format("side type ", side.c_str())));
     if (side !="attack" && side != "defense") return NodeStatus::SUCCESS;
     
     Pose2D targetPose;
@@ -460,7 +461,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
     if (side == "attack") {
         brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm attacking, kick type: %s", freeKickType.c_str())));
     
-        double targetDir = brain->data->kickDir;
+       double targetDir = brain->data->kickDir;
        double dist;
        getInput("attack_dist", dist);
 
