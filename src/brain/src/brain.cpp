@@ -350,6 +350,7 @@ void Brain::handleCooperation() {
         log->log("debug/handleCooperation", rerun::TextLog(msg));
     };
     log_("handle cooperation");
+    log_(format("entrei no mudando de posicao"));
 
     const int CMD_COOLDOWN = 2000; 
     const int COM_TIMEOUT = 5000; 
@@ -550,6 +551,7 @@ void Brain::handleCooperation() {
             if (newGoalieId == selfId) { 
                 log_("i become goalie");
                 tree->setEntry<string>("player_role", "goal_keeper");
+                log_(format("virei goleiro"));
                 speak("i become goalie", true);
             } else { 
                 log_(format("teammate %d becomes goalie", newGoalieId));
