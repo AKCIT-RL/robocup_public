@@ -1113,7 +1113,6 @@ NodeStatus GoalieDecide::tick()
     Point ballPos = brain->data->ballBuffer[0].posToField;
     double ballVelocity = brain->data->velocityBuffer[0];
     Point oldBallPos;
-    static ros::Time lastChaseTime;
 
     if (brain->data->ballBuffer.size() >= 2) {
         oldBallPos = brain->data->ballBuffer[1].posToField;
@@ -1192,9 +1191,8 @@ NodeStatus GoalieDecide::tick()
         {
             newDecision = "chase";
             color = 0x00FF00FF;
-            lastChaseTime = ros::Time::now();
         }
-        else if(ballRange <= chaseRangeThreshold && (lastDecision == "chase" || (ros::Time::now() - lastChaseTime).toSec() < 2.0))
+        else if(ballRange <= chaseRangeThreshold && lastDecision == "chase")
         {
             newDecision = "kick"; 
             color = 0xFF0000FF;
