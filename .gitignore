@@ -8,3 +8,4 @@ vision_local.yaml
 .cache
 *.swp
 __pycache__
+compile_commands.json

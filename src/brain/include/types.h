@@ -212,7 +212,8 @@ struct Point2D
                 thisPt{x, y}, testPt;
         orientPt = orientPt + center;
 
-        vector<Point2D> detectedAngles(static_cast<int>(degreesRange) / angleResolution, {0, 0});
+        vector<Point2D> detectedAngles(static_cast<int>(degreesRange / angleResolution + 1),
+                                       {0, 0});
 
         bool isInside = false;
 

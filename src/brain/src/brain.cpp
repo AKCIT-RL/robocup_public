@@ -2915,11 +2915,9 @@ Point2D Brain::findDribleDir()
         oppPos.x = opp.posToField.x;
         oppPos.y = opp.posToField.y;
 
-        oppPos.pointInsideCircle(config->dribleRadius,
-                                bPos,
+        oppPos.pointInsideCircle(config->dribleRadius, bPos,
                                 config->dribleCircleDegrees,
-                                data->robotPoseToField.theta,
-                                aux);
+                                data->robotPoseToField.theta, aux);
 
         if (opponentAngles.empty())
         {
@@ -2937,6 +2935,11 @@ Point2D Brain::findDribleDir()
         }
     }
 
+    if (opponentAngles.empty())
+    {
+        return {config->fieldDimensions.length / 2.0, 0};
+    }
+
     for (int n = 0; n < opponentAngles.size(); n++)
     {
         if (opponentAngles.at(n).norm() > 0.001)
@@ -2947,6 +2950,7 @@ Point2D Brain::findDribleDir()
                 maxRangeBegin = rangeBegin;
             }
             rangeBegin = n+1;
+            rangeSize = 0;
         }
         else
         {
@@ -2954,7 +2958,10 @@ Point2D Brain::findDribleDir()
         }
     }
 
-    Point2D driblePos = opponentAngles.at(static_cast<int>(maxRangeBegin + maxRangeSize / 2));
+    int driblePosIdx = min(static_cast<size_t>(maxRangeBegin + maxRangeSize / 2),
+                           opponentAngles.size()-1);
+
+    Point2D driblePos = opponentAngles.at(driblePosIdx);
     return driblePos;
 }
 
