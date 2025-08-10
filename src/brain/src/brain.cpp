@@ -131,6 +131,7 @@ Brain::Brain() : rclcpp::Node("brain_node")
     declare_parameter<double>("striker.adjust_dists.kickao", 1.45);
     declare_parameter<double>("striker.adjust_dists.conduzir", 0.5);
     declare_parameter<double>("striker.adjust_dists.drible", 0.1);
+    declare_parameter<double>("striker.adjust_dists.tolerance", 0.2);
 
     declare_parameter<string>("tree_file_path", "");
     declare_parameter<string>("vision_config_path", "");
@@ -257,6 +258,7 @@ void Brain::loadConfig()
     get_parameter("striker.adjust_dists.kickao", config->adjustDists.kickao);
     get_parameter("striker.adjust_dists.conduzir", config->adjustDists.conduzir);
     get_parameter("striker.adjust_dists.drible", config->adjustDists.drible);
+    get_parameter("striker.adjust_dists.tolerance", config->adjustDists.tolerance);
 
     get_parameter("sound.enable", config->soundEnable);
     get_parameter("sound.sound_pack", config->soundPack);

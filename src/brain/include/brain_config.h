@@ -105,6 +105,7 @@ public:
         double kickao;
         double conduzir;
         double drible;
+        double tolerance;
     } adjustDists;
 
     void calcMapLines();

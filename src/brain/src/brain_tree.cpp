@@ -766,10 +766,11 @@ NodeStatus Adjust::onRunning() {
       target_pos = (robot_pos - ball_pos).perpendVector(ball_pos - target_pos).normalized() * 0.4;
   }
                          
+  double distTol = brain->config->adjustDists.tolerance;
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.7, 0.6, // limites de velocidade
-                                    0.2, 0.2, 0.1); // limites de tolerância
+                                    distTol, distTol, 0.1); // limites de tolerância
 
   brain->log->setTimeNow();
   brain->log->logBall("field/adjust_target", Point({target_pos.x, target_pos.y, 0}),
@@ -956,6 +957,19 @@ NodeStatus StrikerDecide::tick() {
   auto color = 0xFFFFFFFF;
   bool iKnowBallPos = brain->tree->getEntry<bool>("ball_location_known");
   bool tmBallPosReliable = brain->tree->getEntry<bool>("tm_ball_pos_reliable");
+
+  double currentBallKickDist = 0.0, distTol = brain->config->adjustDists.tolerance;
+
+  if(brain->data->kickType == "kickinho"){
+    currentBallKickDist = brain->config->adjustDists.kickinho;
+  }
+  else if(brain->data->kickType == "kick"){
+    currentBallKickDist = brain->config->adjustDists.kick;
+  }
+  else if(brain->data->kickType == "kickao"){
+    currentBallKickDist = brain->config->adjustDists.kickao;
+  }
+
   if (!(iKnowBallPos || tmBallPosReliable)) {
     newDecision = "find";
     color = 0xFFFFFFFF;
@@ -968,8 +982,8 @@ NodeStatus StrikerDecide::tick() {
     color = 0x0000FFFF;
   } 
   else if (((angleGoodForKick && !brain->data->isFreekickKickingOff) || reachedKickDir) &&
-             brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < 15.0 * 180.0/M_PI && 
-            !avoidKick && ball.range < 0.5)  // ball.range = 1.6 para fancyKick
+             brain->data->ballDetected && fabs(brain->data->ball.yawToRobot) < 15.0 * M_PI/180.0 && 
+            !avoidKick && ball.range < currentBallKickDist + distTol)  // ball.range = 1.6 para fancyKick
   {
     if (brain->data->kickType == "cross")
       newDecision = "cross";
@@ -1099,20 +1113,13 @@ NodeStatus Kick::onStart() {
     return NodeStatus::SUCCESS;
   }
 
-  // 发布运动指令
-  // double angle = brain->data->ball.yawToRobot;
-  // brain->client->crabWalk(angle, _speed);
-  // brain->client->setVelocity(0.0, 0, 0);
-
-
   //---- Kick Set Velocity
-
-  if(brain->data->kickType == "kickinho"){
+  if(brain->data->kickType == "kickinho" || brain->data->kickType == "shoot"){
     _startTime = brain->get_clock()->now();
     double vxLimit = 1.2, vyLimit = 0.6;
     // getInput("vx_limit", vxLimit);
     // getInput("vy_limit", vyLimit);
-    int minMSecKick = 2000;
+    int minMSecKick = 1000;
     // getInput("min_msec_kick", minMSecKick);
     double vxFactor = brain->config->vxFactor;
     double yawOffset = brain->config->yawOffset;
@@ -1150,6 +1157,7 @@ NodeStatus Kick::onStart() {
     //---- Kick Set Velocity
   }else{
     _msecKick = 3000;
+    _startTime = brain->get_clock()->now() - rclcpp::Duration(100, 0); 
   }
 
   return NodeStatus::RUNNING;
