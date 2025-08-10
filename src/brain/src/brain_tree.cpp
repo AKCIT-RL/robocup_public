@@ -1145,43 +1145,47 @@ NodeStatus Kick::onStart() {
 
   //---- Kick Set Velocity
 
-  _startTime = brain->get_clock()->now();
-  double vxLimit = 1.2, vyLimit = 0.6;
-  // getInput("vx_limit", vxLimit);
-  // getInput("vy_limit", vyLimit);
-  int minMSecKick = 2000;
-  // getInput("min_msec_kick", minMSecKick);
-  double vxFactor = brain->config->vxFactor;
-  double yawOffset = brain->config->yawOffset;
+  if(brain->data->kickType == "kickinho"){
+    _startTime = brain->get_clock()->now();
+    double vxLimit = 1.2, vyLimit = 0.6;
+    // getInput("vx_limit", vxLimit);
+    // getInput("vy_limit", vyLimit);
+    int minMSecKick = 2000;
+    // getInput("min_msec_kick", minMSecKick);
+    double vxFactor = brain->config->vxFactor;
+    double yawOffset = brain->config->yawOffset;
 
-  double adjustedYaw = brain->data->ball.yawToRobot - yawOffset;
-  double tx = cos(adjustedYaw) * brain->data->ball.range;
-  double ty = sin(adjustedYaw) * brain->data->ball.range;
+    double adjustedYaw = brain->data->ball.yawToRobot - yawOffset;
+    double tx = cos(adjustedYaw) * brain->data->ball.range;
+    double ty = sin(adjustedYaw) * brain->data->ball.range;
 
-  double vx, vy;
+    double vx, vy;
 
-  if (fabs(ty) < 0.01 && fabs(adjustedYaw) < 0.01)
-  {
-      vx = vxLimit;
-      vy = 0.0;
+    if (fabs(ty) < 0.01 && fabs(adjustedYaw) < 0.01)
+    {
+        vx = vxLimit;
+        vy = 0.0;
+    }
+    else
+    {
+        vy = ty > 0 ? vyLimit : -vyLimit;
+        vx = vy / ty * tx * vxFactor;
+        if (fabs(vx) > vxLimit)
+        {
+            vy *= vxLimit / vx;
+            vx = vxLimit;
+        }
+    }
+
+    double speed = norm(vx, vy);
+
+    _msecKick = speed > 1e-5 ? minMSecKick + static_cast<int>(brain->data->ball.range / speed * 1000) : minMSecKick;
+
+    brain->client->setVelocity(vx, vy, 0, false, false, false);
+    //---- Kick Set Velocity
+  }else{
+    _msecKick = 3000;
   }
-  else
-  {
-      vy = ty > 0 ? vyLimit : -vyLimit;
-      vx = vy / ty * tx * vxFactor;
-      if (fabs(vx) > vxLimit)
-      {
-          vy *= vxLimit / vx;
-          vx = vxLimit;
-      }
-  }
-
-  double speed = norm(vx, vy);
-
-  _msecKick = speed > 1e-5 ? minMSecKick + static_cast<int>(brain->data->ball.range / speed * 1000) : minMSecKick;
-
-  brain->client->setVelocity(vx, vy, 0, false, false, false);
-  //---- Kick Set Velocity
 
   return NodeStatus::RUNNING;
 }
@@ -1229,16 +1233,18 @@ NodeStatus Kick::onRunning() {
   //   return NodeStatus::SUCCESS;
   // }
 
-  // New Kick
-  if (brain->data->ballDetected && brain->msecsSince(_startTime) > 3000) {
-    double angle = brain->data->ball.yawToRobot;
-    double speed = getInput<double>("speed_limit").value();
-    _speed += 0.1;
-    speed = min(speed, _speed);
-    // brain->client->crabWalk(angle, speed);
-    brain->client->highKick();
+
+  if (brain->msecsSince(_startTime) > _msecKick) {
+    if(brain->data->ballDetected && brain->data->kickType == "kick"){
+      brain->client->highKick();
+    }
+    else if(brain->data->ballDetected && brain->data->kickType == "kickao"){
+      brain->client->fancyKick(1.0, 0.5);
+    }
     _startTime = brain->get_clock()->now();
     return NodeStatus::SUCCESS;
+  }else{
+    brain->client->setVelocity(0, 0, 0);
   }
   return NodeStatus::RUNNING;
 
