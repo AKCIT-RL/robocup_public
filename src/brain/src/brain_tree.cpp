@@ -616,18 +616,17 @@ NodeStatus GoToGoalBlockingPosition::tick() {
     // brain->client->setVelocity(vx, vy, vtheta, false, false, false);
 
     double tx = - brain->config->fieldDimensions.length / 2, ty = 0, ttheta = brain->data->ball.yawToRobot;
-    double longRangeThreshold = 1.0;
+    double longRangeThreshold = 100.0;
     double turnThreshold = 0.4;
-    double vxLimit, vyLimit, distTolerance;
+    double vxLimit, vyLimit, distTolerance = 0.2;
     getInput("vx_limit", vxLimit);
     getInput("vy_limit", vyLimit);
-    getInput("dist_tolerance", distTolerance);
     double vthetaLimit = 1.3;
     bool avoidObstacle = true;
     double thetaTolerance;
     getInput("theta_tolerance", thetaTolerance);
 
-    brain->client->moveToPoseOnField2(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, distTolerance / 1.5, distTolerance / 1.5, thetaTolerance, avoidObstacle);
+    brain->client->moveToPoseOnField2(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, distTolerance, distTolerance, thetaTolerance, avoidObstacle);
     return NodeStatus::SUCCESS;
 }
 
@@ -725,7 +724,7 @@ NodeStatus Positioning::tick()
 {
     Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = 0.0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 1.0, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double ttheta = 0.0, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 0.4, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
 
     double tx, ty;
 
