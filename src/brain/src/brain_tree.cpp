@@ -1273,11 +1273,11 @@ NodeStatus Kick::onStart()
 {
     _startTime = brain->get_clock()->now();
 
-    double vxLimit, vyLimit;
-    getInput("vx_limit", vxLimit);
-    getInput("vy_limit", vyLimit);
-    int minMSecKick;
-    getInput("min_msec_kick", minMSecKick);
+    double vxLimit = 1.2, vyLimit = 0.4;
+    //getInput("vx_limit", vxLimit);
+    //getInput("vy_limit", vyLimit);
+    int minMSecKick = 1000;
+    //getInput("min_msec_kick", minMSecKick);
     double vxFactor = brain->config->vxFactor;
     double yawOffset = brain->config->yawOffset;
 
