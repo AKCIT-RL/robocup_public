@@ -828,7 +828,7 @@ NodeStatus Adjust::onRunning() {
 
   double dist; // 1.45 para fancyKick, 0.2 para highKick
 
-  if(brain->data->kickType == "kickinho" || brain->data->kickType == "conduzir"){
+  if(brain->data->kickType == "kickinho") {
     dist = brain->config->adjustDists.kickinho;
   }
   else if(brain->data->kickType == "kick"){
@@ -837,9 +837,10 @@ NodeStatus Adjust::onRunning() {
   else if(brain->data->kickType == "kickao"){
     dist = brain->config->adjustDists.kickao;
   }
-  // else if(brain->data->kickType == "conduzir"){
-  //   dist = brain->config->adjustDists.conduzir;
-  // }
+  else if(brain->data->kickType == "conduzir"){
+    dist = brain->config->adjustDists.kickinho;
+    target_pass.x = brain->config->fieldDimensions.length / 2.0 - brain->config->fieldDimensions.goalAreaLength; // Gol
+  }
   else if(brain->data->kickType == "shoot"){
     dist = brain->config->adjustDists.kickinho;
   }
@@ -963,7 +964,7 @@ NodeStatus CalcKickDir::tick() {
 
   if (!drible)
   {
-    if (bPos.x < 0)
+    if (bPos.x < 0 || fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
     {
       brain->data->kickType = "conduzir";
     }
@@ -1263,6 +1264,13 @@ NodeStatus Kick::onStart() {
     if(brain->data->kickType == "conduzir")
     {
       vxLimit = 0.6;
+      auto goalPostAngles = brain->getGoalPostAngles(brain->config->goalPostMargin);
+      double theta_l = goalPostAngles[0]; 
+      double theta_r = goalPostAngles[1]; 
+      if(fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
+      {
+        vxLimit = 1.2;
+      }
     }
 
     // getInput("vx_limit", vxLimit);
