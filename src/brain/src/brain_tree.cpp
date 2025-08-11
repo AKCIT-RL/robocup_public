@@ -964,7 +964,7 @@ NodeStatus CalcKickDir::tick() {
 
   if (!drible)
   {
-    if (bPos.x < 0 || fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
+    if (bPos.x < 0 || )
     {
       brain->data->kickType = "conduzir";
     }
@@ -1077,6 +1077,7 @@ NodeStatus StrikerDecide::tick() {
   }
   else if(brain->data->kickType == "conduzir"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
+    reachedKickDir = fabs(theta_l - theta_r) < deg2rad(brain->config->avoidAngleDegrees);
   }
   else if(brain->data->kickType == "kick"){
     currentBallKickDist = brain->config->adjustDists.kick;
@@ -1084,6 +1085,8 @@ NodeStatus StrikerDecide::tick() {
   else if(brain->data->kickType == "kickao"){
     currentBallKickDist = brain->config->adjustDists.kickao;
   }
+
+
 
   if (!(iKnowBallPos || tmBallPosReliable)) {
     newDecision = "find";
