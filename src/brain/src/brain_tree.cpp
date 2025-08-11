@@ -869,81 +869,72 @@ NodeStatus Positioning::tick()
     return NodeStatus::SUCCESS;
 }
 
-NodeStatus Adjust::tick()
-{
-    auto log = [=](string msg) { 
-        brain->log->setTimeNow();
-        brain->log->log("debug/adjust5", rerun::TextLog(msg)); 
-    };
-    log("enter");
-    if (!brain->tree->getEntry<bool>("ball_location_known"))
-    {
-        return NodeStatus::SUCCESS;
-    }
+NodeStatus Adjust::onStart() {
+  return NodeStatus::RUNNING;
+}
 
-    double turnThreshold, vxLimit, vyLimit, vthetaLimit, range, st_far, st_near, vtheta_factor, NEAR_THRESHOLD;
-    getInput("near_threshold", NEAR_THRESHOLD);
-    getInput("tangential_speed_far", st_far);
-    getInput("tangential_speed_near", st_near);
-    getInput("vtheta_factor", vtheta_factor);
-    getInput("turn_threshold", turnThreshold);
-    getInput("vx_limit", vxLimit);
-    getInput("vy_limit", vyLimit);
-    getInput("vtheta_limit", vthetaLimit);
-    getInput("range", range);
-    log(format("ballX: %.1f ballY: %.1f ballYaw: %.1f", brain->data->ball.posToRobot.x, brain->data->ball.posToRobot.y, brain->data->ball.yawToRobot));
-    double NO_TURN_THRESHOLD, TURN_FIRST_THRESHOLD;
-    getInput("no_turn_threshold", NO_TURN_THRESHOLD);
-    getInput("turn_first_threshold", TURN_FIRST_THRESHOLD);
-
-
-    double vx = 0, vy = 0, vtheta = 0;
-    double kickDir = brain->data->kickDir;
-    double dir_rb_f = brain->data->robotBallAngleToField; 
-    double deltaDir = toPInPI(kickDir - dir_rb_f);
-    double ballRange = brain->data->ball.range;
-    double ballYaw = brain->data->ball.yawToRobot;
-    // double st = cap(fabs(deltaDir), st_far, st_near);
-    double st = st_far; 
-    double R = ballRange; 
-    double r = range;
-    double sr = cap(R - r, 0.5, 0); 
-    log(format("R: %.2f, r: %.2f, sr: %.2f", R, r, sr));
-
-    log(format("deltaDir = %.1f", deltaDir));
-    if (fabs(deltaDir) * R < NEAR_THRESHOLD) {
-        log("use near speed");
-        st = st_near;
-        // sr = 0.;
-        // vxLimit = 0.1;
-    }
-
-    double theta_robot_f = brain->data->robotPoseToField.theta; 
-    double thetat_r = dir_rb_f + M_PI / 2 * (deltaDir > 0 ? -1.0 : 1.0) - theta_robot_f; 
-    double thetar_r = dir_rb_f - theta_robot_f; 
-
-    vx = st * cos(thetat_r) + sr * cos(thetar_r); 
-    vy = st * sin(thetat_r) + sr * sin(thetar_r); 
-    // vtheta = toPInPI(ballYaw + st / R * (deltaDir > 0 ? 1.0 : -1.0)); 
-    vtheta = ballYaw;
-    vtheta *= vtheta_factor; 
-
-    if (fabs(ballYaw) < NO_TURN_THRESHOLD) vtheta = 0.; 
-    if (
-        fabs(ballYaw) > TURN_FIRST_THRESHOLD 
-        && fabs(deltaDir) < M_PI / 4
-    ) { 
-        vx = 0;
-        vy = 0;
-    }
-
-    vx = cap(vx, vxLimit, -0.);
-    vy = cap(vy, vyLimit, -vyLimit);
-    vtheta = cap(vtheta, vthetaLimit, -vthetaLimit);
-    
-    log(format("vx: %.1f vy: %.1f vtheta: %.1f", vx, vy, vtheta));
-    brain->client->setVelocity(vx, vy, vtheta);
+NodeStatus Adjust::onRunning() {
+  auto log = [=](string msg) {
+    brain->log->setTimeNow();
+    brain->log->log("debug/adjust5", rerun::TextLog(msg));
+  };
+  log("enter");
+  if (!brain->tree->getEntry<bool>("ball_location_known")) {
     return NodeStatus::SUCCESS;
+  }
+
+  Point2D target_pass, ball_pos, target_pos, robot_pos;
+
+  target_pass.x = brain->config->fieldDimensions.length / 2.0; // Gol
+  target_pass.y = 0;
+
+  ball_pos.x = brain->data->ball.posToField.x;
+  ball_pos.y = brain->data->ball.posToField.y;
+
+  robot_pos.x = brain->data->robotPoseToField.x;
+  robot_pos.y = brain->data->robotPoseToField.y;
+
+  // double dynamicDist = min(max(dist, robot_pos.distanceToPoint(ball_pos) - 0.2), max(0.5, dist));
+  double dynamicDist = 0.3; //brain->config->adjustDists.kickinho;
+  
+  target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;
+
+  double ballYaw = atan2(brain->data->ball.posToField.y - target_pos.y,
+                         brain->data->ball.posToField.x - target_pos.x);
+  double distTol = 0.2,
+         contourDist = 0.6;
+
+  if(ball_pos.interceptLine(robot_pos, target_pos, contourDist*0.7)) // Contornar
+  {
+      target_pos = (robot_pos - ball_pos).perpendVector(ball_pos - target_pos).normalized() * contourDist + ball_pos;
+      if (target_pos.distanceToPoint(robot_pos) < distTol)
+      {
+        target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;
+      }
+  }
+                         
+  brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
+                                    1.5, 0.4,
+                                    1.0, 0.7, 0.6, // limites de velocidade
+                                    distTol * 0.8, distTol * 0.8, 0.1); // limites de tolerância
+
+  brain->log->setTimeNow();
+  brain->log->logBall("field/adjust_target", Point({target_pos.x, target_pos.y, 0}),
+                      0xFFFFFFFF, false, false);
+
+  double robot_dist_target = robot_pos.distanceToPoint(target_pos),
+         robot_angle_error = fabs(ballYaw - brain->data->robotPoseToField.theta) * 180.0/M_PI;
+
+  brain->log->log("goalie/adjustSucessCond", rerun::TextLog(format("DistTarget: %.3f < %.3f | RobotAngle: %.3f < 10",
+                                                            robot_dist_target, distTol, robot_angle_error)));
+
+  if (robot_dist_target < distTol && robot_angle_error < 10)
+    return NodeStatus::SUCCESS;
+
+  return NodeStatus::RUNNING;
+}
+
+void Adjust::onHalted() {
 }
 
 NodeStatus CalcKickDir::tick()
@@ -1113,8 +1104,9 @@ NodeStatus GoalieDecide::tick()
     double dir_rb_f = brain->data->robotBallAngleToField;
     auto goalPostAngles = brain->getGoalPostAngles(0.3);
     double theta_l = goalPostAngles[0]; 
-    double theta_r = goalPostAngles[1]; 
-    bool angleIsGood = (dir_rb_f > -M_PI / 2 && dir_rb_f < M_PI / 2);
+    double theta_r = goalPostAngles[1];
+    bool angleGoodForKick = brain->isAngleGood(1.0, "kick"); 
+    bool angleIsGood = fabs(brain->data->ball.yawToRobot) < deg2rad(15.0); //(dir_rb_f > -M_PI / 2 && dir_rb_f < M_PI / 2);
     double ballRange = brain->data->ball.range;
     double ballYaw = brain->data->ball.yawToRobot;
     double minVelocityThreshold = 0.2;
@@ -1211,7 +1203,7 @@ NodeStatus GoalieDecide::tick()
             newDecision = "adjust";
             color = 0xFF0000FF;
         }
-        else if(angleIsGood)
+        else if(angleIsGood && angleGoodForKick)
         {
             newDecision = "kick";
             color = 0xFFFF00FF;
