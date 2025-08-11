@@ -734,7 +734,7 @@ NodeStatus Adjust::onRunning() {
 
   double dist; // 1.45 para fancyKick, 0.2 para highKick
 
-  if(brain->data->kickType == "kickinho"){
+  if(brain->data->kickType == "kickinho" || brain->data->kickType == "conduzir"){
     dist = brain->config->adjustDists.kickinho;
   }
   else if(brain->data->kickType == "kick"){
@@ -743,9 +743,9 @@ NodeStatus Adjust::onRunning() {
   else if(brain->data->kickType == "kickao"){
     dist = brain->config->adjustDists.kickao;
   }
-  else if(brain->data->kickType == "conduzir"){
-    dist = brain->config->adjustDists.conduzir;
-  }
+  // else if(brain->data->kickType == "conduzir"){
+  //   dist = brain->config->adjustDists.conduzir;
+  // }
   else if(brain->data->kickType == "shoot"){
     dist = brain->config->adjustDists.kickinho;
   }
@@ -756,7 +756,8 @@ NodeStatus Adjust::onRunning() {
     target_pass = brain->findDribleDir(dummy);
   }
 
-  double dynamicDist = min(max(dist, robot_pos.distanceToPoint(ball_pos) - 0.1), max(0.5, dist));
+  // double dynamicDist = min(max(dist, robot_pos.distanceToPoint(ball_pos) - 0.2), max(0.5, dist));
+  double dynamicDist = dist;
   
   target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;
 
@@ -1130,9 +1131,14 @@ NodeStatus Kick::onStart() {
   }
 
   //---- Kick Set Velocity
-  if(brain->data->kickType == "kickinho" || brain->data->kickType == "shoot"){
+  if(brain->data->kickType == "kickinho" || brain->data->kickType == "shoot" || brain->data->kickType == "conduzir"){
     _startTime = brain->get_clock()->now();
     double vxLimit = 1.2, vyLimit = 0.6;
+    if(brain->data->kickType == "conduzir")
+    {
+      vxLimit = 0.6;
+    }
+
     // getInput("vx_limit", vxLimit);
     // getInput("vy_limit", vyLimit);
     int minMSecKick = 1000;
