@@ -282,10 +282,10 @@ private:
     double _dir = 1.0; // 1.0 circle back from left, -1.0  circle back from right
 };
 
-class Adjust : public StatefulActionNode
+class Adjust : public SyncActionNode
 {
 public:
-    Adjust(const string &name, const NodeConfig &config, Brain *_brain) : StatefulActionNode(name, config), brain(_brain) {}
+    Adjust(const string &name, const NodeConfig &config, Brain *_brain) : SyncActionNode(name, config), brain(_brain) {}
 
     static PortsList providedPorts()
     {
@@ -305,9 +305,7 @@ public:
         };
     }
 
-    NodeStatus onStart() override;
-    NodeStatus onRunning() override;
-    void onHalted() override;
+    NodeStatus tick() override;
 
 private:
     Brain *brain;

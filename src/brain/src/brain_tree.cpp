@@ -1339,6 +1339,7 @@ NodeStatus Kick::onRunning()
         return NodeStatus::SUCCESS;
     }
 
+
     double msecs = getInput<double>("min_msec_kick").value();
     double speed = getInput<double>("speed_limit").value();
     msecs = msecs + brain->data->ball.range / speed * 1000;
@@ -1363,6 +1364,7 @@ void Kick::onHalted()
 {
     _startTime -= rclcpp::Duration(100, 0);
 }
+
 
 NodeStatus StandStill::onStart()
 {
