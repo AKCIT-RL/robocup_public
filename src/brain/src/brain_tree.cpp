@@ -441,6 +441,7 @@ NodeStatus GoToFreekickPosition::onRunning() {
 
   string side;
   getInput("side", side);
+  string freeKickType = brain->data->realGameSubState;
   if (side != "attack" && side != "defense")
     return NodeStatus::SUCCESS;
 
@@ -473,6 +474,46 @@ NodeStatus GoToFreekickPosition::onRunning() {
           targetPose.theta = 0;
         }
       }
+
+    } else if (side == "defense") {
+        brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm defending, kick type: %s", freeKickType.c_str())));
+        if(freeKickType == "PENALTY_KICK" && brain->config->playerRole == "striker") {    //penalti
+    
+            brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm a striker and i'm defending, kick type: %s", freeKickType.c_str()))); //dos strikers
+            
+            targetPose.y = brain->isPrimaryStriker() ? ballPos.y - 1.0 : ballPos.y + 1.0;
+            targetPose.x = 0;
+            targetPose.theta = atan2(
+            brain->data->robotPoseToField.y - brain->data->ball.posToField.y,
+            brain->data->robotPoseToField.x - brain->data->ball.posToField.x); 
+            
+            // if (freeKickType == "CORNER_KICK")
+            // {       //escanteio
+            //     bool lead = getInput("is_lead");
+            //     if(brain->config->playerRole == "striker" && !lead){     //do cobrador
+            //         targetPose.x = -fd.length /2;
+            //         targetPose.y = 0; 
+            //     }
+            // }
+
+        } 
+        else {
+            brain->log->log("debug/freekick_position", rerun::TextLog(format("Other free kick type: %s", freeKickType.c_str())));
+            double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
+            double dist;
+            getInput("defense_dist", dist);
+            targetPose.x = ballPos.x - dist * cos(targetDir);
+            targetPose.y = ballPos.y - dist * sin(targetDir);
+            targetPose.theta = targetDir;
+            if (ballPos.x < -fd.length / 2 + 1.0)  targetPose.x = -fd.length / 2 + 1.5;
+
+            if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2)
+            {
+                if (!brain->isPrimaryStriker()) {
+                    targetPose.y = targetPose.y > 0 ? targetPose.y - 1.0 : targetPose.y + 1.0;
+                }
+            }
+        }
     }
 
   } else if (side == "defense") {

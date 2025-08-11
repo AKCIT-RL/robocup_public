@@ -48,7 +48,8 @@ public:
 
 
     bool ballDetected = false;   
-    GameObject ball;              
+    GameObject ball;
+    vector<GameObject> ballBuffer;              
     GameObject tmBall;           
     double robotBallAngleToField; 
 

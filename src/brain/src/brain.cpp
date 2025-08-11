@@ -380,6 +380,7 @@ void Brain::handleCooperation() {
         log->log("debug/handleCooperation", rerun::TextLog(msg));
     };
     log_("handle cooperation");
+    log_(format("entrei no mudando de posicao"));
 
     const int CMD_COOLDOWN = 2000; 
     const int COM_TIMEOUT = 5000; 
@@ -580,6 +581,7 @@ void Brain::handleCooperation() {
             if (newGoalieId == selfId) { 
                 log_("i become goalie");
                 tree->setEntry<string>("player_role", "goal_keeper");
+                log_(format("virei goleiro"));
                 speak("i become goalie", true);
             } else { 
                 log_(format("teammate %d becomes goalie", newGoalieId));
@@ -660,7 +662,10 @@ void Brain::updateBallMemory()
     updateRelativePos(data->tmBall);
     tree->setEntry<double>("ball_range", data->ball.range);
 
-
+    data->ballBuffer.insert(data->ballBuffer.begin(), data->ball);
+    if (data->ballBuffer.size() > 10) {
+        data->ballBuffer.pop_back(); 
+    }
 
     log->setTimeNow();
     log->logBall(
@@ -790,35 +795,31 @@ void Brain::updateCostToKick() {
     };
     double cost = 0.;
 
-
-    // if (!data->ballDetected) cost += 2.0;
-    double secsSinceBallDet = msecsSince(data->ball.timePoint) / 1000;
-    cost += secsSinceBallDet;
-    log_(format("ball not dectect cost: %.1f", secsSinceBallDet));
-
-
+    // se ele não sabe onde esta a bola
     if (!tree->getEntry<bool>("ball_location_known")) {
         cost += 5.0;
         log_(format("ball lost cost: %.1f", 5.0));
     }
 
-
-    cost += data->ball.range;
-    log_(format("ball range cost: %.1f", data->ball.range));
-    
-    
-
+    // se tiver obstaculos dentro do raio 
     if (distToObstacle(data->ball.yawToRobot) < 1.5) {
         log_(format("obstacle cost: %.1f", 2.0));
         cost += 2.0;
     }
 
+    // se tiver caido
+    if (data->recoveryState == RobotRecoveryState::HAS_FALLEN) {
+        cost += 15.0;
+        log_(format("fall cost: %.1f", 15.0));  
+    }
 
-    cost += fabs(data->ball.yawToRobot) / 1.0; 
-    log_(format("ball yaw cost: %.1f", fabs(data->ball.yawToRobot) / 1.0));
-
-
-
+    // se nao tiver localizado
+    if (!tree->getEntry<bool>("odom_calibrated")) {
+        cost += 100;
+        log_(format("localization cost: %.1f", 100.0));  
+    }
+    
+    // itera sobre os jogadores e avalia a posição deles em relação a bola
     int selfIdx = config->playerId - 1;
     for (int i = 0; i < HL_MAX_NUM_PLAYERS; i++) {
         if (i == selfIdx) continue; 
@@ -832,6 +833,7 @@ void Brain::updateCostToKick() {
         double range_me2ball = data->ball.range;
         double deltaTheta = fabs(toPInPI(theta_tm2ball - theta_me2ball));
 
+        // avalia a distancia lateral entre o colega e a bola e a minha distancia com a bola 
         const double BUMP_DIST = 1.0;
         if (range_tm2ball < range_me2ball && sin(deltaTheta) * range_tm2ball < BUMP_DIST) {
             cost += 2.0;
@@ -839,21 +841,23 @@ void Brain::updateCostToKick() {
         }
     }
 
+    // atualiza o custo dependendo do quanto devo ajustar meu angulo pra chutar
     cost += fabs(toPInPI(data->kickDir - data->robotBallAngleToField)) * 0.4 / 0.3; 
     log_(format("ajust cost: %.1f", fabs(toPInPI(data->kickDir - data->robotBallAngleToField)) * 0.4 / 0.3));
+
+    // aumenta o custo de acordo com o theta da bola em relacao a mim
+    cost += fabs(data->ball.yawToRobot) / 1.0; 
+    log_(format("ball yaw cost: %.1f", fabs(data->ball.yawToRobot) / 1.0));
+
+    // aumenta o custo de acordo com os segundos contados apos detecção da bola
+    // if (!data->ballDetected) cost += 2.0;
+    double secsSinceBallDet = msecsSince(data->ball.timePoint) / 1000;
+    cost += secsSinceBallDet;
+    log_(format("ball not dectect cost: %.1f", secsSinceBallDet));
     
-
-    if (data->recoveryState == RobotRecoveryState::HAS_FALLEN) {
-        cost += 15.0;
-        log_(format("fall cost: %.1f", 15.0));  
-    }
-
-    
-    if (!tree->getEntry<bool>("odom_calibrated")) {
-        cost += 100;
-        log_(format("localization cost: %.1f", 100.0));  
-
-    }
+    // aumenta o custo dependendo da distancia com a bola 
+    cost += data->ball.range;
+    log_(format("ball range cost: %.1f", data->ball.range));
     
     double lastCost = data->tmMyCost;
     data->tmMyCost = lastCost * 0.5 + cost * 0.5;
@@ -1226,7 +1230,7 @@ void Brain::joystickCallback(const booster_interface::msg::RemoteControllerState
             );
         }
 
-        // 用于控制切换不同的状态
+        // 用于控制切换不同的状态 maquina de estados
         if (joy.x)
         {
             tree->setEntry<int>("control_state", 1);
@@ -1297,7 +1301,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
 {
     data->timeLastGamecontrolMsg = get_clock()->now();
 
-    // 处理比赛的一级状态
+    // 处理比赛的一级状态       estado primario de jogo
     auto lastGameState = tree->getEntry<string>("gc_game_state"); // 比赛的一级状态
     vector<string> gameStateMap = {
         "INITIAL", // 初始化状态, 球员在场外准备
@@ -1308,10 +1312,10 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
     };
     string gameState = gameStateMap[static_cast<int>(msg.state)];
     tree->setEntry<string>("gc_game_state", gameState);
-    bool isKickOffSide = (msg.kick_off_team == config->teamId); // 我方是否是开球方
+    bool isKickOffSide = (msg.kick_off_team == config->teamId); // 我方是否是开球方 somos o time inicial?
     tree->setEntry<bool>("gc_is_kickoff_side", isKickOffSide);
 
-    // 处理比赛的二级状态
+    // 处理比赛的二级状态       estado secundario de jogo //checkpoint
     string gameSubStateType;
     switch (static_cast<int>(msg.secondary_state)) {
         case 0:
@@ -1322,7 +1326,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
             gameSubStateType = "TIMEOUT"; // 包含两队 timeout 和 裁判 timeout
             data->realGameSubState = "TIMEOUT";
             break;
-        // 暂时不处理其它状态, 除 TIMEOUT 外, 都按 FREE_KICK 处理
+        // 暂时不处理其它状态, 除 TIMEOUT 外, 都按 FREE_KICK 处理   tudo pra baixo considera como free kick
         case 4:
             // gameSubStateType = "DIRECT_FREEKICK";
             gameSubStateType = "FREE_KICK";
@@ -1429,7 +1433,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
         30.0
     );
 
-    // FOR FUN 处理进球后的庆祝挥手的逻辑
+    // FOR FUN 处理进球后的庆祝挥手的逻辑       comemora o gol
     data->score = static_cast<int>(myTeamInfo.score);
     data->oppoScore = static_cast<int>(oppoTeamInfo.score);
 }
