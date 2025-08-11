@@ -1210,15 +1210,15 @@ NodeStatus GoalieDecide::tick()
             newDecision = "chase";
             color = 0x00FF00FF;
         }
-        else if(ballRange <= chaseRangeThreshold && !angleIsGood)
-        {
-            newDecision = "adjust";
-            color = 0xFF0000FF;
-        }
         else if(angleIsGood && angleGoodForKick)
         {
             newDecision = "kick";
             color = 0xFFFF00FF;
+        }
+        else
+        {
+            newDecision = "adjust";
+            color = 0xFF0000FF;
         }
     }
 
