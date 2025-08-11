@@ -898,7 +898,7 @@ NodeStatus Adjust::onRunning() {
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.7, 0.6, // limites de velocidade
-                                    distTol, distTol, 0.1); // limites de tolerância
+                                    distTol*0.8, distTol*0.8, 0.1); // limites de tolerância
 
   brain->log->setTimeNow();
   brain->log->logBall("field/adjust_target", Point({target_pos.x, target_pos.y, 0}),
