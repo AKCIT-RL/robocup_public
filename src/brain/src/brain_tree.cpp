@@ -964,7 +964,7 @@ NodeStatus CalcKickDir::tick() {
 
   if (!drible)
   {
-    if (bPos.x < 0 || )
+    if (bPos.x < 0 || fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
     {
       brain->data->kickType = "conduzir";
     }
@@ -1071,6 +1071,9 @@ NodeStatus StrikerDecide::tick() {
   bool tmBallPosReliable = brain->tree->getEntry<bool>("tm_ball_pos_reliable");
 
   double currentBallKickDist = 0.0, distTol = brain->config->adjustDists.tolerance;
+  auto goalPostAngles = brain->getGoalPostAngles(brain->config->goalPostMargin);
+  double theta_l = goalPostAngles[0]; 
+  double theta_r = goalPostAngles[1]; 
 
   if(brain->data->kickType == "kickinho"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
