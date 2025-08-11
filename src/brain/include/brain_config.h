@@ -100,6 +100,8 @@ public:
     bool enableKickao;
     bool enableKick;
 
+    double leadSwitchThreshold;
+
     struct adjustDists {
         double kickinho;
         double kick;

@@ -117,6 +117,7 @@ public:
     bool tmImLead = true; 
     bool tmImAlive = true; 
     double tmMyCost = 0.;
+    rclcpp::Time leadSwitchTimer;
 
 
     int discoveryMsgId = 0;

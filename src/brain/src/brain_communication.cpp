@@ -369,7 +369,9 @@ void BrainCommunication::unicastCommunication() {
         msg.thetaRb = brain->data->robotBallAngleToField;
         msg.cmdId = brain->data->tmMyCmdId;
         msg.cmd = brain->data->tmMyCmd;
-        log(format("ImAlive: %d, ImLead: %d, myCost: %.1f, myCmdId: %d, myCmd: %d", msg.isAlive, msg.isLead, msg.cost, msg.cmdId, msg.cmd));
+
+        msg.leadSwitchTimer = brain->data->leadSwitchTimer;
+        log(format("ImAlive: %d, ImLead: %d, myCost: %.1f, myCmdId: %d, myCmd: %d, LeadSwitch: %.3f", msg.isAlive, msg.isLead, msg.cost, msg.cmdId, msg.cmd, brain->msecsSince(msg.leadSwitchTimer)));
 
         std::lock_guard<std::mutex> lock(_teammate_addresses_mutex);
         for (auto it = _teammate_addresses.begin(); it != _teammate_addresses.end(); ++it) {
@@ -538,6 +540,7 @@ void BrainCommunication::spinCommunicationReceiver() {
             brain->data->tmCmdId = msg.cmdId;
             brain->data->tmReceivedCmd = msg.cmd;
             brain->data->tmLastCmdChangeTime = brain->get_clock()->now();
+            brain->data->leadSwitchTimer = msg.leadSwitchTimer;
             log(format("Received new command from teammate %d: %d", msg.playerId, msg.cmd));
         }
 

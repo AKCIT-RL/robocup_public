@@ -47,6 +47,7 @@ Brain::Brain() : rclcpp::Node("brain_node")
     declare_parameter<double>("strategy.near_ball_speed_limit", 0.3);
     declare_parameter<double>("strategy.near_ball_range", 4.0);
     declare_parameter<bool>("strategy.abort_kick_when_ball_moved", false);
+    declare_parameter<double>("strategy.lead_switch_threshold", 1.0);
     declare_parameter<bool>("strategy.enable_bypass", false);
     declare_parameter<bool>("strategy.enable_shoot", false);
     declare_parameter<bool>("strategy.enable_directional_kick", false);
@@ -229,6 +230,8 @@ void Brain::loadConfig()
     get_parameter("strategy.limit_near_ball_speed", config->limitNearBallSpeed);
     get_parameter("strategy.near_ball_speed_limit", config->nearBallSpeedLimit);
     get_parameter("strategy.near_ball_range", config->nearBallRange);
+
+    get_parameter("strategy.lead_switch_threshold", config->leadSwitchThreshold);
 
     get_parameter("obstacle_avoidance.collision_threshold", config->collisionThreshold);
     get_parameter("obstacle_avoidance.safe_distance", config->safeDistance);
@@ -528,7 +531,12 @@ void Brain::handleCooperation() {
         tree->setEntry<bool>("is_lead", false);
         log_("I am not lead");
 
-    } else {
+    } else if(msecsSince(data->leadSwitchTimer) > config->leadSwitchThreshold) {
+
+        if (data->tmImLead == false)
+        {
+            data->leadSwitchTimer = get_clock()->now();
+        }
         data->tmImLead = true;
         tree->setEntry<bool>("is_lead", true);
         log_("I am Lead");
