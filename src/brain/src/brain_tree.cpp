@@ -1100,7 +1100,7 @@ NodeStatus StrikerDecide::tick() {
   if(brain->data->kickType == "kickinho"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
   }
-  if(brain->data->kickType == "conduzir"){
+  else if(brain->data->kickType == "conduzir"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
   }
   else if(brain->data->kickType == "kick"){
