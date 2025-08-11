@@ -122,7 +122,7 @@ void BrainTree::initEntry()
     setEntry<double>("calibrate_z_center", 0.0);
     setEntry<double>("calibrate_z_step", 0.01);
     
-    setEntry<double>("goal_start_x", -(brain->config->fieldDimensions.length / 2) + brain->config->fieldDimensions.penaltyAreaLength / 2);
+    setEntry<double>("goal_start_x", -(brain->config->fieldDimensions.length / 2));
     
 }
 
@@ -1512,6 +1512,8 @@ NodeStatus MoveToPoseOnField::tick()
         // brain->log->log("debug/Move", rerun::TextLog(msg));
     };
     log("Move ticked");
+
+    brain->log->log("debug/movetoposeonfieldGoalie", rerun::TextLog("Entered move to pose on field!"));
 
     double tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance;
     getInput("x", tx);
