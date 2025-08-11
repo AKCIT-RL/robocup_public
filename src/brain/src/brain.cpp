@@ -379,8 +379,8 @@ void Brain::handleSpecialStates() {
 
 void Brain::handleCooperation() {
     auto log_ = [=](string msg) {
-        log->setTimeNow();
-        log->log("debug/handleCooperation", rerun::TextLog(msg));
+        // log->setTimeNow();
+        // log->log("debug/handleCooperation", rerun::TextLog(msg));
     };
     log_("handle cooperation");
     log_(format("entrei no mudando de posicao"));
@@ -798,8 +798,8 @@ double Brain::calcKickDir(double goalPostMargin) {
 
 void Brain::updateCostToKick() {
     auto log_ = [=](string msg) {
-        log->setTimeNow();
-        log->log("debug/updateCostToKick", rerun::TextLog(msg));
+        // log->setTimeNow();
+        // log->log("debug/updateCostToKick", rerun::TextLog(msg));
     };
     double cost = 0.;
 
@@ -1688,8 +1688,8 @@ void Brain::odometerCallback(const booster_interface::msg::Odometer &msg)
     transform.transform.rotation.z = q.z();
     transform.transform.rotation.w = q.w();
 
-    log->setTimeNow();
-    log->log("debug/odom_callback", rerun::TextLog(format("x: %.1f, y: %.1f, z: %.1f", data->robotPoseToOdom.x, data->robotPoseToOdom.y, data->robotPoseToOdom.theta)));
+    // log->setTimeNow();
+    // log->log("debug/odom_callback", rerun::TextLog(format("x: %.1f, y: %.1f, z: %.1f", data->robotPoseToOdom.x, data->robotPoseToOdom.y, data->robotPoseToOdom.theta)));
 
     // 广播tf变换
     tf_broadcaster_->sendTransform(transform);
@@ -1708,7 +1708,7 @@ void Brain::lowStateCallback(const booster_interface::msg::LowState &msg)
 {
     data->headYaw = msg.motor_state_serial[0].q;
     data->headPitch = msg.motor_state_serial[1].q;
-    log->log("debug/head_angles", rerun::TextLog(format("pitch: %.1f, yaw: %.1f", data->headYaw, data->headPitch)));
+    // log->log("debug/head_angles", rerun::TextLog(format("pitch: %.1f, yaw: %.1f", data->headYaw, data->headPitch)));
 }
 
 void Brain::imageCallback(const sensor_msgs::msg::Image &msg)
@@ -2606,34 +2606,34 @@ void Brain::logDepth(int grid_x_count, int grid_y_count, vector<vector<int>> &gr
         }
     }
     
-    log->log("depth/depth_points",
-            rerun::Points3D(points_robot)
-                .with_radii(0.01)
-                .with_colors(point_colors)
-    );
-    
-    log->log("depth/grid_mesh",
-            rerun::Mesh3D(vertices)
-                .with_vertex_colors(vertex_colors)
-                .with_triangle_indices(triangle_indices)
-    );
+    // log->log("depth/depth_points",
+    //         rerun::Points3D(points_robot)
+    //             .with_radii(0.01)
+    //             .with_colors(point_colors)
+    // );
+    // 
+    // log->log("depth/grid_mesh",
+    //         rerun::Mesh3D(vertices)
+    //             .with_vertex_colors(vertex_colors)
+    //             .with_triangle_indices(triangle_indices)
+    // );
 
     // 记录 ball exclusion box
     double r = get_parameter("obstacle_avoidance.ball_exclusion_radius").as_double();
     double h = get_parameter("obstacle_avoidance.ball_exclusion_height").as_double();
-    log->log(
-        "depth/ball_exclusion_box",
-        rerun::Boxes3D::from_centers_and_half_sizes(
-            {{ data->ball.posToRobot.x, data->ball.posToRobot.y, h/2}},
-            {{ r, r, h/2}})
-        .with_colors(0x00FF0044)     // 半透明绿色
-    );
+    // log->log(
+    //     "depth/ball_exclusion_box",
+    //     rerun::Boxes3D::from_centers_and_half_sizes(
+    //         {{ data->ball.posToRobot.x, data->ball.posToRobot.y, h/2}},
+    //         {{ r, r, h/2}})
+    //     .with_colors(0x00FF0044)     // 半透明绿色
+    // );
 }
 
 void Brain::logDebugInfo() {
     auto log_ = [=](string msg) {
-        log->setTimeNow();
-        log->log("debug/brain_tick", rerun::TextLog(msg));
+        // log->setTimeNow();
+        // log->log("debug/brain_tick", rerun::TextLog(msg));
     };
     string gameState = tree->getEntry<string>("gc_game_state");
     string gameSubState = tree->getEntry<string>("gc_game_sub_state");
@@ -2648,9 +2648,9 @@ void Brain::logDebugInfo() {
     log_(format("Game State: %s, SubState: %s, SubStateType: %s, Lead: %s, Decision: %s, FreeKickKickingOff: %s, DirectShoot: %s, PrimaryStriker: %s",
         gameState.c_str(), gameSubState.c_str(), gameSubStateType.c_str(), isLead.c_str(), decision.c_str(), freeKickKickingOff.c_str(), directShoot.c_str(), primaryStriker.c_str()));
 
-    log->setTimeNow();
-    log->log("debug/my_cost_scalar", rerun::Scalar(data->tmMyCost));
-    log->log("debug/my_lead_scalar", rerun::Scalar(data->tmImLead));
+    // log->setTimeNow();
+    // log->log("debug/my_cost_scalar", rerun::Scalar(data->tmMyCost));
+    // log->log("debug/my_lead_scalar", rerun::Scalar(data->tmImLead));
 }
 
 void Brain::updateRelativePos(GameObject &obj) {

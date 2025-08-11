@@ -910,7 +910,7 @@ NodeStatus Adjust::onRunning() {
   brain->log->log("striker/adjustSucessCond", rerun::TextLog(format("DistTarget: %.3f < 0.1 | RobotAngle: %.3f < 10",
                                                             robot_dist_target, robot_angle_error)));
 
-  if (robot_dist_target < 0.1 && robot_angle_error < 10)
+  if (robot_dist_target < distTol && robot_angle_error < 10)
     return NodeStatus::SUCCESS;
 
   return NodeStatus::RUNNING;
@@ -1098,6 +1098,9 @@ NodeStatus StrikerDecide::tick() {
   double currentBallKickDist = 0.0, distTol = brain->config->adjustDists.tolerance;
 
   if(brain->data->kickType == "kickinho"){
+    currentBallKickDist = brain->config->adjustDists.kickinho;
+  }
+  if(brain->data->kickType == "conduzir"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
   }
   else if(brain->data->kickType == "kick"){

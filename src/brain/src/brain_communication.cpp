@@ -345,8 +345,8 @@ void BrainCommunication::initCommunicationUnicast() {
 
 void BrainCommunication::unicastCommunication() {
     auto log = [=](string msg) {
-        brain->log->setTimeNow();
-        brain->log->log("debug/sendMsg", rerun::TextLog(msg));
+        // brain->log->setTimeNow();
+        // brain->log->log("debug/sendMsg", rerun::TextLog(msg));
     };
     while (_unicast_communication_flag) {
         cleanupExpiredTeammates();

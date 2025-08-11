@@ -32,9 +32,9 @@ int RobotClient::moveHead(double pitch, double yaw)
     yaw = cap(yaw, brain->config->headYawLimitLeft, brain->config->headYawLimitRight);
     pitch = max(pitch, brain->config->headPitchLimitUp);
 
-    brain->log->setTimeNow();
-    auto level = (fabs(pitch > 2.0) || fabs(yaw > 2.0)) ? rerun::TextLogLevel::Error : rerun::TextLogLevel::Info;
-    brain->log->log("debug/move_head", rerun::TextLog(format("pitch: %.1f, yaw: %.1f", pitch, yaw)).with_level(level));
+    // brain->log->setTimeNow();
+    // auto level = (fabs(pitch > 2.0) || fabs(yaw > 2.0)) ? rerun::TextLogLevel::Error : rerun::TextLogLevel::Info;
+    // brain->log->log("debug/move_head", rerun::TextLog(format("pitch: %.1f, yaw: %.1f", pitch, yaw)).with_level(level));
 
     return call(booster_interface::CreateRotateHeadMsg(pitch, yaw));
 }
