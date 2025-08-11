@@ -450,7 +450,10 @@ NodeStatus GoToFreekickPosition::onRunning() {
   auto robotPose = brain->data->robotPoseToField;
 
   if (side == "attack") {
-    double targetDir = brain->data->kickDir;
+    Point2D goalAreaMidPoint;
+    goalAreaMidPoint.x = fd.length / 2.0 - fd.goalAreaLength / 2.0;
+    goalAreaMidPoint.y = 0;
+    double targetDir = atan2(goalAreaMidPoint.y - ballPos.y, goalAreaMidPoint.x - ballPos.x);
     double dist;
     getInput("attack_dist", dist);
 
