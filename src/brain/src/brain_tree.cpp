@@ -122,7 +122,7 @@ void BrainTree::initEntry()
     setEntry<double>("calibrate_z_center", 0.0);
     setEntry<double>("calibrate_z_step", 0.01);
     
-    setEntry<double>("goal_start_x", -(brain->config->fieldDimensions.length / 2) + brain->config->fieldDimensions.penaltyAreaLength / 2);
+    setEntry<double>("goal_start_x", -(brain->config->fieldDimensions.length / 2));
     
 }
 

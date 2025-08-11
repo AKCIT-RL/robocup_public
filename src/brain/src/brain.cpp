@@ -153,7 +153,7 @@ void Brain::init()
    
     tree->init();
     
-    tree->setEntry<double>("goal_start_x", -(config->fieldDimensions.length / 2) + 0.5);
+    tree->setEntry<double>("goal_start_x", -(config->fieldDimensions.length / 2));
    
     client->init();
 
