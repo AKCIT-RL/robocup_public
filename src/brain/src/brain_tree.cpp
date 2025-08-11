@@ -1521,6 +1521,8 @@ NodeStatus MoveToPoseOnField::tick()
     };
     log("Move ticked");
 
+    brain->log->log("debug/movetoposeonfieldGoalie", rerun::TextLog("Entered move to pose on field!"));
+
     double tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance;
     getInput("x", tx);
     getInput("y", ty);
