@@ -433,49 +433,50 @@ NodeStatus GoToFreekickPosition::onStart() {
 }
 
 NodeStatus GoToFreekickPosition::onRunning() {
-  auto log = [=](string msg) {
-    // brain->log->setTimeNow();
-    // brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
-  };
-  log("running");
+    auto log = [=](string msg) {
+        // brain->log->setTimeNow();
+        // brain->log->log("debug/GoToFreekickPosition", rerun::TextLog(msg));
+    };
+    log("running");
 
-  string side;
-  getInput("side", side);
-  string freeKickType = brain->data->realGameSubState;
-  if (side != "attack" && side != "defense")
-    return NodeStatus::SUCCESS;
+    string side;
+    getInput("side", side);
+    string freeKickType = brain->data->realGameSubState;
+    if (side != "attack" && side != "defense")
+        return NodeStatus::SUCCESS;
 
-  Pose2D targetPose;
-  auto fd = brain->config->fieldDimensions;
-  auto ballPos = brain->data->ball.posToField;
-  auto robotPose = brain->data->robotPoseToField;
+    Pose2D targetPose;
+    auto fd = brain->config->fieldDimensions;
+    auto ballPos = brain->data->ball.posToField;
+    auto robotPose = brain->data->robotPoseToField;
 
-  if (side == "attack") {
-    Point2D goalAreaMidPoint;
-    goalAreaMidPoint.x = fd.length / 2.0 - fd.goalAreaLength;
-    goalAreaMidPoint.y = 0;
-    double targetDir = atan2(goalAreaMidPoint.y - ballPos.y, goalAreaMidPoint.x - ballPos.x);
-    double dist = brain->config->adjustDists.kickinho;
+    if (side == "attack") {
+        Point2D goalAreaMidPoint;
+        goalAreaMidPoint.x = fd.length / 2.0 - fd.goalAreaLength;
+        goalAreaMidPoint.y = 0;
+        double targetDir = atan2(goalAreaMidPoint.y - ballPos.y, goalAreaMidPoint.x - ballPos.x);
+        double dist = brain->config->adjustDists.kickinho;
 
-    targetPose.x = ballPos.x - dist * cos(targetDir);
-    targetPose.y = ballPos.y - dist * sin(targetDir);
-    targetPose.theta = targetDir;
+        targetPose.x = ballPos.x - dist * cos(targetDir);
+        targetPose.y = ballPos.y - dist * sin(targetDir);
+        targetPose.theta = targetDir;
 
-    if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2) {
-      if (!brain->isPrimaryStriker()) {
-        targetPose.y = 0;
-        targetPose.x -= 1.5;
-        if (targetPose.x < -fd.length / 2.0 + fd.goalAreaLength)
-          targetPose.x = -fd.length / 2.0 + fd.goalAreaLength;
-        auto buffer = 2.0;
-        auto targetXPose = brain->config->fieldDimensions.length / 2 - buffer;
-        if (targetPose.x > targetXPose) {
-          targetPose.x = targetXPose;
-          targetPose.theta = 0;
+        if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2) {
+            if (!brain->isPrimaryStriker()) {
+                targetPose.y = 0;
+                targetPose.x -= 1.5;
+                if (targetPose.x < -fd.length / 2.0 + fd.goalAreaLength)
+                targetPose.x = -fd.length / 2.0 + fd.goalAreaLength;
+                auto buffer = 2.0;
+                auto targetXPose = brain->config->fieldDimensions.length / 2 - buffer;
+                if (targetPose.x > targetXPose) {
+                targetPose.x = targetXPose;
+                targetPose.theta = 0;
+                }
+            }
         }
-      }
-
-    } else if (side == "defense") {
+    }
+    else if (side == "defense") {
         brain->log->log("debug/freekick_position", rerun::TextLog(format("I'm defending, kick type: %s", freeKickType.c_str())));
         if(freeKickType == "PENALTY_KICK" && brain->config->playerRole == "striker") {    //penalti
     
@@ -484,19 +485,10 @@ NodeStatus GoToFreekickPosition::onRunning() {
             targetPose.y = brain->isPrimaryStriker() ? ballPos.y - 1.0 : ballPos.y + 1.0;
             targetPose.x = 0;
             targetPose.theta = atan2(
-            brain->data->robotPoseToField.y - brain->data->ball.posToField.y,
-            brain->data->robotPoseToField.x - brain->data->ball.posToField.x); 
-            
-            // if (freeKickType == "CORNER_KICK")
-            // {       //escanteio
-            //     bool lead = getInput("is_lead");
-            //     if(brain->config->playerRole == "striker" && !lead){     //do cobrador
-            //         targetPose.x = -fd.length /2;
-            //         targetPose.y = 0; 
-            //     }
-            // }
+            brain->data->ball.posToField.y - brain->data->robotPoseToField.y,
+            brain->data->ball.posToField.x - brain->data->robotPoseToField.x); 
 
-        } 
+        }
         else {
             brain->log->log("debug/freekick_position", rerun::TextLog(format("Other free kick type: %s", freeKickType.c_str())));
             double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
@@ -515,24 +507,6 @@ NodeStatus GoToFreekickPosition::onRunning() {
             }
         }
     }
-
-  } else if (side == "defense") {
-    double targetDir = atan2(ballPos.y, ballPos.x + fd.length / 2);
-    double dist;
-    getInput("defense_dist", dist);
-    targetPose.x = ballPos.x - dist * cos(targetDir);
-    targetPose.y = ballPos.y - dist * sin(targetDir);
-    targetPose.theta = targetDir;
-    if (ballPos.x < -fd.length / 2 + 1.0)
-      targetPose.x = -fd.length / 2 + 1.5;
-
-    if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2) {
-      if (!brain->isPrimaryStriker()) {
-        targetPose.y =
-            targetPose.y > 0 ? targetPose.y - 1.0 : targetPose.y + 1.0;
-      }
-    }
-  }
 
   double dist = norm(targetPose.x - robotPose.x, targetPose.y - robotPose.y);
   double deltaDir = toPInPI(targetPose.theta - robotPose.theta);
@@ -1097,12 +1071,16 @@ NodeStatus StrikerDecide::tick() {
   bool tmBallPosReliable = brain->tree->getEntry<bool>("tm_ball_pos_reliable");
 
   double currentBallKickDist = 0.0, distTol = brain->config->adjustDists.tolerance;
+  auto goalPostAngles = brain->getGoalPostAngles(brain->config->goalPostMargin);
+  double theta_l = goalPostAngles[0]; 
+  double theta_r = goalPostAngles[1]; 
 
   if(brain->data->kickType == "kickinho"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
   }
   else if(brain->data->kickType == "conduzir"){
     currentBallKickDist = brain->config->adjustDists.kickinho;
+    reachedKickDir = fabs(theta_l - theta_r) < deg2rad(brain->config->avoidAngleDegrees);
   }
   else if(brain->data->kickType == "kick"){
     currentBallKickDist = brain->config->adjustDists.kick;
@@ -1110,6 +1088,8 @@ NodeStatus StrikerDecide::tick() {
   else if(brain->data->kickType == "kickao"){
     currentBallKickDist = brain->config->adjustDists.kickao;
   }
+
+
 
   if (!(iKnowBallPos || tmBallPosReliable)) {
     newDecision = "find";
