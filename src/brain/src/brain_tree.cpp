@@ -712,7 +712,7 @@ NodeStatus Positioning::tick()
 {
     Pose2D start_pos = {}, ending_pos = {};
     
-    double ttheta = brain->data->ball.yawToRobot, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 1.0, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
+    double ttheta = brain->data->ball.yawToRobot, longRangeThreshold = 100.0, turnThreshold = 0.4, vxLimit = 1.2, vyLimit = 0.4, vthetaLimit = 0.4, xTolerance = 0.2, yTolerance = 0.2, thetaTolerance = 0.1;
 
     double tx, ty;
 
