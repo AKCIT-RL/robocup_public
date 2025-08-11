@@ -1271,91 +1271,53 @@ tuple<double, double, double> Kick::_calcSpeed() {
 
 NodeStatus Kick::onStart()
 {
-    _minRange = brain->data->ball.range;
-    _speed = 0.5;
     _startTime = brain->get_clock()->now();
 
+    double vxLimit, vyLimit;
+    getInput("vx_limit", vxLimit);
+    getInput("vy_limit", vyLimit);
+    int minMSecKick;
+    getInput("min_msec_kick", minMSecKick);
+    double vxFactor = brain->config->vxFactor;
+    double yawOffset = brain->config->yawOffset;
 
-    bool avoidPushing;
-    double kickAoSafeDist;
-    brain->get_parameter("obstacle_avoidance.avoid_during_kick", avoidPushing);
-    brain->get_parameter("obstacle_avoidance.kick_ao_safe_dist", kickAoSafeDist);
-    string role = brain->tree->getEntry<string>("player_role");
-    if (
-        avoidPushing
-        && (role != "goal_keeper")
-        && brain->data->robotPoseToField.x < brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength
-        && brain->distToObstacle(brain->data->ball.yawToRobot) < kickAoSafeDist
-    ) {
-        brain->client->setVelocity(-0.1, 0, 0);
-        return NodeStatus::SUCCESS;
+    double adjustedYaw = brain->data->ball.yawToRobot - yawOffset;
+    double tx = cos(adjustedYaw) * brain->data->ball.range;
+    double ty = sin(adjustedYaw) * brain->data->ball.range;
+
+    double vx, vy;
+
+    if (fabs(ty) < 0.01 && fabs(adjustedYaw) < 0.01)
+    {
+        vx = vxLimit;
+        vy = 0.0;
+    }
+    else
+    {
+        vy = ty > 0 ? vyLimit : -vyLimit;
+        vx = vy / ty * tx * vxFactor;
+        if (fabs(vx) > vxLimit)
+        {
+            vy *= vxLimit / vx;
+            vx = vxLimit;
+        }
     }
 
-    // 发布运动指令
-    double angle = brain->data->ball.yawToRobot;
-    brain->client->crabWalk(angle, _speed);
+    double speed = norm(vx, vy);
+
+    _msecKick = speed > 1e-5 ? minMSecKick + static_cast<int>(brain->data->ball.range / speed * 1000) : minMSecKick;
+
+    brain->client->setVelocity(vx, vy, 0, false, false, false);
     return NodeStatus::RUNNING;
 }
 
 NodeStatus Kick::onRunning()
 {
-    auto log = [=](string msg) {
-        brain->log->setTimeNow();
-        brain->log->log("debug/Kick", rerun::TextLog(msg));
-    };
+    if (brain->msecsSince(_startTime) < _msecKick)
+        return NodeStatus::RUNNING;
 
-
-    bool enableAbort;
-    brain->get_parameter("strategy.abort_kick_when_ball_moved", enableAbort);
-    auto ballRange = brain->data->ball.range;
-    const double MOVE_RANGE_THRESHOLD = 0.3;
-    const double BALL_LOST_THRESHOLD = 1000;  
-    if (
-        enableAbort 
-        && (
-            (brain->data->ballDetected && ballRange - _minRange > MOVE_RANGE_THRESHOLD) 
-            || brain->msecsSince(brain->data->ball.timePoint) > BALL_LOST_THRESHOLD 
-        )
-    ) {
-        log("ball moved, abort kick");
-        return NodeStatus::SUCCESS;
-    }
-
-
-    if (ballRange < _minRange) _minRange = ballRange;    
-
-    
-    bool avoidPushing;
-    brain->get_parameter("obstacle_avoidance.avoid_during_kick", avoidPushing);
-    double kickAoSafeDist;
-    brain->get_parameter("obstacle_avoidance.kick_ao_safe_dist", kickAoSafeDist);
-    if (
-        avoidPushing
-        && brain->data->robotPoseToField.x < brain->config->fieldDimensions.length / 2 - brain->config->fieldDimensions.goalAreaLength
-        && brain->distToObstacle(brain->data->ball.yawToRobot) < kickAoSafeDist
-    ) {
-        brain->client->setVelocity(-0.1, 0, 0);
-        return NodeStatus::SUCCESS;
-    }
-
-    double msecs = getInput<double>("min_msec_kick").value();
-    double speed = getInput<double>("speed_limit").value();
-    msecs = msecs + brain->data->ball.range / speed * 1000;
-    if (brain->msecsSince(_startTime) > msecs) { 
-        brain->client->setVelocity(0, 0, 0);
-        return NodeStatus::SUCCESS;
-    }
-
-
-    if (brain->data->ballDetected) { 
-        double angle = brain->data->ball.yawToRobot;
-        double speed = getInput<double>("speed_limit").value();
-        _speed += 0.1; 
-        speed = min(speed, _speed);
-        brain->client->crabWalk(angle, speed);
-    }
-
-    return NodeStatus::RUNNING;
+    brain->client->setVelocity(0, 0, 0);
+    return NodeStatus::SUCCESS;
 }
 
 void Kick::onHalted()
