@@ -1262,10 +1262,10 @@ void Brain::joystickCallback(const booster_interface::msg::RemoteControllerState
         }
         else if (joy.y)
         {
-            string curRole = tree->getEntry<string>("player_role");
-            curRole == "striker" ? tree->setEntry<string>("player_role", "goal_keeper") : tree->setEntry<string>("player_role", "striker");
-            prtDebug("SWITCH ROLE");
-            log_("SWITCH ROLE");
+            // string curRole = tree->getEntry<string>("player_role");
+            // curRole == "striker" ? tree->setEntry<string>("player_role", "goal_keeper") : tree->setEntry<string>("player_role", "striker");
+            // prtDebug("SWITCH ROLE");
+            // log_("SWITCH ROLE");
             // playSound("talk");
         }
     }
@@ -2127,8 +2127,8 @@ void Brain::detectProcessBalls(const vector<GameObject> &ballObjs)
             continue;
 
         // 排除在场外太远的球, 注意这个功能会影响 cahse 等功能. 先不采用.
-        if (isBallOut(1.0, 1.0))
-            continue;
+        // if (isBallOut(1.0, 1.0))
+        //     continue;
 
         // 如果检测出的球与上次看到的球, 距离和时间都很近, 则对其 confidence 进行适当加分
         // double c = ballObj.confidence;
