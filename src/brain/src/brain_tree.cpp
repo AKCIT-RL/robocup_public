@@ -568,53 +568,66 @@ NodeStatus GoToGoalBlockingPosition::tick() {
     // brain->log->setTimeNow();
     // brain->log->log("tree/GoToGoalBlockingPosition", rerun::TextLog("GoToGoalBlockingPosition tick"));
      
-    double distTolerance = getInput<double>("dist_tolerance").value();
-    double thetaTolerance = getInput<double>("theta_tolerance").value();
-    double distToGoalline = getInput<double>("dist_to_goalline").value();
+    // double distTolerance = getInput<double>("dist_tolerance").value();
+    // double thetaTolerance = getInput<double>("theta_tolerance").value();
+    // double distToGoalline = getInput<double>("dist_to_goalline").value();
 
-    auto fd = brain->config->fieldDimensions;
-    auto ballPos = brain->data->ball.posToField;
-    auto robotPose = brain->data->robotPoseToField;
+    // auto fd = brain->config->fieldDimensions;
+    // auto ballPos = brain->data->ball.posToField;
+    // auto robotPose = brain->data->robotPoseToField;
 
-    double offsetCorner = brain->config->GoalieoffsetCorner;
+    // double offsetCorner = brain->config->GoalieoffsetCorner;
 
-    string curRole = brain->tree->getEntry<string>("player_role");
+    // string curRole = brain->tree->getEntry<string>("player_role");
 
-    Pose2D targetPose;
-    targetPose.x = curRole == "striker" ? (std::max(- fd.length / 2.0 + distToGoalline, ballPos.x - 1.5))
-            : (- fd.length / 2.0 + offsetCorner);
-    if (ballPos.x + fd.length / 2.0 < distToGoalline) {
-        targetPose.y = curRole == "striker" ? (ballPos.y > 0 ? fd.goalWidth / 2.0 : -fd.goalWidth / 2.0)
-            : (ballPos.y > 0 ? fd.goalWidth / 4.0 : -fd.goalWidth / 4.0);
-    } else {
-        targetPose.y = ballPos.y * distToGoalline / (ballPos.x + fd.length / 2.0);
-        targetPose.y = curRole == "striker" ? (cap(targetPose.y, fd.goalWidth / 2.0, -fd.goalWidth / 2.0))
-            : (cap(targetPose.y, fd.penaltyAreaWidth/ 2.0, -fd.penaltyAreaWidth / 2.0));
-    }
+    // Pose2D targetPose;
+    // targetPose.x = curRole == "striker" ? (std::max(- fd.length / 2.0 + distToGoalline, ballPos.x - 1.5))
+    //         : (- fd.length / 2.0 + offsetCorner);
+    // if (ballPos.x + fd.length / 2.0 < distToGoalline) {
+    //     targetPose.y = curRole == "striker" ? (ballPos.y > 0 ? fd.goalWidth / 2.0 : -fd.goalWidth / 2.0)
+    //         : (ballPos.y > 0 ? fd.goalWidth / 4.0 : -fd.goalWidth / 4.0);
+    // } else {
+    //     targetPose.y = ballPos.y * distToGoalline / (ballPos.x + fd.length / 2.0);
+    //     targetPose.y = curRole == "striker" ? (cap(targetPose.y, fd.goalWidth / 2.0, -fd.goalWidth / 2.0))
+    //         : (cap(targetPose.y, fd.penaltyAreaWidth/ 2.0, -fd.penaltyAreaWidth / 2.0));
+    // }
 
-    double dist = norm(targetPose.x - robotPose.x, targetPose.y - robotPose.y);
-    if ( // 认为到达了目标位置
-        dist < distTolerance
-        && fabs(brain->data->ball.yawToRobot) < thetaTolerance
-    ) {
-        brain->client->setVelocity(0, 0, 0);
-        return NodeStatus::SUCCESS;
-    }
+    // double dist = norm(targetPose.x - robotPose.x, targetPose.y - robotPose.y);
+    // if ( // 认为到达了目标位置
+    //     dist < distTolerance
+    //     && fabs(brain->data->ball.yawToRobot) < thetaTolerance
+    // ) {
+    //     brain->client->setVelocity(0, 0, 0);
+    //     return NodeStatus::SUCCESS;
+    // }
 
-    auto targetPose_r = brain->data->field2robot(targetPose);
-    double vx = targetPose_r.x;
-    double vy = targetPose_r.y;
-    double vtheta = brain->data->ball.yawToRobot * 4.0; 
+    // auto targetPose_r = brain->data->field2robot(targetPose);
+    // double vx = targetPose_r.x;
+    // double vy = targetPose_r.y;
+    // double vtheta = brain->data->ball.yawToRobot * 4.0; 
 
 
-    double vxLimit, vyLimit;
+    // double vxLimit, vyLimit;
+    // getInput("vx_limit", vxLimit);
+    // getInput("vy_limit", vyLimit);
+    // vx = cap(vx, vxLimit, -vxLimit);    
+    // vy = cap(vy, vyLimit, -vyLimit);    
+
+    // brain->client->setVelocity(vx, vy, vtheta, false, false, false);
+
+    double tx = - brain->config->fieldDimensions.length / 2, ty = 0, ttheta = brain->data->ball.yawToRobot;
+    double longRangeThreshold = 1.0;
+    double turnThreshold = 0.4;
+    double vxLimit, vyLimit, distTolerance;
     getInput("vx_limit", vxLimit);
     getInput("vy_limit", vyLimit);
-    vx = cap(vx, vxLimit, -vxLimit);    
-    vy = cap(vy, vyLimit, -vyLimit);    
-    
+    getInput("dist_tolerance", distTolerance);
+    double vthetaLimit = 1.3;
+    bool avoidObstacle = true;
+    double thetaTolerance;
+    getInput("theta_tolerance", thetaTolerance);
 
-    brain->client->setVelocity(vx, vy, vtheta, false, false, false);
+    brain->client->moveToPoseOnField2(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, distTolerance / 1.5, distTolerance / 1.5, thetaTolerance, avoidObstacle);
     return NodeStatus::SUCCESS;
 }
 
