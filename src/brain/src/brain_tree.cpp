@@ -451,11 +451,10 @@ NodeStatus GoToFreekickPosition::onRunning() {
 
   if (side == "attack") {
     Point2D goalAreaMidPoint;
-    goalAreaMidPoint.x = fd.length / 2.0 - fd.goalAreaLength / 2.0;
+    goalAreaMidPoint.x = fd.length / 2.0 - fd.goalAreaLength;
     goalAreaMidPoint.y = 0;
     double targetDir = atan2(goalAreaMidPoint.y - ballPos.y, goalAreaMidPoint.x - ballPos.x);
-    double dist;
-    getInput("attack_dist", dist);
+    double dist = brain->config->adjustDists.kickinho;
 
     targetPose.x = ballPos.x - dist * cos(targetDir);
     targetPose.y = ballPos.y - dist * sin(targetDir);
