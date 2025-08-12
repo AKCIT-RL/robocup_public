@@ -68,7 +68,7 @@ brain_node:
         kickao: 1.45
         conduzir: 0.05
         drible: 0.1
-        tolerance: 0.3
+        tolerance: 0.2
 
     locator:
       min_marker_count: 5
