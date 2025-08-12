@@ -1658,9 +1658,9 @@ NodeStatus GoToReadyPosition::tick() {
     ty = 0;
     if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2) {
       if (brain->isPrimaryStriker()) {
-        ty = 0.4;
+        ty = 1.5;
       } else {
-        ty = -0.4;
+        ty = -1.5;
       }
     }
     ttheta = 0;
