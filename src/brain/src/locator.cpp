@@ -405,8 +405,8 @@ NodeStatus SelfLocate::tick()
         xMax = min(brain->config->fieldDimensions.length / 2 + 2, brain->data->robotPoseToField.x + maxDrift);
         yMin = max(-brain->config->fieldDimensions.width / 2 - 2, brain->data->robotPoseToField.y - maxDrift);
         yMax = min(brain->config->fieldDimensions.width / 2 + 2, brain->data->robotPoseToField.y + maxDrift);
-        thetaMin = brain->data->robotPoseToField.theta - M_PI / 180;
-        thetaMax = brain->data->robotPoseToField.theta + M_PI / 180;
+        thetaMin = brain->data->robotPoseToField.theta - 20 * M_PI / 180;
+        thetaMax = brain->data->robotPoseToField.theta + 20 * M_PI / 180;
     }
     else if (mode == "fall_recovery")
     {
