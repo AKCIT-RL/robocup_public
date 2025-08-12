@@ -1,8 +1,8 @@
 brain_node:
   ros__parameters:
     game:
-      team_id: 66 # must be consistant with GameControl
-      player_id: 2 # 1 | 2 | 3 | 4 | 5
+      team_id: 55 # must be consistant with GameControl
+      player_id: 3 # 1 | 2 | 3 | 4 | 5
       field_type: "adult_size" # adult_size | kid_size | robo_league
       player_role: "striker" # striker | goal_keeper
       treat_person_as_robot: false 
@@ -60,8 +60,8 @@ brain_node:
       drible_radius: 1.0 
       kickao_radius: 2.0 
       drible_circle_degrees: 180.0 
-      enable_kickao: false
-      enable_kick: false
+      enable_kickao: true
+      enable_kick: true
       adjust_dists:
         kickinho: 0.5
         kick: 0.3
@@ -96,7 +96,7 @@ brain_node:
         cam_fov_y: 60.0 
     
     # game_control_ip: "192.168.10.10" # Cabo
-    game_control_ip: "192.168.50.115"
+    game_control_ip: "192.168.2.2"
 
     # for fun and debug
     sound:

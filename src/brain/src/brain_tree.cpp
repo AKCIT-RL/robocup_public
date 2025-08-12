@@ -887,7 +887,7 @@ NodeStatus Adjust::onRunning() {
             rightPost.y = post.posToField.y;
         }
   }
-           
+          
   if (ball_pos.x > brain->config->fieldDimensions.length / 2.0 - 0.1 &&
       (ball_pos.distanceToPoint(leftPost) < 0.4 ||
        ball_pos.distanceToPoint(rightPost) < 0.4)){
@@ -1020,7 +1020,7 @@ NodeStatus CalcKickDir::tick() {
     }
     Point2D ball_center_pos = Point2D{brain->data->ball.posToField.x,
                                                 brain->data->ball.posToField.y};
-    if (ball_center_pos.norm() < 0.1){
+    if (ball_center_pos.norm() < 0.1 && brain->config->enableKickao){
       brain->data->kickType = "kickao";
     }
   }
