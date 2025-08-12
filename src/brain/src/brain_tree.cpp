@@ -869,7 +869,34 @@ NodeStatus Adjust::onRunning() {
         target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;
       }
   }
-                         
+
+  Point2D leftPost, rightPost;
+  auto goalposts = brain->data->getGoalposts();
+
+  for (int i = 0; i < goalposts.size(); i++)
+    {
+        auto post = goalposts[i];
+        if (post.name == "OL")
+        {
+            leftPost.x = post.posToField.x;
+            leftPost.y = post.posToField.y;
+        }
+        else if (post.name == "OR")
+        {
+            rightPost.x = post.posToField.x;
+            rightPost.y = post.posToField.y;
+        }
+  }
+           
+  if (ball_pos.x > brain->config->fieldDimensions.length / 2.0 - 0.1 &&
+      (ball_pos.distanceToPoint(leftPost) < 0.4 ||
+       ball_pos.distanceToPoint(rightPost) < 0.4)){
+          target_pass = ball_pos;
+          target_pass.x += 1.0;
+          target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;  
+       } // Bola no gol
+
+
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.7, 0.6, // limites de velocidade
@@ -990,6 +1017,11 @@ NodeStatus CalcKickDir::tick() {
       if (brain->data->ball.posToField.x >
           brain->config->fieldDimensions.length / 2)
         brain->data->kickDir = 0;
+    }
+    Point2D ball_center_pos = Point2D{brain->data->ball.posToField.x,
+                                                brain->data->ball.posToField.y};
+    if (ball_center_pos.norm() < 0.1){
+      brain->data->kickType = "kickao";
     }
   }
   else
