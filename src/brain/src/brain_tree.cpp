@@ -1643,24 +1643,24 @@ NodeStatus GoToReadyPosition::tick() {
   bool avoidObstacle = true;
 
   if (role == "striker" && isKickoff) {
-    tx = -max(fd.circleRadius, 1.5);
+    tx = -max(fd.circleRadius + 0.5, 1.5);
     ty = 0;
     if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2) {
       if (brain->isPrimaryStriker()) {
-        ty = 1.5;
+        ty = 0.4;
       } else {
-        ty = -1.5;
+        ty = -0.4;
       }
     }
     ttheta = 0;
   } else if (role == "striker" && !isKickoff) {
-    tx = -fd.circleRadius * 1.0;
+    tx = -fd.circleRadius + 0.5 * 1.0;
     ty = 0;
     if (brain->config->numOfPlayers == 3 && brain->data->liveCount >= 2) {
       if (brain->isPrimaryStriker()) {
-        ty = 1.5;
+        ty = 0.4;
       } else {
-        ty = -1.5;
+        ty = -0.4;
       }
     }
     ttheta = 0;
