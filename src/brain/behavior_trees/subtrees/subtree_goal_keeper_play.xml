@@ -8,7 +8,7 @@
 
   <BehaviorTree ID="GoalKeeperPlay">
     <ReactiveSequence>
-      <SelfLocate mode="trust_direction"/>
+      <SelfLocate mode="face_forward"/>
       <SubTree ID="Locate"
                _while="decision!=&apos;find&apos;"
                _autoremap="true"/>

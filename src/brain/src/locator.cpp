@@ -389,7 +389,7 @@ NodeStatus SelfLocate::tick()
     if (mode == "face_forward")
     {
         xMin = -brain->config->fieldDimensions.length / 2;
-        xMax = brain->config->fieldDimensions.length / 2;
+        xMax = 0; //brain->config->fieldDimensions.length / 2;
         yMin = -brain->config->fieldDimensions.width / 2;
         yMax = brain->config->fieldDimensions.width / 2;
         thetaMin = -M_PI / 4;
@@ -398,7 +398,7 @@ NodeStatus SelfLocate::tick()
     else if (mode == "trust_direction")
     {
         int msec = static_cast<int>(brain->msecsSince(brain->data->lastSuccessfulLocalizeTime));
-        double maxDriftSpeed = 0.1;                      
+        double maxDriftSpeed = 0.2;                      
         double maxDrift = msec / 1000.0 * maxDriftSpeed; 
 
         xMin = max(-brain->config->fieldDimensions.length / 2 - 2, brain->data->robotPoseToField.x - maxDrift);
