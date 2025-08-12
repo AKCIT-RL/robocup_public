@@ -55,7 +55,7 @@ brain_node:
       chase_ao_safe_dist: 3.5 
 
     striker:
-      kick_radius_to_goal: 3.2 
+      kick_radius_to_goal: 2.5 
       avoid_angle_degrees: 25.0 
       drible_radius: 1.0 
       kickao_radius: 2.0 
