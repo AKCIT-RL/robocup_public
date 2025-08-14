@@ -568,7 +568,6 @@ NodeStatus GoToGoalBlockingPosition::tick() {
     double tx = - brain->config->fieldDimensions.length / 2 - 0.2, ty = 0, ttheta = 0.0;
     double longRangeThreshold = 1.0;
     double turnThreshold = 0.4;
-    double xTolerance = 0.2, yTolerance = 0.2;
     double vxLimit, vyLimit, distTolerance;
     getInput("vx_limit", vxLimit);
     getInput("vy_limit", vyLimit);
@@ -578,8 +577,8 @@ NodeStatus GoToGoalBlockingPosition::tick() {
     double thetaTolerance;
     getInput("theta_tolerance", thetaTolerance);
 
-    brain->client->moveToPoseOnField(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance);
-    // brain->client->moveToPoseOnField2(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, distTolerance, distTolerance, thetaTolerance, avoidObstacle);
+    // brain->client->moveToPoseOnField(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, xTolerance, yTolerance, thetaTolerance);
+    brain->client->moveToPoseOnField2(tx, ty, ttheta, longRangeThreshold, turnThreshold, vxLimit, vyLimit, vthetaLimit, distTolerance, distTolerance, thetaTolerance, avoidObstacle);
 
     return NodeStatus::SUCCESS;
 }
