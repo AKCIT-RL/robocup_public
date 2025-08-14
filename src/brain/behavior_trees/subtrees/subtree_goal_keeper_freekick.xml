@@ -1,13 +1,32 @@
-<root BTCPP_format="4" >
-   <include path="./subtree_cam_find_and_track_ball.xml" />
-   <include path="./subtree_find_ball.xml" />
-   <include path="./subtree_locate.xml" />
-   <BehaviorTree ID="GoalKeeperFreekick">
-      <ReactiveSequence >
-         <SubTree ID="CamFindAndTrackBall" _autoremap="true" />
-         <GoToReadyPosition _while="!ball_location_known" />
-         <GoToGoalBlockingPosition _while="ball_location_known" />
-         <SelfLocate mode="trust_direction" _while="odom_calibrated" />
-      </ReactiveSequence>
-   </BehaviorTree>
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <include path="./subtree_cam_find_and_track_ball.xml"/>
+
+  <include path="./subtree_find_ball.xml"/>
+
+  <include path="./subtree_locate.xml"/>
+
+  <BehaviorTree ID="GoalKeeperFreekick">
+    <ReactiveSequence>
+      <SubTree ID="CamFindAndTrackBall"
+               _autoremap="true"/>
+      <GoToReadyPosition _while="!ball_location_known"/>
+      <GoToGoalBlockingPosition _while="ball_location_known"/>
+      <SelfLocate mode="face_forward"
+                  _while="odom_calibrated"/>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Action ID="GoToGoalBlockingPosition"
+            editable="true"/>
+    <Action ID="GoToReadyPosition"
+            editable="true"/>
+    <Action ID="SelfLocate"
+            editable="true">
+      <input_port name="mode"/>
+    </Action>
+  </TreeNodesModel>
+
 </root>
