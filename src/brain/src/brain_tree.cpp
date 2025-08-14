@@ -892,7 +892,7 @@ NodeStatus Adjust::onRunning() {
       }
   }
           
-  if (ball_pos.x > brain->config->fieldDimensions.length / 2.0 - 0.1 &&
+  if (ball_pos.x > brain->config->fieldDimensions.length / 2.0 - 0.5 &&
       ball_pos.y > -brain->config->fieldDimensions.goalWidth / 2.0 - 0.1 && 
       ball_pos.y < brain->config->fieldDimensions.goalWidth / 2.0 + 0.1)
       // (ball_pos.distanceToPoint(leftPost) < 0.4 ||
@@ -1018,7 +1018,7 @@ NodeStatus CalcKickDir::tick() {
       }
     }
     else {
-      brain->data->kickType = "shoot";
+      brain->data->kickType = "kickinho";
       color = 0x00FF00FF;
       brain->data->kickDir = atan2(-bPos.y, fd.length / 2 - bPos.x);
       if (brain->data->ball.posToField.x >
@@ -1475,7 +1475,7 @@ NodeStatus Kick::onRunning() {
                                        brain->data->ball.posToField.y};
 
       if (brain->data->doingPenaltyKick && 
-        brain->data->ballPosDuringPenalty.distanceToPoint(currentBallPos) > 0.2)
+        brain->data->ballPosDuringPenalty.distanceToPoint(currentBallPos) > 1.0)
       {
         brain->data->doingPenaltyKick = false;
       }
