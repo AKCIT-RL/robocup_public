@@ -861,7 +861,7 @@ NodeStatus Adjust::onRunning() {
   double distTol = brain->config->adjustDists.tolerance,
          contourDist = 0.6;
 
-  if(ball_pos.interceptLine(robot_pos, target_pos, contourDist*0.7)) // Contornar
+  if(ball_pos.interceptLine(robot_pos, target_pos, 0.30)) // Contornar
   {
       target_pos = (robot_pos - ball_pos).perpendVector(ball_pos - target_pos).normalized() * contourDist + ball_pos;
       if (target_pos.distanceToPoint(robot_pos) < distTol)
@@ -1024,7 +1024,7 @@ NodeStatus CalcKickDir::tick() {
         brain->data->kickDir = 0;
     }
 
-    if (brain->data->realGameSubState == "PENALTY_KICK" && bPos.x > 0){
+    if (brain->data->doingPenaltyKick && bPos.x > 0){
       brain->data->kickType = "kickao";
     }
   }
@@ -1468,6 +1468,11 @@ NodeStatus Kick::onRunning() {
     }
     else if(brain->data->ballDetected && brain->data->kickType == "kickao"){
       brain->client->fancyKick(1.0, 0.9);
+
+      if (brain->data->doingPenaltyKick)
+      {
+        brain->data->doingPenaltyKick = false;
+      }
     }
     _startTime = brain->get_clock()->now();
 

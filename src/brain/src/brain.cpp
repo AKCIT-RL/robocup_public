@@ -1351,6 +1351,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
             gameSubStateType = "FREE_KICK";
             data->realGameSubState = "PENALTY_KICK";
             data->isDirectShoot = true;
+            data->doingPenaltyKick = true;
             break;
         case 7:
             // gameSubStateType = "CORNER_KICK";

@@ -4,6 +4,7 @@
 BrainData::BrainData()
 {
     std::fill(std::begin(penalty), std::end(penalty), SUBSTITUTE);
+    doingPenaltyKick = false;
 }
 
 vector<GameObject> BrainData::getMarkingsByType(set<string> types) {

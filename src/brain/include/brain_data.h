@@ -119,6 +119,8 @@ public:
     double tmMyCost = 0.;
     rclcpp::Time leadSwitchTimer;
 
+    bool doingPenaltyKick;
+
 
     int discoveryMsgId = 0;
     rclcpp::Time discoveryMsgTime;
