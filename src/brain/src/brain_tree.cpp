@@ -901,13 +901,15 @@ NodeStatus Adjust::onRunning() {
       target_pass = ball_pos;
       target_pass.x += 1.0;
       target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;
+      ballYaw = atan2(brain->data->ball.posToField.y - target_pos.y,
+                      brain->data->ball.posToField.x - target_pos.x);
   } // Bola no gol
 
 
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
                                     1.5, 0.4,
                                     1.0, 0.7, 0.6, // limites de velocidade
-                                    distTol*0.8, distTol*0.8, 0.1); // limites de tolerância
+                                    distTol*0.8, distTol*0.8, deg2rad(5)); // limites de tolerância
 
   brain->log->setTimeNow();
   brain->log->logBall("field/adjust_target", Point({target_pos.x, target_pos.y, 0}),
@@ -919,8 +921,12 @@ NodeStatus Adjust::onRunning() {
   brain->log->log("striker/adjustSucessCond", rerun::TextLog(format("DistTarget: %.3f < 0.1 | RobotAngle: %.3f < 10",
                                                             robot_dist_target, robot_angle_error)));
 
-  if (robot_dist_target < distTol && robot_angle_error < 10)
+  if (robot_dist_target < distTol && robot_angle_error < 7)
+  {
+
+    brain->client->setVelocity(0.0, 0, 0);
     return NodeStatus::SUCCESS;
+  }
 
   return NodeStatus::RUNNING;
 }
@@ -1021,9 +1027,9 @@ NodeStatus CalcKickDir::tick() {
       brain->data->kickType = "kickinho";
       color = 0x00FF00FF;
       brain->data->kickDir = atan2(-bPos.y, fd.length / 2 - bPos.x);
-      if (brain->data->ball.posToField.x >
-          brain->config->fieldDimensions.length / 2)
-        brain->data->kickDir = 0;
+      // if (brain->data->ball.posToField.x >
+      //     brain->config->fieldDimensions.length / 2)
+      //   brain->data->kickDir = 0;
     }
 
     if (brain->data->doingPenaltyKick && bPos.x > 0){
