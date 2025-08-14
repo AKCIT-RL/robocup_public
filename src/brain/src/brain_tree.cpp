@@ -871,30 +871,35 @@ NodeStatus Adjust::onRunning() {
   }
 
   Point2D leftPost, rightPost;
-  auto goalposts = brain->data->getGoalposts();
+  leftPost.x = brain->config->fieldDimensions.length / 2.0;
+  leftPost.y = brain->config->fieldDimensions.goalWidth / 2.0;
+  rightPost.x = brain->config->fieldDimensions.length / 2.0;
+  rightPost.y = -brain->config->fieldDimensions.goalWidth / 2.0;
 
+  auto goalposts = brain->data->getGoalposts();
   for (int i = 0; i < goalposts.size(); i++)
-    {
-        auto post = goalposts[i];
-        if (post.name == "OL")
-        {
-            leftPost.x = post.posToField.x;
-            leftPost.y = post.posToField.y;
-        }
-        else if (post.name == "OR")
-        {
-            rightPost.x = post.posToField.x;
-            rightPost.y = post.posToField.y;
-        }
+  {
+      auto post = goalposts[i];
+      if (post.name == "OL")
+      {
+          leftPost.x = post.posToField.x;
+          leftPost.y = post.posToField.y;
+      }
+      else if (post.name == "OR")
+      {
+          rightPost.x = post.posToField.x;
+          rightPost.y = post.posToField.y;
+      }
   }
           
   if (ball_pos.x > brain->config->fieldDimensions.length / 2.0 - 0.1 &&
       (ball_pos.distanceToPoint(leftPost) < 0.4 ||
-       ball_pos.distanceToPoint(rightPost) < 0.4)){
-          target_pass = ball_pos;
-          target_pass.x += 1.0;
-          target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;  
-       } // Bola no gol
+       ball_pos.distanceToPoint(rightPost) < 0.4))
+  {
+      target_pass = ball_pos;
+      target_pass.x += 1.0;
+      target_pos = ((target_pass - ball_pos).normalized()) * -dynamicDist + ball_pos;
+  } // Bola no gol
 
 
   brain->client->moveToPoseOnField3(target_pos.x, target_pos.y, ballYaw,
