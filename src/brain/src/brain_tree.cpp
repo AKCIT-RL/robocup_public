@@ -893,8 +893,10 @@ NodeStatus Adjust::onRunning() {
   }
           
   if (ball_pos.x > brain->config->fieldDimensions.length / 2.0 - 0.1 &&
-      (ball_pos.distanceToPoint(leftPost) < 0.4 ||
-       ball_pos.distanceToPoint(rightPost) < 0.4))
+      ball_pos.y > -brain->config->fieldDimensions.goalWidth / 2.0 - 0.1 && 
+      ball_pos.y < brain->config->fieldDimensions.goalWidth / 2.0 + 0.1)
+      // (ball_pos.distanceToPoint(leftPost) < 0.4 ||
+      //  ball_pos.distanceToPoint(rightPost) < 0.4))
   {
       target_pass = ball_pos;
       target_pass.x += 1.0;
@@ -1469,7 +1471,11 @@ NodeStatus Kick::onRunning() {
     else if(brain->data->ballDetected && brain->data->kickType == "kickao"){
       brain->client->fancyKick(1.0, 0.9);
 
-      if (brain->data->doingPenaltyKick)
+      Point2D currentBallPos = Point2D{brain->data->ball.posToField.x,
+                                       brain->data->ball.posToField.y};
+
+      if (brain->data->doingPenaltyKick && 
+        data->ballPosDuringPenalty.distanceToPoint(currentBallPos) > 0.2)
       {
         brain->data->doingPenaltyKick = false;
       }

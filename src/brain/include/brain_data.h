@@ -120,6 +120,7 @@ public:
     rclcpp::Time leadSwitchTimer;
 
     bool doingPenaltyKick;
+    Point2D ballPosDuringPenalty;
 
 
     int discoveryMsgId = 0;
