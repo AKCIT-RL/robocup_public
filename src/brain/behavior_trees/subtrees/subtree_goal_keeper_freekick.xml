@@ -11,7 +11,8 @@
       <SubTree ID="CamFindAndTrackBall"
                _autoremap="true"/>
       <GoToReadyPosition _while="!ball_location_known"/>
-      <GoToGoalBlockingPosition _while="ball_location_known"/>
+      <MoveToPoseOnField x="{goal_start_x}"
+                         _while="ball_location_known"/>
       <SelfLocate mode="face_forward"
                   _while="odom_calibrated"/>
     </ReactiveSequence>
@@ -19,10 +20,12 @@
 
   <!-- Description of Node Models (used by Groot) -->
   <TreeNodesModel>
-    <Action ID="GoToGoalBlockingPosition"
-            editable="true"/>
     <Action ID="GoToReadyPosition"
             editable="true"/>
+    <Action ID="MoveToPoseOnField"
+            editable="true">
+      <input_port name="x"/>
+    </Action>
     <Action ID="SelfLocate"
             editable="true">
       <input_port name="mode"/>
