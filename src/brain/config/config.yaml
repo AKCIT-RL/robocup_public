@@ -61,9 +61,9 @@ brain_node:
       kickao_radius: 2.0 
       drible_circle_degrees: 180.0 
       enable_kickao: true
-      enable_kick: true
+      enable_kick: false
       adjust_dists:
-        kickinho: 0.5
+        kickinho: 0.4
         kick: 0.3
         kickao: 1.45
         conduzir: 0.05

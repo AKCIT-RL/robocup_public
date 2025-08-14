@@ -1023,9 +1023,8 @@ NodeStatus CalcKickDir::tick() {
           brain->config->fieldDimensions.length / 2)
         brain->data->kickDir = 0;
     }
-    Point2D ball_center_pos = Point2D{brain->data->ball.posToField.x,
-                                                brain->data->ball.posToField.y};
-    if (ball_center_pos.norm() < 0.1 && brain->config->enableKickao){
+
+    if (brain->data->realGameSubState == "PENALTY_KICK" && bPos.x > 0){
       brain->data->kickType = "kickao";
     }
   }
@@ -1468,7 +1467,7 @@ NodeStatus Kick::onRunning() {
       brain->client->highKick();
     }
     else if(brain->data->ballDetected && brain->data->kickType == "kickao"){
-      brain->client->fancyKick(1.0, 0.5);
+      brain->client->fancyKick(1.0, 0.9);
     }
     _startTime = brain->get_clock()->now();
 
