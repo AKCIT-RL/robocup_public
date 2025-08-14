@@ -1475,7 +1475,7 @@ NodeStatus Kick::onRunning() {
                                        brain->data->ball.posToField.y};
 
       if (brain->data->doingPenaltyKick && 
-        data->ballPosDuringPenalty.distanceToPoint(currentBallPos) > 0.2)
+        brain->data->ballPosDuringPenalty.distanceToPoint(currentBallPos) > 0.2)
       {
         brain->data->doingPenaltyKick = false;
       }
