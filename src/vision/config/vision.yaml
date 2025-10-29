@@ -1,25 +1,42 @@
 camera:
-  type: "realsense" # realsense, d-robotics, zed, zed_compressed
+  type: zed
   intrin:
-    fx: 643.898
-    fy: 643.216
-    cx: 649.038
-    cy: 357.21
-    distortion_coeffs: [-0.0553056,0.065975,-0.000994232,2.98548e-05,-0.0216579]
-    distortion_model: 2 # 0: none, 1: opencv format, 2: for rs d455 only
+    fx: 261.476318
+    fy: 261.476318
+    cx: 321.275848
+    cy: 182.021042
+    distortion_model: 0
+    distortion_coeffs:
+      []
   extrin:
-    - [ 0.05659255, 0.03014561, 0.99794215, 0.04217854]
-    - [-0.99839673, 0.00283376, 0.05653273, 0.01405556]
-    - [-0.00112372,-0.9995415 , 0.03025765,-0.01538294]
-    - [ 0.        , 0.        , 0.        , 1.        ]
-  pitch_compensation: 0.0 # in degree
-  yaw_compensation: 0.0
-  z_compensation: 0.0
+    -
+      - -0.00648076134
+      - -0.0235989969
+      - 0.999700487
+      - -0.0105856219
+    -
+      - -0.999970019
+      - 0.00439406699
+      - -0.00637878245
+      - 0.0749477744
+    -
+      - -0.0042422181
+      - -0.999711812
+      - -0.0236267652
+      - -0.0185596421
+    -
+      - 0
+      - 0
+      - 0
+      - 1
+  pitch_compensation: 0
+  yaw_compensation: 0
+  z_compensation: 0
 detection_model:
-  model_path: "./src/vision/model/best_orin_10.3.engine"
+  model_path: ./src/vision/model/best_orin_10.3.engine
   confidence_threshold: 0.2
   nms_threshold: 0.4
-  classnames: ["Ball", "Goalpost", "Person", "LCross", "TCross", "XCross", "PenaltyPoint", "Opponent", "BRMarker"]
+  classnames: [Ball, Goalpost, Person, LCross, TCross, XCross, PenaltyPoint, Opponent, BRMarker]
   post_process:
     single_ball_assumption: false
     confidence_thresholds:
@@ -33,17 +50,9 @@ detection_model:
       Opponent: 0.4
       BRMarker: 0.2
 segmentation_model:
-  model_path: "./src/vision/model/best_seg_orin_10.3.engine"
+  model_path: ./src/vision/model/best_seg_orin_10.3.engine
   confidence_threshold: 0.3
   nms_threshold: 0.9
-# robot_color_classifier:
-#   red_bounds:
-#     - [0, 80, 50, 20, 255, 255]
-#     - [160, 80, 100, 179, 255, 255]
-#   blue_bounds:
-#     - [100, 140, 50, 140, 255, 255]
-#   green_bounds:
-#     - [30, 45, 45, 80, 255, 255]
 use_depth: true
 ball_pose_estimator:
   use_depth: false
@@ -61,13 +70,14 @@ human_like_pose_estimator:
   statistic_outlier_multiplier: 0.01
 field_marker_pose_estimator:
   refine: false
-  line_segment_area_threshold: 75 # 75 for vga resolution, 300 for 720p resolution
+  line_segment_area_threshold: 75
 calibration:
   offset:
     exclude_distance: 2.0
     zero_translation: true
-    field_marker_path: "./src/vision/config/field.yaml"
+    field_marker_path: ./src/vision/config/field.yaml
+  handeye:
+    calibration_time: 2025-07-17-05-00-48
+    reprojection_error: 3.7580941215035155
 misc:
   save_data_nonstationary: true
-  
-  

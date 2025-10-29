@@ -1,0 +1,7 @@
+[INFO] [1761775806.812875687] [sound_play_node]: Received sound command: "espeak-celebrate"
+[INFO] [1761776077.232204476] [sound_play_node]: Received sound command: "espeak-regret"
+[INFO] [1761776079.896406263] [sound_play_node]: Received sound command: "espeak-celebrate"
+[INFO] [1761776146.668334617] [sound_play_node]: Received sound command: "espeak-regret"
+[INFO] [1761777302.955272045] [sound_play_node]: Received sound command: "espeak-celebrate"
+[INFO] [1761777376.235650516] [sound_play_node]: Received sound command: "espeak-regret"
+[INFO] [1761777444.272199763] [sound_play_node]: Received sound command: "espeak-taunt"
