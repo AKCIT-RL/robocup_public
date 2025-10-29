@@ -2,7 +2,7 @@ brain_node:
   ros__parameters:
     game:
       team_id: 55 # must be consistant with GameControl
-      player_id: 3 # 1 | 2 | 3 | 4 | 5
+      player_id: 1 # 1 | 2 | 3 | 4 | 5
       field_type: "adult_size" # adult_size | kid_size | robo_league
       player_role: "striker" # striker | goal_keeper
       treat_person_as_robot: false 
@@ -82,21 +82,21 @@ brain_node:
       enable_file: false 
       log_dir: "/home/booster/Workspace/rrlog"
       max_log_file_mins: 5.0 
-      img_interval: 100000
+      img_interval: 10000000
     
     recovery:
       retry_max_count: 2
 
     vision:
-        image_topic: "/camera/camera/color/image_raw" 
-        depth_image_topic: "/camera/camera/aligned_depth_to_color/image_raw" 
-        cam_pixel_width: 1280. 
-        cam_pixel_height: 720. 
+        image_topic: "/zed/zed_node/left/image_rect_color" # "/camera/camera/color/image_raw" 
+        depth_image_topic: "/zed/zed_node/depth/depth_registered" # "/camera/camera/aligned_depth_to_color/image_raw" 
+        cam_pixel_width: 640. 
+        cam_pixel_height: 360. 
         cam_fov_x: 90.0 
         cam_fov_y: 60.0 
     
     # game_control_ip: "192.168.10.10" # Cabo
-    game_control_ip: "192.168.2.2"
+    game_control_ip: "10.10.10.6"
 
     # for fun and debug
     sound:
