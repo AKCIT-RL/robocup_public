@@ -471,13 +471,6 @@ void VisionNode::ColorCallback(const sensor_msgs::msg::Image::ConstSharedPtr &ms
         cv::cvtColor(img, img, cv::COLOR_RGB2BGR);
     }
 
-    if (camera_type_.find("zed") != std::string::npos) {
-    std::vector<cv::Mat> channels;
-    cv::split(img, channels);
-    std::swap(channels[0], channels[1]); // B <-> G
-    cv::merge(channels, img);
-    }
-
     vision_interface::msg::Detections detection_msg;
     detection_msg.header = msg->header;
     double timestamp = msg->header.stamp.sec + static_cast<double>(msg->header.stamp.nanosec) * 1e-9;
@@ -560,13 +553,6 @@ void VisionNode::SegmentationCallback(const sensor_msgs::msg::Image::ConstShared
         std::cerr << "cv_bridge exception: " << e.what() << std::endl;
         return;
     }
-
-    if (camera_type_.find("zed") != std::string::npos) {
-    std::vector<cv::Mat> channels;
-    cv::split(img, channels);
-    std::swap(channels[0], channels[1]); // B <-> G
-    cv::merge(channels, img);
-}
 
     vision_interface::msg::LineSegments field_line_segs_msg;
     field_line_segs_msg.header = msg->header;
