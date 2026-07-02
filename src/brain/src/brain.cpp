@@ -1346,7 +1346,7 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
             gameSubStateType = "FREE_KICK";
             data->realGameSubState = "INDIRECT_FREEKICK";
             break;
-        case SET_PLAY_PENALTI_KICK:
+        case SET_PLAY_PENALTY_KICK:
             // gameSubStateType = "PENALTY_KICK";
             gameSubStateType = "FREE_KICK";
             data->realGameSubState = "PENALTY_KICK";
@@ -1375,9 +1375,9 @@ void Brain::gameControlCallback(const game_controller_interface::msg::GameContro
             gameSubStateType = "FREE_KICK";
             break;
     }
-    vector<string> gameSubStateMap = {"STOP", "GET_READY", "SET"};                               // STOP: 停下来; -> GET_READY: 移动到进攻或防守位置; -> SET: 站住不动
-    string gameSubState = gameSubStateMap[static_cast<int>(msg.secondary_state_info[1])];
-    
+    // STOP: 停下来; -> GET_READY: 移动到进攻或防守位置.
+    // GC2026 (GC v19) não fornece mais uma fase "SET" explícita no sub-estado;
+    // derivamos o sub-estado de msg.stopped apenas para FREE_KICK.
     string gameSubState = "NONE";
     if (gameSubStateType == "FREE_KICK") {
         gameSubState = (msg.stopped != 0) ? "STOP" : "GET_READY";
