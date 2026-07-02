@@ -1004,14 +1004,23 @@ NodeStatus CalcKickDir::tick() {
 
   if (!drible)
   {
-    if (bPos.x < 0 || fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
-    {
-      brain->data->kickType = "conduzir";
-    }
-    else if (bPos.isInsideKickinho(fd.length, brain->config->kickRadiusToGoal))
+    if (bPos.isInsideKickinho(fd.length, brain->config->kickRadiusToGoal))
     {
       brain->data->kickType = "kickinho";
     }
+    //else if (bPos.x < 0 || fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
+    else if (fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
+    {
+      brain->data->kickType = "conduzir";
+    }
+    //if (bPos.x < 0 || fabs(theta_l - theta_r) < brain->config->avoidAngleDegrees * M_PI / 180.0)
+    //{
+    //  brain->data->kickType = "conduzir";
+    //}
+    //else if (bPos.isInsideKickinho(fd.length, brain->config->kickRadiusToGoal))
+    //{
+    //  brain->data->kickType = "kickinho";
+    //}
     else if (bPos.isInsideKick(fd.length, brain->config->kickRadiusToGoal, angleGood))
     {
       if (enableKick)
@@ -1032,7 +1041,8 @@ NodeStatus CalcKickDir::tick() {
       //   brain->data->kickDir = 0;
     }
 
-    if (brain->data->doingPenaltyKick && bPos.x > 0){
+    //if (brain->data->doingPenaltyKick && bPos.x > -0.3){
+    if (brain->data->doingPenaltyKick){
       brain->data->kickType = "kickao";
     }
   }

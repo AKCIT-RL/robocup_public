@@ -1,12 +1,12 @@
 brain_node:
   ros__parameters:
     game:
-      team_id: 55 # must be consistant with GameControl
-      player_id: 3 # 1 | 2 | 3 | 4 | 5
+      team_id: 29 # must be consistant with GameControl
+      player_id: 1 # 1 | 2 | 3 | 4 | 5
       field_type: "adult_size" # adult_size | kid_size | robo_league
       player_role: "striker" # striker | goal_keeper
       treat_person_as_robot: false 
-      number_of_players: 3
+      number_of_players: 2
       
     robot:
       robot_height: 1.0 
@@ -61,7 +61,7 @@ brain_node:
       kickao_radius: 2.0 
       drible_circle_degrees: 180.0 
       enable_kickao: true
-      enable_kick: false
+      enable_kick: true
       adjust_dists:
         kickinho: 0.5
         kick: 0.3
@@ -88,15 +88,15 @@ brain_node:
       retry_max_count: 2
 
     vision:
-        image_topic: "/camera/camera/color/image_raw" 
-        depth_image_topic: "/camera/camera/aligned_depth_to_color/image_raw" 
-        cam_pixel_width: 1280. 
-        cam_pixel_height: 720. 
+        image_topic: "/zed/zed_node/left/image_rect_color" 
+        depth_image_topic: "/zed/zed_node/depth/depth_registered" 
+        cam_pixel_width: 640. 
+        cam_pixel_height: 380. 
         cam_fov_x: 90.0 
         cam_fov_y: 60.0 
     
-    # game_control_ip: "192.168.10.10" # Cabo
-    game_control_ip: "192.168.2.2"
+    game_control_ip: "10.42.0.29" # Cabo
+    # game_control_ip: "192.168.10.10"
 
     # for fun and debug
     sound:
