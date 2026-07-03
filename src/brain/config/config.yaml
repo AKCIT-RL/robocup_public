@@ -1,15 +1,15 @@
 brain_node:
   ros__parameters:
     game:
-      team_id: 29 # must be consistant with GameControl
+      team_id: 59 # must be consistant with GameControl
       player_id: 1 # 1 | 2 | 3 | 4 | 5
       field_type: "adult_size" # adult_size | kid_size | robo_league
       player_role: "striker" # striker | goal_keeper
       treat_person_as_robot: false 
-      number_of_players: 2
+      number_of_players: 3
       
     robot:
-      robot_height: 1.0 
+      robot_height: 1.12
       odom_factor: 1.2 
       vx_factor: 0.50 
       yaw_offset: 0.0 
@@ -95,7 +95,7 @@ brain_node:
         cam_fov_x: 90.0 
         cam_fov_y: 60.0 
     
-    game_control_ip: "10.42.0.29" # Cabo
+    game_control_ip: "10.0.0.2" # Cabo
     # game_control_ip: "192.168.10.10"
 
     # for fun and debug
